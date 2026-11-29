@@ -53,5 +53,7 @@ slides:
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/slides/session2.pdf
   - title: جلسه 4
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/slides/session4.pdf
+  - title: کتاب زبان اشاره
+    fileUrl: https://tumsaud.ir/term5/zabanamoozi/slides/zaban-eshare.pdf
 notes: []
 ---
