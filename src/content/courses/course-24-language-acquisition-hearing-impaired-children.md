@@ -42,10 +42,14 @@ videos:
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session5.mp3
   - title: جلسه 6
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session6.m4a
-  - title: جلسه هفتم
+  - title: جلسه 7
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/Session7.m4a
-  - title: جلسه هشتم
+  - title: جلسه 8
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/Session8.m4a
+  - title: جلسه 9 پارت 1
+    fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session9-1.mp4
+  - title: جلسه 9 پارت 2
+    fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session9-2.mp4
 slides:
   - title: جلسه 1
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/slides/zaban%20amoozi%201th%20session.pdf
