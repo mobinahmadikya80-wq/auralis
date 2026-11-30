@@ -34,6 +34,8 @@ videos:
     fileUrl: https://tumsaud.ir/term5/OAE/VOICES/session4.m4a
   - title: جلسه 5
     fileUrl: https://tumsaud.ir/term5/OAE/VOICES/session5.m4a
+  - title: جلسه ششم
+    fileUrl: https://tumsaud.ir/term5/OAE/VOICES/session6.m4a
 slides: []
 notes: []
 ---
