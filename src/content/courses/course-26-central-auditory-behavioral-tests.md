@@ -55,6 +55,8 @@ videos:
     fileUrl: https://tumsaud.ir/term5/CAPD/VOICES/Session9.m4a
   - title: جلسه دهم
     fileUrl: https://tumsaud.ir/term5/CAPD/VOICES/session10.m4a
+  - title: جلسه یازدهم
+    fileUrl: https://tumsaud.ir/term5/CAPD/VOICES/session11.m4a
 slides:
   - title: جلسه 1
     fileUrl: https://tumsaud.ir/term5/CAPD/SLIDES/Introduction%20.1405.pdf
