@@ -62,6 +62,12 @@ videos:
     fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session8.m4a
   - title: جلسه 9
     fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session9.m4a
+  - title: جلسه 10 پارت 1
+    fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session10-part1.m4a
+  - title: جلسه 10 پارت 2
+    fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session10-part2.m4a
+  - title: جلسه 10 پارت 3
+    fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session10-part3.m4a
 slides: []
 notes: []
 ---
