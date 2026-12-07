@@ -53,5 +53,9 @@ slides:
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/atfal6.pdf
   - title: جلسه هشتم
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/%d8%ac%d9%84%d8%b3%d9%87%20%d9%87%d8%b4%d8%aa%d9%851404.pptx
+  - title: جلسه 9
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/9.pdf
+  - title: جلسه 10
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/10.pptx
 notes: []
 ---
