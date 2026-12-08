@@ -57,5 +57,7 @@ slides:
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/9.pdf
   - title: جلسه 10
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/10.pptx
+  - title: جلسه 6
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/%d8%b4%d9%86%d9%88%d8%a7%db%8c%db%8c%20%d8%b4%d9%86%d8%a7%d8%b3%db%8c%20%d8%a7%d8%b7%d9%81%d8%a7%d9%84%20%d8%b4%d8%b4%d9%85.pptx
 notes: []
 ---
