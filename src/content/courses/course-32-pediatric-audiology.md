@@ -65,5 +65,9 @@ slides:
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/10.pptx
   - title: جلسه 6
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/%d8%b4%d9%86%d9%88%d8%a7%db%8c%db%8c%20%d8%b4%d9%86%d8%a7%d8%b3%db%8c%20%d8%a7%d8%b7%d9%81%d8%a7%d9%84%20%d8%b4%d8%b4%d9%85.pptx
+  - title: جزوه اول جلسه 11
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/1405-11.pdf
+  - title: جزوه دوم جلسه 11
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/Evaluation%20of%20Speech%20Perception%20in%20Infants%20and%20Childre%d8%af.pdf
 notes: []
 ---
