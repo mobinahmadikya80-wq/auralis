@@ -36,6 +36,10 @@ videos:
     fileUrl: https://tumsaud.ir/term5/OAE/VOICES/session5.m4a
   - title: جلسه ششم
     fileUrl: https://tumsaud.ir/term5/OAE/VOICES/session6.m4a
-slides: []
+slides:
+  - title: جزوه یک
+    fileUrl: https://tumsaud.ir/term5/OAE/SLIDES/OAE%20testing(class-%20new).pptx
+  - title: جزوه دو
+    fileUrl: https://tumsaud.ir/term5/OAE/SLIDES/OAE_Clinical_Audiology.pdf
 notes: []
 ---
