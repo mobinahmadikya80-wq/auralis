@@ -68,6 +68,14 @@ videos:
     fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session10-part2.m4a
   - title: جلسه 10 پارت 3
     fileUrl: https://tumsaud.ir/term5/samak-1/VOICES/session10-part3.m4a
-slides: []
+  - title: "1 آفلاین پارت "
+    fileUrl: https://tumsaud.ir/term5/samak-1/offline/offline-part-1-1.mp3
+  - title: آفلاین پارت 2
+    fileUrl: https://tumsaud.ir/term5/samak-1/offline/offline-part-1-2.mp3
+  - title: آفلاین پارت 3
+    fileUrl: https://tumsaud.ir/term5/samak-1/offline/offline-part-1-3.mp3
+slides:
+  - title: آفلاین پارت 1
+    fileUrl: https://tumsaud.ir/term5/samak-1/offline/offline-pdf-1.pdf
 notes: []
 ---
