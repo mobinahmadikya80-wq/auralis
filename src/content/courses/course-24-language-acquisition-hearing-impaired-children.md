@@ -56,6 +56,8 @@ videos:
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session10-2.mp4
   - title: جلسه 10 پارت 3
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session10-3.mp4
+  - title: جلسه 11
+    fileUrl: https://tumsaud.ir/term5/zabanamoozi/voices/session11.mp4
 slides:
   - title: جلسه 1
     fileUrl: https://tumsaud.ir/term5/zabanamoozi/slides/zaban%20amoozi%201th%20session.pdf
