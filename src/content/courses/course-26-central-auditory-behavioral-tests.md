@@ -61,6 +61,8 @@ videos:
     fileUrl: https://tumsaud.ir/term5/CAPD/VOICES/session12.m4a
   - title: جلسه سیزدهم
     fileUrl: https://tumsaud.ir/term5/CAPD/VOICES/session13.mp4
+  - title: جلسه چهاردهم
+    fileUrl: https://tumsaud.ir/term5/CAPD/VOICES/session14.mp4
 slides:
   - title: جلسه 1
     fileUrl: https://tumsaud.ir/term5/CAPD/SLIDES/Introduction%20.1405.pdf
