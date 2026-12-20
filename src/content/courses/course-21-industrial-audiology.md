@@ -53,6 +53,12 @@ videos:
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-SANATI/VOICES/session8.m4a
   - title: جلسه 9
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-SANATI/VOICES/session9.m4a
+  - title: جلسه 10 پارت 1
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-SANATI/VOICES/Session10-Part1.mp4
+  - title: جلسه 10 پارت 2
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-SANATI/VOICES/Session10-Part2.mp4
+  - title: جلسه 10 پارت 3
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-SANATI/VOICES/Session10-Part3.mp4
 slides: []
 notes: []
 ---
