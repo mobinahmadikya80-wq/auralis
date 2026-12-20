@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auralis — سفر صدا | آناتومی گوش</title>
+<meta name="theme-color" content="#08131c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08131c;--surface:#0e202d;--stroke:#233d4d;--text:#eef6fa;--muted:#98b0c0;--accent:#79e3cb;--gold:#ecc18b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:22px 4vw 8px;text-align:center}
+h1{margin:0;font-size:clamp(22px,4vw,34px);font-weight:800}
+header p{margin:8px auto 0;color:var(--muted);font-size:14px;line-height:2;max-width:640px}
+.chooser{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:20px 4vw 6px}
+.card{flex:1 1 280px;max-width:420px;background:linear-gradient(145deg,#102330,#0c1c28);border:1px solid var(--stroke);border-radius:22px;padding:22px;text-align:right;cursor:pointer;color:var(--text);font:inherit;transition:.22s}
+.card:hover{border-color:#438075;transform:translateY(-2px)}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px #00000033}
+.card h2{margin:0 0 8px;font-size:20px}
+.card .tag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid #28534f;background:#183a3b;border-radius:30px;padding:4px 11px;margin-bottom:12px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:2}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:14px 4vw;flex-wrap:wrap}
+.bar .now{color:var(--muted);font-size:13px}
+.bar .now b{color:var(--accent)}
+a.btn,button.btn{color:var(--text);text-decoration:none;border:1px solid var(--stroke);background:#132735;border-radius:11px;padding:9px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+a.btn:hover,button.btn:hover{background:#1b3a45;border-color:#438075}
+.viewer{flex:1;padding:0 4vw 24px;min-height:70dvh;display:flex}
+iframe{flex:1;width:100%;border:1px solid var(--stroke);border-radius:22px;background:#0b1c29;min-height:70dvh}
+footer{padding:0 4vw 20px;text-align:center;color:#7894a7;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>سفر صدا — آناتومی و فیزیولوژی شنوایی</h1>
+  <p>مسیر صدا از لالهٔ گوش تا قشر شنوایی را در دو مدل تعاملی ببینید؛ مدل ساده برای مرور سریع و مدل پیشرفته برای مطالعهٔ تخصصی ۱۵ ایستگاه.</p>
+</header>
+
+<div class="chooser" role="tablist" aria-label="انتخاب مدل">
+  <button class="card" id="cardSimple" role="tab" aria-selected="false">
+    <span class="tag">مرور سریع</span>
+    <h2>مدل ساده</h2>
+    <p>انیمیشن گرافیکی سبک از مسیر صدا: لاله، مجرا، پردهٔ صماخ، استخوانچه‌ها، حلزون، سلول‌های مویی، عصب شنوایی و قشر شنوایی — در یک چرخهٔ پیوسته و قابل‌کنترل.</p>
+  </button>
+  <button class="card on" id="cardAtlas" role="tab" aria-selected="true">
+    <span class="tag">مطالعهٔ تخصصی</span>
+    <h2>مدل پیشرفته</h2>
+    <p>اطلس تعاملی ۱۵ ایستگاهه با مدل‌های سه‌بعدی، تصویرسازی علمی هر ایستگاه، آزمایش‌های تعاملی، اسلایدر فرکانس و دامنه و ارجاع به منابع آناتومی.</p>
+  </button>
+</div>
+
+<div class="bar">
+  <span class="now">در حال نمایش: <b id="nowName">مدل پیشرفته</b></span>
+  <span>
+    <button class="btn" id="fsBtn" type="button">تمام‌صفحه</button>
+    <a class="btn" id="openLink" href="atlas.html" target="_blank" rel="noopener">باز کردن در صفحهٔ جدا ↗</a>
+  </span>
+</div>
+
+<div class="viewer">
+  <iframe id="frame" src="atlas.html" title="مدل آناتومی گوش" allowfullscreen></iframe>
+</div>
+
+<footer>AURALIS · بازنمایی آموزشی؛ حرکت‌ها بزرگ‌نمایی شده‌اند و مقیاس زمانی واقعی نیست.</footer>
+
+<script>
+var frame=document.getElementById('frame');
+var models={
+  simple:{src:'simple.html',name:'مدل ساده',card:'cardSimple'},
+  atlas:{src:'atlas.html',name:'مدل پیشرفته',card:'cardAtlas'}
+};
+function choose(key){
+  var m=models[key];
+  if(frame.getAttribute('src')!==m.src)frame.setAttribute('src',m.src);
+  document.getElementById('nowName').textContent=m.name;
+  document.getElementById('openLink').setAttribute('href',m.src);
+  frame.title=m.name+' — آناتومی گوش';
+  Object.keys(models).forEach(function(k){
+    var c=document.getElementById(models[k].card);
+    c.classList.toggle('on',k===key);
+    c.setAttribute('aria-selected',k===key?'true':'false');
+  });
+  try{history.replaceState(null,'','#'+key);}catch(e){}
+}
+document.getElementById('cardSimple').addEventListener('click',function(){choose('simple');});
+document.getElementById('cardAtlas').addEventListener('click',function(){choose('atlas');});
+document.getElementById('fsBtn').addEventListener('click',function(){
+  if(frame.requestFullscreen)frame.requestFullscreen();
+});
+if(location.hash==='#simple')choose('simple');
+</script>
+</body>
+</html>

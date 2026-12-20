@@ -1,0 +1,5325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Auralis Atlas — سفر صدا</title>
+<meta name="theme-color" content="#08131c">
+
+<!-- ==========================================================
+ AURALIS — MODEL CONFIGURATION
+ Change these URLs to your own hosting paths when necessary.
+=========================================================== -->
+
+<script>
+window.AURALIS_MODELS = {
+  outer:
+    "https://mint.gg/free-3d-models/download/human-outer-ear.glb",
+  complete:
+    "https://mint.gg/free-3d-models/download/anatomical-human-ear.glb",
+  middle:
+    "https://mint.gg/free-3d-models/download/middle-ear-bones-model.glb",
+  inner:
+    "https://mint.gg/free-3d-models/download/inner-ear-model.glb",
+  cochlea:
+    "https://mint.gg/free-3d-models/download/human-cochlea.glb",
+
+  // Optional dedicated models
+  corti:"",
+  ohc:"",
+  ihc:"",
+  nerve:"",
+  brainstem:"",
+  brain:""
+};
+
+window.AURALIS_MESH_NAMES = {
+  pinna:"",
+  canal:"",
+  membrane:"",
+  malleus:"",
+  incus:"",
+  stapes:"",
+  oval:"",
+  round:"",
+  cochlea:"",
+  nerve:"",
+  cortex:""
+};
+
+window.AURALIS_ROTATIONS = {
+  outer:[0,0,0],
+  complete:[0,0,0],
+  middle:[0,0,0],
+  inner:[0,0,0],
+  cochlea:[0,0,0]
+};
+</script>
+<!-- مدل‌های سه‌بعدی از فایل‌های کنار همین صفحه لود می‌شوند تا به سایت خارجی وابسته نباشند. -->
+<script src="model-outer.js"></script>
+<script src="model-complete.js"></script>
+<script src="model-middle.js"></script>
+<script src="model-inner.js"></script>
+<script src="model-cochlea.js"></script>
+<script>
+window.__auralisBlobUrls={};
+window.auralisEmbeddedUrl=function(key){var b=(window.AURALIS_EMBEDDED_MODELS||{})[key];if(!b)return null;if(window.__auralisBlobUrls[key])return window.__auralisBlobUrls[key];var bin=atob(b);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));window.__auralisBlobUrls[key]=url;return url;};
+</script>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#08131c;
+  --surface:#0e202d;
+  --surface2:#122938;
+  --stroke:#233d4d;
+  --text:#eef6fa;
+  --muted:#98b0c0;
+  --accent:#79e3cb;
+  --gold:#ecc18b;
+  --coral:#e69d92;
+  --blue:#91bef0;
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px Vazirmatn,Tahoma,sans-serif;
+}
+
+html[lang=en] body{
+  font-family:Manrope,Vazirmatn,sans-serif;
+}
+
+button,input,select{font:inherit}
+
+button,select{
+  cursor:pointer;
+  color:var(--text);
+  border:1px solid var(--stroke);
+  border-radius:11px;
+  background:#132735;
+  padding:9px 14px;
+  transition:.22s;
+}
+
+button:hover{
+  background:#1b3a45;
+  border-color:#438075;
+}
+
+button:active{transform:scale(.96)}
+
+button.on{
+  background:#173d40;
+  color:var(--accent);
+  border-color:#39766d;
+}
+
+button.primary{
+  background:var(--accent);
+  color:#0a3028;
+  border-color:transparent;
+  font-weight:700;
+}
+
+button:disabled{
+  opacity:.35;
+  cursor:default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+
+[hidden]{display:none!important}
+
+.ltr{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+
+.mono{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-family:Manrope,monospace;
+  font-variant-numeric:tabular-nums;
+}
+
+small{color:var(--muted)}
+
+h1,h2,h3,p{margin:0}
+
+p{line-height:2.05}
+
+header{
+  height:76px;
+  padding:0 3.2vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:#091722;
+  border-bottom:1px solid var(--stroke);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  direction:ltr;
+}
+
+.logo svg{
+  width:43px;
+  height:43px;
+  color:var(--accent);
+}
+
+.logo strong{
+  display:block;
+  font-family:Manrope,sans-serif;
+  letter-spacing:4px;
+  font-size:21px;
+  font-weight:800;
+}
+
+.logo small{
+  display:block;
+  font:9px Manrope,sans-serif;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+
+.headerTitle{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.headerActions{
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+
+.headerActions button{
+  font-size:12px;
+  white-space:nowrap;
+}
+
+main{
+  max-width:1920px;
+  margin:auto;
+  padding:20px 2.5vw 25px;
+}
+
+#stationNav{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  direction:ltr;
+  overflow:auto;
+  padding:3px 0 18px;
+  scrollbar-width:thin;
+}
+
+.station{
+  flex:1;
+  min-width:40px;
+  padding:10px 5px;
+  border-radius:12px;
+  color:#8da7b9;
+  background:#0c1d29;
+  font:600 12px Manrope,sans-serif;
+  position:relative;
+}
+
+.station.current{
+  background:var(--accent);
+  color:#0b3028;
+  border-color:transparent;
+  box-shadow:0 5px 25px #79e3cb18;
+}
+
+.station.done{
+  color:var(--accent);
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:330px minmax(0,1fr);
+  gap:18px;
+}
+
+.card{
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  background:linear-gradient(145deg,#102330,#0c1c28);
+  box-shadow:0 18px 50px #00000012;
+}
+
+#info{
+  padding:23px;
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+}
+
+.eyebrow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--accent);
+  gap:10px;
+}
+
+.tag{
+  border:1px solid #28534f;
+  border-radius:30px;
+  background:#183a3b;
+  padding:5px 11px;
+}
+
+#title{
+  font-size:25px;
+  line-height:1.55;
+  font-weight:800;
+}
+
+#english{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+  font-family:Manrope,Vazirmatn,sans-serif;
+}
+
+#summary{
+  font-size:13px;
+  color:#d4e2eb;
+}
+
+.rule{
+  height:1px;
+  background:var(--stroke);
+}
+
+#causeBox{
+  padding-inline-start:14px;
+  border-inline-start:2px solid var(--gold);
+}
+
+#causeBox strong{
+  color:var(--gold);
+  font-size:12px;
+}
+
+#cause{
+  margin-top:6px;
+  color:#baceDA;
+  font-size:12px;
+}
+
+#nextBox{
+  border-radius:14px;
+  background:#0a1b27;
+  border:1px solid #223b4b;
+  padding:13px;
+}
+
+#nextBox strong{
+  font-size:11px;
+  color:var(--accent);
+}
+
+#nextText{
+  color:#bdd0dc;
+  font-size:12px;
+  margin-top:5px;
+}
+
+#references{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  direction:ltr;
+}
+
+#references button{
+  font:10px Manrope,sans-serif;
+  color:#a9c5d6;
+  padding:6px 8px;
+  border-radius:8px;
+}
+
+#more{
+  width:100%;
+  margin-top:auto;
+  color:var(--accent);
+}
+
+#viewer{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-height:560px;
+  background:
+    radial-gradient(ellipse at 48% 44%,#1a3846 0%,#102533 46%,#0b1925 100%);
+}
+
+.viewerTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 18px;
+  gap:10px;
+  flex-wrap:wrap;
+  z-index:4;
+}
+
+.views,.tools{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.views button,.tools button{
+  font-size:11px;
+  padding:8px 12px;
+  background:#0b1b28aa;
+}
+
+.views button.on,.tools button.on{
+  background:#153d3e;
+}
+
+#visual{
+  position:relative;
+  flex:1;
+  min-height:425px;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+#glScene,#atlas,#meshLabels{
+  position:absolute;
+  inset:0;
+}
+
+#glScene{
+  z-index:1;
+}
+
+#glScene canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+}
+
+#atlas{
+  z-index:2;
+}
+
+#atlas svg{
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+}
+
+#atlas text{
+  font-family:Vazirmatn,Arial,sans-serif;
+}
+
+#atlas .lab{
+  fill:#e4eff3;
+  font-size:16px;
+  font-weight:500;
+  paint-order:stroke;
+  stroke:#0c1c28;
+  stroke-width:5px;
+  stroke-linejoin:round;
+}
+
+#atlas .sub{
+  font-family:Manrope,Vazirmatn,sans-serif;
+  font-size:12px;
+  fill:#94b5c6;
+}
+
+#meshLabels{
+  z-index:3;
+  pointer-events:none;
+}
+
+.meshLabel{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  padding:7px 11px;
+  border-radius:9px;
+  background:#0a1c29e8;
+  border:1px solid #437b78;
+  white-space:nowrap;
+  font-size:12px;
+  color:#e1f5f1;
+}
+
+#modelState{
+  min-height:29px;
+  text-align:center;
+  font-size:11px;
+  padding:4px 13px;
+  color:#97b6c5;
+}
+
+#modelState.error{
+  color:#edbd91;
+}
+
+#caption{
+  margin:0 16px 15px;
+  background:#071722c9;
+  border:1px solid #284352;
+  border-radius:14px;
+  padding:12px 18px;
+  text-align:center;
+  line-height:1.9;
+  font-size:13px;
+  min-height:51px;
+}
+
+#legend{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin:0 15px 13px;
+  color:var(--muted);
+  font-size:10px;
+  flex-wrap:wrap;
+}
+
+#legend span{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+#legend i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+}
+
+#player{
+  margin-top:17px;
+  padding:17px 22px;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1.05fr 1.25fr;
+  gap:26px;
+  align-items:center;
+}
+
+.transport{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.transportRow{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  direction:ltr;
+}
+
+.transportRow button{
+  padding:0;
+  width:39px;
+  height:39px;
+  font:17px Arial,sans-serif;
+}
+
+#play{
+  width:49px;
+  height:49px;
+  border-radius:50%;
+  font-size:20px;
+}
+
+#speed{
+  font:12px Manrope,sans-serif;
+  padding:10px;
+}
+
+.modeRow{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.modeRow button{
+  font-size:11px;
+  padding:7px 10px;
+}
+
+.stimulus{
+  border-inline-start:1px solid var(--stroke);
+  padding-inline-start:24px;
+}
+
+.rangeHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
+  color:#a9c1d0;
+}
+
+.rangeHead output{
+  color:var(--accent);
+  font-family:Manrope,sans-serif;
+  font-weight:700;
+  font-size:13px;
+}
+
+input[type=range]{
+  display:block;
+  width:100%;
+  margin:10px 0 13px;
+  direction:ltr;
+  cursor:pointer;
+  accent-color:var(--accent);
+  height:5px;
+}
+
+.chartBox{
+  border-inline-start:1px solid var(--stroke);
+  padding-inline-start:24px;
+  min-width:0;
+}
+
+.chartHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  color:#aac0cf;
+  font-size:11px;
+}
+
+.chartHeader button{
+  font-size:10px;
+  padding:5px 9px;
+}
+
+#chart{
+  display:block;
+  width:100%;
+  height:90px;
+}
+
+.timeline{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-top:1px solid var(--stroke);
+  padding-top:14px;
+  margin-top:10px;
+}
+
+#time{
+  color:#a7bbcd;
+  font-size:11px;
+  white-space:nowrap;
+}
+
+#seek{
+  flex:1;
+  margin:0;
+}
+
+#progressText{
+  white-space:nowrap;
+  font-size:11px;
+  color:var(--accent);
+}
+
+#experiments{
+  margin-top:16px;
+  padding:16px 20px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+#experimentTitle{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:600;
+}
+
+#experimentButtons{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+#experimentButtons button{
+  padding:7px 12px;
+  font-size:11px;
+  direction:ltr;
+}
+
+#experimentDescription{
+  color:#a9c1cf;
+  font-size:12px;
+}
+
+#stepButtons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  direction:ltr;
+}
+
+#stepButtons button{
+  width:30px;
+  height:30px;
+  padding:0;
+  font:11px Manrope,sans-serif;
+}
+
+footer{
+  padding:19px 6px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  color:#7894a7;
+  font-size:11px;
+}
+
+dialog{
+  width:min(760px,92vw);
+  max-height:89dvh;
+  padding:0;
+  border:1px solid #315064;
+  border-radius:23px;
+  background:#102330;
+  color:var(--text);
+  overflow:auto;
+}
+
+dialog::backdrop{
+  background:#030a11bd;
+  backdrop-filter:blur(7px);
+}
+
+.dialogHead{
+  position:sticky;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  background:#142c3b;
+  border-bottom:1px solid var(--stroke);
+  padding:16px 21px;
+  z-index:4;
+}
+
+.dialogHead h2{font-size:18px}
+
+#dialogBody{
+  padding:22px;
+  color:#c7dbe7;
+  line-height:2;
+}
+
+#dialogBody h3{
+  color:var(--accent);
+  font-size:15px;
+  margin:17px 0 8px;
+}
+
+#dialogBody p{
+  margin-bottom:13px;
+}
+
+#dialogBody button{
+  margin:4px;
+}
+
+#dialogBody input[type=checkbox]{
+  width:18px;
+  height:18px;
+  accent-color:var(--accent);
+}
+
+.assetRow{
+  padding:13px 0;
+  border-bottom:1px solid var(--stroke);
+}
+
+.assetRow input[type=text]{
+  width:100%;
+  display:block;
+  direction:ltr;
+  font:11px monospace;
+  background:#081722;
+  color:#c9dfec;
+  padding:11px;
+  border:1px solid var(--stroke);
+  border-radius:9px;
+  margin:8px 0;
+}
+
+.notice{
+  padding:14px;
+  border-radius:13px;
+  background:#302b26;
+  border:1px solid #65503c;
+  color:#edcc9e;
+  margin:12px 0;
+  font-size:12px;
+  line-height:2;
+}
+
+.meshRow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:8px 0;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--stroke);
+}
+
+.meshRow span{
+  flex:1;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+#pdfView{
+  width:100%;
+  min-height:56vh;
+  border:0;
+  background:white;
+  border-radius:12px;
+}
+
+#toast{
+  position:fixed;
+  z-index:90;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:13px 21px;
+  width:max-content;
+  max-width:90vw;
+  border-radius:14px;
+  border:1px solid #3d706d;
+  background:#173b42;
+  line-height:1.8;
+  box-shadow:0 10px 50px #0004;
+}
+
+#statusDot{
+  width:7px;
+  height:7px;
+  display:inline-block;
+  border-radius:50%;
+  margin-inline-end:7px;
+  background:var(--accent);
+}
+
+@media(max-width:1150px){
+
+  .workspace{grid-template-columns:285px minmax(0,1fr)}
+
+  #info{padding:18px;gap:14px}
+
+  #title{font-size:22px}
+
+  .controls{gap:16px}
+
+  .stimulus,.chartBox{padding-inline-start:15px}
+
+  .headerTitle{display:none}
+
+  .transportRow{gap:5px}
+
+  .transportRow button{width:35px;height:35px}
+
+}
+
+@media(max-width:850px){
+
+  header{height:62px;padding:0 13px}
+
+  main{padding:12px}
+
+  .logo strong{font-size:17px;letter-spacing:2px}
+
+  .logo small{display:none}
+
+  .logo svg{width:33px;height:33px}
+
+  .headerActions{gap:4px}
+
+  .headerActions button{padding:7px 9px;font-size:11px}
+
+  #stationNav{padding-bottom:13px;gap:5px}
+
+  .station{min-width:34px;padding:8px 4px;font-size:11px}
+
+  .workspace{
+    display:flex;
+    flex-direction:column-reverse;
+    gap:13px;
+  }
+
+  #viewer{min-height:0}
+
+  #visual{min-height:280px;height:48vw}
+
+  #info{padding:18px;gap:13px}
+
+  #title{font-size:22px}
+
+  .viewerTop{padding:12px}
+
+  .views button,.tools button{
+    font-size:10px;
+    padding:7px 9px;
+  }
+
+  #caption{font-size:12px;margin:0 10px 12px}
+
+  #legend{font-size:9px;gap:10px}
+
+  #player{padding:15px}
+
+  .controls{grid-template-columns:1fr 1fr}
+
+  .chartBox{
+    grid-column:1/-1;
+    border-inline-start:0;
+    border-top:1px solid var(--stroke);
+    padding:12px 0 0;
+  }
+
+  .transportRow{flex-wrap:wrap}
+
+  .transportRow button{width:31px;height:31px}
+
+  #play{width:40px;height:40px}
+
+  #speed{font-size:10px;padding:7px}
+
+  #experiments{padding:14px}
+
+  footer{flex-wrap:wrap}
+
+}
+
+@media(max-width:470px){
+
+  .logo{gap:6px}
+
+  .logo strong{font-size:14px}
+
+  #guideButton{display:none}
+
+  #visual{min-height:235px}
+
+  .controls{gap:10px}
+
+  .transportRow{gap:3px}
+
+  .transportRow button{width:27px;height:29px}
+
+  #play{width:34px;height:34px}
+
+  .modeRow button{font-size:10px;padding:6px}
+
+  .stimulus{padding-inline-start:9px}
+
+  .rangeHead{font-size:10px}
+
+  .rangeHead output{font-size:11px}
+
+  #progressText{display:none}
+
+  #modelState{font-size:10px}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    <svg viewBox="0 0 52 52" fill="none"
+         stroke="currentColor" stroke-width="2.2"
+         stroke-linecap="round">
+      <path d="M11 27C3 8 27 0 39 12C50 24 38 32 33 36C29 39 31 47 22 47C16 47 13 42 14 37"/>
+      <path d="M17 28C11 15 27 9 34 17C42 27 25 28 24 36"/>
+      <path d="M22 26C19 21 26 17 29 21C32 25 26 28 25 29"/>
+      <path d="M3 19V26M7 16V29"/>
+    </svg>
+    <div>
+      <strong>AURALIS</strong>
+      <small>ANATOMY OF SOUND</small>
+    </div>
+  </div>
+
+  <div class="headerTitle">
+    <i id="statusDot"></i>
+    <span id="headerTitle">اطلس تعاملی آناتومی و فیزیولوژی شنوایی</span>
+  </div>
+
+  <div class="headerActions">
+    <button id="modelsButton">مدل‌ها</button>
+    <button id="booksButton">منابع</button>
+    <button id="guideButton">راهنما</button>
+    <button id="language">EN</button>
+  </div>
+
+</header>
+
+<main>
+
+  <nav id="stationNav" aria-label="Auditory stations"></nav>
+
+  <div class="workspace">
+
+    <aside id="info" class="card">
+
+      <div class="eyebrow">
+        <span class="tag" id="region"></span>
+        <span id="count" class="mono"></span>
+      </div>
+
+      <div>
+        <h1 id="title"></h1>
+        <div id="english"></div>
+      </div>
+
+      <p id="summary"></p>
+
+      <div class="rule"></div>
+
+      <div id="causeBox">
+        <strong id="causeTitle">سازوکار فیزیولوژیک</strong>
+        <p id="cause"></p>
+      </div>
+
+      <div id="nextBox">
+        <strong id="nextTitle">در مرحلهٔ بعد</strong>
+        <p id="nextText"></p>
+      </div>
+
+      <div id="references"></div>
+
+      <div id="stepButtons" hidden></div>
+
+      <button id="more">توضیح تخصصی و منابع ←</button>
+
+    </aside>
+
+    <section id="viewer" class="card">
+
+      <div class="viewerTop">
+
+        <div class="views">
+          <button id="viewAuto" class="on">سفر خودکار</button>
+          <button id="viewGLB">مدل سه‌بعدی</button>
+          <button id="viewAtlas">اطلس عملکردی</button>
+        </div>
+
+        <div class="tools">
+          <button id="labelsButton" class="on">برچسب‌ها</button>
+          <button id="layersButton">لایه‌ها</button>
+          <button id="resetView">⌖</button>
+          <button id="fullscreen">⛶</button>
+        </div>
+
+      </div>
+
+      <div id="visual">
+
+        <div id="glScene" hidden></div>
+
+        <div id="atlas"></div>
+
+        <div id="meshLabels"></div>
+
+      </div>
+
+      <div id="modelState" role="status"></div>
+
+      <div id="legend">
+
+        <span>
+          <i style="background:#e6a397"></i>
+          <b id="legend1">بافت</b>
+        </span>
+
+        <span>
+          <i style="background:#79e3cb"></i>
+          <b id="legend2">حرکت و فشار</b>
+        </span>
+
+        <span>
+          <i style="background:#91bef0"></i>
+          <b id="legend3">جریان یونی</b>
+        </span>
+
+        <span>
+          <i style="background:#ecc18b"></i>
+          <b id="legend4">فعالیت عصبی</b>
+        </span>
+
+      </div>
+
+      <div id="caption" aria-live="polite"></div>
+
+    </section>
+
+  </div>
+
+  <section id="player" class="card">
+
+    <div class="controls">
+
+      <div class="transport">
+
+        <div class="transportRow">
+
+          <button id="prev" aria-label="Previous">❮</button>
+
+          <button id="play" class="primary"
+                  aria-label="Play or pause">Ⅱ</button>
+
+          <button id="next" aria-label="Next">❯</button>
+
+          <button id="replay"
+                  aria-label="Replay">↻</button>
+
+          <select id="speed" aria-label="Playback speed">
+            <option value=".15">0.15×</option>
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+
+        </div>
+
+        <div class="modeRow">
+          <button id="guided" class="on">هدایت‌شده</button>
+          <button id="free">کاوش آزاد</button>
+          <button id="sound">صدا خاموش</button>
+          <button id="voice">گفتار</button>
+          <button id="cc" class="on">CC</button>
+        </div>
+
+      </div>
+
+      <div class="stimulus">
+
+        <label class="rangeHead" for="frequency">
+          <span id="frequencyLabel">فرکانس محرک</span>
+          <output class="mono" id="frequencyValue"></output>
+        </label>
+
+        <input id="frequency" type="range"
+               min="0" max="1000" value="566">
+
+        <label class="rangeHead" for="amplitude">
+          <span id="amplitudeLabel">دامنهٔ نسبی</span>
+          <output class="mono" id="amplitudeValue"></output>
+        </label>
+
+        <input id="amplitude" type="range"
+               min="0" max="100" value="45">
+
+      </div>
+
+      <div class="chartBox">
+
+        <div class="chartHeader">
+          <span id="chartTitle"></span>
+          <button id="chartExpand">⤢</button>
+        </div>
+
+        <canvas id="chart"></canvas>
+
+      </div>
+
+    </div>
+
+    <div class="timeline">
+      <span id="time" class="mono"></span>
+      <input id="seek" type="range"
+             min="0" max="1000" value="0"
+             aria-label="Timeline">
+      <span id="progressText"></span>
+    </div>
+
+  </section>
+
+  <section id="experiments" class="card">
+
+    <span id="experimentTitle">آزمایش تعاملی</span>
+
+    <div id="experimentButtons"></div>
+
+    <span id="experimentDescription"></span>
+
+  </section>
+
+  <footer>
+    <span id="disclaimer">
+      بازنمایی آموزشی؛ حرکت‌ها بزرگ‌نمایی شده‌اند و مقیاس زمانی واقعی نیست.
+    </span>
+    <span class="mono">AURALIS / AUDITORY ATLAS · 15 STATIONS</span>
+  </footer>
+
+</main>
+
+<dialog id="dialog">
+  <div class="dialogHead">
+    <h2 id="dialogTitle"></h2>
+    <button id="closeDialog">✕</button>
+  </div>
+  <div id="dialogBody"></div>
+</dialog>
+
+<input id="modelFile" type="file" accept=".glb" hidden>
+<input id="bookFile" type="file" accept=".pdf,application/pdf" hidden>
+
+<div id="toast" hidden></div>
+
+<script type="module">
+
+/* ==========================================================
+ 01. STATE AND UTILITIES
+=========================================================== */
+
+const $=id=>document.getElementById(id);
+
+const MODELS=window.AURALIS_MODELS;
+
+const S={
+  lang:0,
+  index:0,
+  time:0,
+  playing:true,
+  speed:1,
+  guided:true,
+  view:"auto",
+  labels:true,
+  captions:true,
+  sound:false,
+  voice:false,
+  frequency:1000,
+  amplitude:.45,
+  impaired:false,
+  conductive:false,
+  side:0,
+  elevation:0,
+  membrane:true,
+  reduced:matchMedia("(prefers-reduced-motion: reduce)").matches,
+  visited:new Set([0]),
+  modelStatus:"idle",
+  lastCaption:"",
+  phase:-1
+};
+
+const T=(fa,en)=>S.lang?en:fa;
+
+const L=pair=>pair[S.lang];
+
+const P=(fa,en)=>[fa,en];
+
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+const smooth=x=>{
+  x=clamp(x);
+  return x*x*(3-2*x);
+};
+
+const TAU=Math.PI*2;
+
+const F=()=>clamp(Math.log(S.frequency/20)/Math.log(1000));
+
+const peak=()=>1-F();
+
+const response=()=>S.amplitude===0?0:
+  S.impaired?S.amplitude*.40:Math.pow(S.amplitude,.43);
+
+const station=()=>STATIONS[S.index];
+
+const progress=()=>clamp(S.time/station().duration);
+
+const escapeHTML=value=>{
+  const d=document.createElement("div");
+  d.textContent=String(value);
+  return d.innerHTML;
+};
+
+let notificationTimer;
+
+function toast(text){
+  $("toast").textContent=text;
+  $("toast").hidden=false;
+  clearTimeout(notificationTimer);
+  notificationTimer=setTimeout(()=>{
+    $("toast").hidden=true;
+  },4300);
+}
+
+/* ==========================================================
+ 02. SCIENTIFIC SOURCES
+ Page references use printed pages.
+ PDF links use uploaded excerpt page numbers.
+=========================================================== */
+
+const BOOKS={
+
+  MB:{
+    name:"Musiek & Baran",
+    title:"The Auditory System: Anatomy, Physiology, and Clinical Correlates",
+    note:P(
+      "ویرایش دوم؛ فصل اول و نمای کلی مسیر شنوایی مرکزی.",
+      "Second edition; Chapter 1 and the central pathway overview."
+    )
+  },
+
+  MO:{
+    name:"Møller",
+    title:"Hearing: Anatomy, Physiology, and Disorders of the Auditory System",
+    note:P(
+      "ویرایش دوم؛ فصل‌های آناتومی، هدایت صوت و فیزیولوژی حلزون.",
+      "Second edition; anatomy, sound conduction and cochlear physiology."
+    )
+  },
+
+  GR:{
+    name:"Gray’s Atlas",
+    title:"Gray’s Atlas of Anatomy — Head and Neck",
+    note:P(
+      "تصاویر آناتومی گوش خارجی، میانی و داخلی؛ صفحات ۴۷۲ تا ۴۷۷.",
+      "External, middle and inner ear plates; pages 472–477."
+    )
+  },
+
+  SH:{
+    name:"Speech & Hearing",
+    title:"Anatomy & Physiology for Speech, Language, and Hearing",
+    note:P(
+      "فصل ۹ و بخش ارسالی فصل ۱۰.",
+      "Chapter 9 and supplied portions of Chapter 10."
+    )
+  }
+
+};
+
+const pdfFiles={};
+
+const localModels={};
+
+let currentPDFKey="MB";
+
+let currentModelKey="outer";
+
+const modelNames={
+
+  outer:P("گوش خارجی","Outer ear"),
+
+  complete:P("گوش کامل","Complete ear"),
+
+  middle:P("استخوانچه‌ها","Ossicles"),
+
+  inner:P("گوش داخلی","Inner ear"),
+
+  cochlea:P("حلزون","Cochlea"),
+
+  corti:P("اندام کورتی","Organ of Corti"),
+
+  ohc:P("سلول مویی خارجی","Outer hair cell"),
+
+  ihc:P("سلول مویی داخلی","Inner hair cell"),
+
+  nerve:P("عصب شنوایی","Auditory nerve"),
+
+  brainstem:P("ساقهٔ مغز","Brainstem"),
+
+  brain:P("مغز","Brain")
+
+};
+
+/* ==========================================================
+ 03. STATION DATA
+=========================================================== */
+
+const STATIONS=[
+
+{
+  name:P("لالهٔ گوش","Pinna · Auricle"),
+  group:0,
+  model:"outer",
+  focus:"pinna",
+  duration:24,
+  refs:[
+    ["GR",472,3],
+    ["SH",449,2],
+    ["MO",5,6],
+    ["SH",480,33]
+  ],
+  summary:P(
+    "لالهٔ گوش با چین‌ها و فرورفتگی‌های غضروفی خود، میدان صوتی اطراف سر را تغییر می‌دهد و انرژی صوتی را به دهانهٔ مجرای شنوایی هدایت می‌کند.",
+    "The auricle shapes the sound field around the head and directs acoustic energy toward the external auditory meatus."
+  ),
+  cause:P(
+    "بازتاب، پراش و تداخل وابسته به فرکانس، نشانه‌های طیفی لازم برای تشخیص ارتفاع منبع صدا و تمایز جلو از عقب را فراهم می‌کنند.",
+    "Frequency-dependent reflection, diffraction and interference provide spectral cues for elevation and front–back discrimination."
+  ),
+  detail:P(
+    "هلیکس حاشیهٔ برگشتهٔ لاله است. آنتی‌هلیکس در قسمت فوقانی به دو شاخه تقسیم می‌شود که حفرهٔ مثلثی را محدود می‌کنند. حفرهٔ اسکافوئید بین هلیکس و آنتی‌هلیکس قرار دارد. کونکا شامل بخش فوقانی یا سیمبا و بخش عمقی‌تر یا کاووم است. تراگوس در جلوی دهانهٔ مجرا و آنتی‌تراگوس در پایین و عقب آن قرار دارد. نرمهٔ گوش برخلاف بخش عمدهٔ لاله فاقد اسکلت غضروفی است. پاسخ آکوستیکی این ساختار غیرفعال، فردویژه و وابسته به جهت ورود صداست.",
+    "The helix forms the rim. The antihelix divides superiorly into two crura enclosing the triangular fossa. The scapha lies between helix and antihelix. The concha contains the cymba and cavum. The tragus is anterior to the meatus; the antitragus lies posteroinferiorly. The lobule lacks a cartilage framework. Pinna filtering is passive, individual and direction dependent."
+  ),
+  next:P(
+    "فشار صوت از کاووم کونکا به مجرای شنوایی خارجی می‌رسد.",
+    "Sound pressure reaches the external auditory canal through the cavum conchae."
+  )
+},
+
+{
+  name:P("مجرای شنوایی خارجی","External Auditory Canal"),
+  group:0,
+  model:"complete",
+  focus:"canal",
+  duration:25,
+  refs:[
+    ["SH",450,3],
+    ["MO",20,21],
+    ["GR",473,4]
+  ],
+  summary:P(
+    "مجرای شنوایی خارجی در بزرگسالان تقریباً ۲۵ میلی‌متر طول دارد و مسیری با انحنای ملایم S‌شکل را تا پردهٔ صماخ طی می‌کند.",
+    "The adult external auditory canal is approximately 25 mm long and follows a gently curved S-shaped course to the eardrum."
+  ),
+  cause:P(
+    "مجرای باز در سمت خارجی و تقریباً بسته در سمت پرده، یک تشدیدگر آکوستیکی است. نخستین قلهٔ تشدید معمولاً نزدیک ۳ کیلوهرتز قرار دارد.",
+    "The canal behaves approximately as an open–closed resonator, with a major resonance near 3 kHz."
+  ),
+  detail:P(
+    "یک‌سوم خارجی مجرا عمدتاً غضروفی و دوسوم داخلی آن استخوانی است. بخش غضروفی دارای مو، غدد چربی و غدد تولیدکنندهٔ سرومن است. تنگهٔ استخوانی یا ایستموس در نزدیکی پرده قرار می‌گیرد. قطر مجرا به فرد و محل اندازه‌گیری وابسته است و معمولاً حدود ۶ تا ۷ میلی‌متر گزارش می‌شود. افزایش فشار نزدیک پرده در میدان آزاد، در حوالی تشدید مجرا می‌تواند در حد ۱۰ دسی‌بل نسبت به ورودی مجرا باشد. این مقدار ثابت و مستقل از شرایط اندازه‌گیری نیست. مولکول‌های هوا به‌صورت موضعی نوسان می‌کنند.",
+    "The lateral third is mainly cartilaginous and the medial two-thirds are bony. Hair and ceruminous glands occur mainly in the lateral canal. The isthmus lies near the eardrum. Diameter is commonly around 6–7 mm. Near canal resonance, free-field pressure at the eardrum may be about 10 dB above canal-entry pressure, depending on anatomy and measurement conditions. Air particles oscillate locally."
+  ),
+  next:P(
+    "اختلاف فشار دو سوی پردهٔ صماخ، آن را به حرکت درمی‌آورد.",
+    "Pressure differences across the eardrum initiate mechanical motion."
+  )
+},
+
+{
+  name:P("پردهٔ صماخ","Tympanic Membrane"),
+  group:1,
+  model:"complete",
+  focus:"membrane",
+  duration:25,
+  refs:[
+    ["SH",451,4],
+    ["SH",453,6],
+    ["GR",473,4],
+    ["MO",8,9]
+  ],
+  summary:P(
+    "پردهٔ صماخ مرز گوش خارجی و گوش میانی است. این غشای نازک و تقریباً بیضی‌شکل به‌صورت مایل در انتهای مجرا قرار دارد.",
+    "The tympanic membrane separates the external and middle ear. This thin, slightly oval structure sits obliquely at the end of the canal."
+  ),
+  cause:P(
+    "اختلاف فشار، پرده را مرتعش می‌کند. اتصال محکم دستهٔ استخوان چکشی، حرکت پرده را به زنجیرهٔ استخوانچه‌ها انتقال می‌دهد.",
+    "Pressure differences vibrate the membrane. The attached malleus handle transfers motion to the ossicular chain."
+  ),
+  detail:P(
+    "پارس تنسا از لایهٔ پوستی خارجی، لایهٔ میانی فیبری دارای رشته‌های شعاعی و حلقوی، و لایهٔ مخاطی داخلی تشکیل شده است. پارس فلاکسیدا در بخش فوقانی قرار دارد و فاقد سازمان فیبری منظم پارس تنساست. آنولوس فیبروغضروفی در شیار صماخی قرار می‌گیرد. انتهای دستهٔ چکشی در ناحیهٔ امبو عمیق‌ترین بخش تقعر را می‌سازد. مخروط نور در نمای اتوسکوپی یک بازتاب نوری است، نه ساختار مستقل تشریحی. الگوی ارتعاش واقعی پرده با فرکانس تغییر می‌کند.",
+    "Pars tensa has an external epithelial layer, radial and circular fibrous tissue, and an internal mucosal layer. Pars flaccida is superior and lacks the same organized fibrous architecture. The annulus anchors the membrane. The umbo is the deepest point of its concavity. The cone of light is an optical reflection, not a separate anatomical structure."
+  ),
+  next:P(
+    "حرکت دستهٔ چکشی، مفصل چکشی‌ـ‌سندانی را تحریک می‌کند.",
+    "Malleus motion drives the incudomalleolar joint."
+  )
+},
+
+{
+  name:P("زنجیرهٔ استخوانچه‌ها","Middle Ear Ossicles"),
+  group:1,
+  model:"middle",
+  focus:"",
+  duration:29,
+  refs:[
+    ["GR",474,5],
+    ["MO",7,8],
+    ["SH",455,8],
+    ["SH",481,34]
+  ],
+  summary:P(
+    "استخوان‌های چکشی، سندانی و رکابی با دو مفصل به یکدیگر متصل‌اند و ارتعاش پرده را به دریچهٔ بیضی منتقل می‌کنند.",
+    "The malleus, incus and stapes are mechanically coupled through two joints and transmit vibration to the oval window."
+  ),
+  cause:P(
+    "نسبت سطح مؤثر پرده به صفحهٔ پایهٔ رکابی، همراه با اثر اهرمی زنجیره و انحنای پرده، انتقال انرژی به محیط مایع را بهبود می‌دهد.",
+    "Effective area differences, ossicular leverage and membrane curvature improve transfer into the fluid-filled cochlea."
+  ),
+  detail:P(
+    "سر چکشی و جسم سندانی در فضای اپی‌تیمپان قرار دارند. زائدهٔ بلند سندانی در انتها به زائدهٔ عدسی‌شکل می‌رسد و با سر رکابی مفصل می‌شود. دو پایهٔ قدامی و خلفی رکابی به صفحهٔ پایه متصل‌اند. نسبت آموزشی سطح مؤثر پرده به سطح دریچهٔ بیضی حدود ۱۷ به ۱ است؛ اما سطح مؤثر و نسبت اهرمی به فرکانس وابسته‌اند. مطابق رابطهٔ فشار برابر نیرو تقسیم بر سطح، افزایش فشار به معنی ایجاد انرژی اضافی نیست. عضلهٔ رکابی از عصب VII و عضلهٔ کشندهٔ پرده از شاخهٔ فکی عصب V عصب‌گیری می‌کنند. رفلکس صوتی محافظت کامل و آنی ایجاد نمی‌کند.",
+    "The malleus head and incus body occupy the epitympanum. The long process of the incus ends at the lenticular process, which articulates with the stapes. The two stapedial crura meet the footplate. A simplified effective area ratio is about 17:1, but transmission depends on frequency. Pressure is force divided by area; energy is not created. Stapedius is supplied by CN VII and tensor tympani by V3. Acoustic reflex protection is limited."
+  ),
+  next:P(
+    "حرکت صفحهٔ پایهٔ رکابی به پری‌لنف دهلیز منتقل می‌شود.",
+    "Footplate displacement drives vestibular perilymph."
+  )
+},
+
+{
+  name:P("دریچه‌های گوش داخلی","Oval & Round Windows"),
+  group:2,
+  model:"inner",
+  focus:"oval",
+  duration:25,
+  refs:[
+    ["GR",476,7],
+    ["SH",458,11],
+    ["SH",466,19],
+    ["MO",9,10]
+  ],
+  summary:P(
+    "دریچهٔ بیضی در دیوارهٔ جانبی دهلیز قرار دارد. دریچهٔ گرد در سطح پایین‌تر با انتهای قاعده‌ای اسکالای تیمپانی مرتبط است.",
+    "The oval window is located on the lateral vestibular wall. The lower round window communicates with basal scala tympani."
+  ),
+  cause:P(
+    "ورود صفحهٔ رکابی به سمت دهلیز با جابه‌جایی غشای دریچهٔ گرد همراه می‌شود و امکان حرکت مایع تقریباً تراکم‌ناپذیر را فراهم می‌کند.",
+    "Inward stapes movement is accommodated by round-window displacement, permitting motion of nearly incompressible fluid."
+  ),
+  detail:P(
+    "صفحهٔ پایهٔ رکابی توسط رباط حلقوی در دریچهٔ بیضی نگه داشته می‌شود. غشای دریچهٔ گرد که غشای صماخی ثانویه نیز نامیده می‌شود، یک مرز انعطاف‌پذیر است. برجستگی قاعدهٔ حلزون روی دیوارهٔ داخلی گوش میانی پرومونتوری را تشکیل می‌دهد. اختلاف فشار در دو سوی تیغهٔ حلزونی نیروی محرک موج رونده است. دریچهٔ گرد در شنوایی هوایی معمول، ورودی هم‌ارز دریچهٔ بیضی نیست.",
+    "The annular ligament holds the stapes footplate in the oval window. The secondary tympanic membrane closes the round window. The basal cochlear turn forms the promontory. Differential pressure across the cochlear partition drives traveling waves. The round window is not an equivalent sound input in normal air conduction."
+  ),
+  next:P(
+    "اختلاف فشار باعث پاسخ مکانیکی تیغهٔ حلزونی می‌شود.",
+    "Differential pressure drives the cochlear partition."
+  )
+},
+
+{
+  name:P("حلزون و موج رونده","Cochlea & Traveling Wave"),
+  group:2,
+  model:"cochlea",
+  focus:"cochlea",
+  duration:36,
+  refs:[
+    ["MB",7,21],
+    ["MB",11,25],
+    ["MO",43,44],
+    ["SH",468,21],
+    ["GR",476,7]
+  ],
+  summary:P(
+    "حلزون انسان حدود دو و نیم دور حول محور استخوانی مرکزی موسوم به مودیولوس می‌پیچد. سه فضای اصلی آن در پردازش مکانیکی صوت نقش دارند.",
+    "The human cochlea makes approximately two and a half turns around the modiolus. Its three principal scalae support cochlear mechanics."
+  ),
+  cause:P(
+    "غشای پایه در قاعده باریک‌تر و سفت‌تر و در رأس پهن‌تر و انعطاف‌پذیرتر است؛ بنابراین فرکانس‌های مختلف در مکان‌های متفاوت بیشترین پاسخ را دارند.",
+    "The basilar membrane is narrower and stiffer at the base, wider and more compliant at the apex. Different frequencies therefore peak at different places."
+  ),
+  detail:P(
+    "اسکالای وستیبولی و تیمپانی حاوی پری‌لنف و اسکالای مدیا حاوی اندولنف است. غشای رایسنر سقف مجرای حلزونی و غشای پایه کف آن را تشکیل می‌دهند. اسکالای وستیبولی و تیمپانی در هلیکوتِرِما به یکدیگر راه دارند. استریا واسکولاریس روی دیوارهٔ خارجی مجرای حلزونی قرار گرفته و در حفظ ترکیب یونی و پتانسیل اندوکوکلئار نقش دارد. موج رونده از قاعده به طرف رأس پیش می‌رود، به قله می‌رسد و سپس سریعاً افت می‌کند. انتشار تغییرات فشار در مایع بسیار سریع‌تر از موج مکانیکی تیغه است. افزایش سطح محرک معمولاً پاسخ را پهن‌تر می‌کند.",
+    "Scala vestibuli and scala tympani contain perilymph; scala media contains endolymph. Reissner’s membrane forms the roof of the duct and the basilar membrane its floor. The helicotrema connects the perilymphatic scalae. The lateral stria vascularis maintains the ionic environment. Traveling waves progress basally to apically, peak and then decay rapidly. Fluid pressure changes propagate much faster than partition motion. Stronger stimuli generally broaden the response."
+  ),
+  next:P(
+    "حرکت موضعی غشای پایه، ساختارهای اندام کورتی را جابه‌جا می‌کند.",
+    "Local basilar membrane motion drives the organ of Corti."
+  )
+},
+
+{
+  name:P("اندام کورتی","Organ of Corti"),
+  group:2,
+  model:"corti",
+  focus:"",
+  duration:30,
+  refs:[
+    ["MB",9,23],
+    ["MO",11,12],
+    ["SH",469,22],
+    ["GR",476,7]
+  ],
+  summary:P(
+    "اندام کورتی روی غشای پایه و درون مجرای حلزونی قرار دارد. یک ردیف سلول مویی داخلی و معمولاً سه ردیف سلول مویی خارجی، دو سوی تونل کورتی را اشغال می‌کنند.",
+    "The organ of Corti rests on the basilar membrane. One inner and typically three outer hair-cell rows lie on opposite sides of the tunnel of Corti."
+  ),
+  cause:P(
+    "حرکت نسبی شبکهٔ رأسی و غشای تکتوریال باعث انحراف دسته‌های مویی می‌شود. دسته‌های داخلی عمدتاً تحت تأثیر حرکت مایع‌اند.",
+    "Relative reticular-lamina and tectorial-membrane motion deflects hair bundles. Inner bundles are primarily driven by fluid motion."
+  ),
+  detail:P(
+    "سلول‌های پایه‌ای داخلی و خارجی یا Pillar cells تونل مثلثی کورتی را محدود می‌کنند. سلول‌های دایترز از سلول‌های مویی خارجی و سلول‌های فالانژیال داخلی از سلول‌های مویی داخلی حمایت می‌کنند. زوائد فالانژیال در تشکیل شبکهٔ رأسی مشارکت دارند. در سمت خارجی سلول‌های هنسن و کلودیوس قرار دارند. غشای تکتوریال از لیمبوس مارپیچی امتداد می‌یابد. بلندترین استریوسیلیاهای سلول خارجی با آن ارتباط دارند، اما دستهٔ مویی داخلی به همان شکل در آن فرونرفته است. تعداد تقریبی سلول‌های داخلی ۳۵۰۰ و خارجی ۱۲۰۰۰ است.",
+    "Inner and outer pillar cells form the triangular tunnel of Corti. Deiters’ cells support OHCs; inner phalangeal cells support IHCs. Phalangeal processes contribute to the reticular lamina. Hensen’s and Claudius cells lie laterally. The tectorial membrane extends from the spiral limbus. Tall OHC stereocilia couple to it; IHC bundles are not embedded in the same manner. Approximately 3,500 IHCs and 12,000 OHCs are present."
+  ),
+  next:P(
+    "سلول‌های مویی خارجی به حرکت مکانیکی حلزون بازخورد می‌دهند.",
+    "Outer hair cells feed energy back into cochlear mechanics."
+  )
+},
+
+{
+  name:P("تقویت‌کنندهٔ حلزونی","Outer Hair Cells · Prestin"),
+  group:2,
+  model:"ohc",
+  focus:"",
+  duration:32,
+  refs:[
+    ["MB",14,28],
+    ["MO",41,42],
+    ["MO",45,46],
+    ["SH",470,23]
+  ],
+  summary:P(
+    "سلول‌های مویی خارجی سلول‌هایی کشیده و استوانه‌ای هستند که می‌توانند در پاسخ به تغییر ولتاژ غشایی طول خود را تغییر دهند.",
+    "Outer hair cells are elongated cylindrical cells capable of voltage-dependent changes in length."
+  ),
+  cause:P(
+    "پروتئین حرکتی پرستین در دیوارهٔ جانبی سلول، تغییر ولتاژ را به تغییر طول تبدیل می‌کند و در تقویت فعال حرکت حلزون نقش دارد.",
+    "Prestin in the lateral cell membrane converts voltage changes into length changes, contributing to active cochlear amplification."
+  ),
+  detail:P(
+    "دسته‌های مویی سلول‌های خارجی در نمای سطحی معمولاً الگوی V یا W دارند. انحراف آن‌ها جریان تبدیل مکانیکی‌ـ‌الکتریکی را تغییر می‌دهد. دپلاریزاسیون موجب کوتاه‌شدن و هایپرپلاریزاسیون موجب بلندشدن سلول می‌شود. بازخورد فعال به جبران اتلاف انرژی، افزایش حساسیت و تیزترشدن تنظیم فرکانسی کمک می‌کند. این اثر در سطوح پایین محرک برجسته‌تر است و در فشردگی غیرخطی نقش دارد. گسیل‌های صوتی گوش با فعالیت مکانیکی فعال حلزون ارتباط دارند، اما ثبت آن‌ها به سلامت مسیر انتقال گوش میانی نیز وابسته است.",
+    "OHC bundles typically have V- or W-shaped surface patterns. Deflection changes mechanotransduction current. Depolarization shortens the cell and hyperpolarization lengthens it. Active feedback helps compensate energy loss and improves sensitivity and tuning, especially at low levels. It contributes to compression and otoacoustic emissions. OAE measurement also depends on middle-ear transmission."
+  ),
+  next:P(
+    "حرکت تنظیم‌شدهٔ تیغه، سلول‌های مویی داخلی را تحریک می‌کند.",
+    "The enhanced partition motion stimulates inner hair cells."
+  )
+},
+
+{
+  name:P("تبدیل مکانیکی‌ـ‌الکتریکی","Inner Hair Cell · MET"),
+  group:2,
+  model:"ihc",
+  focus:"",
+  duration:48,
+  refs:[
+    ["MB",13,27],
+    ["MB",14,28],
+    ["MB",17,31],
+    ["MO",14,15],
+    ["SH",471,24]
+  ],
+  summary:P(
+    "سلول مویی داخلی دارای قاعدهٔ پهن و گردن باریک است. این سلول بخش عمدهٔ اطلاعات حسی حلزون را به فیبرهای آوران نوع یک منتقل می‌کند.",
+    "The flask-shaped inner hair cell has a broad base and narrow neck. It provides most cochlear sensory input to type I afferents."
+  ),
+  cause:P(
+    "انحراف استریوسیلیا، بازشدن کانال‌های MET، ورود یون‌ها، تغییر پتانسیل گیرنده و آزادسازی گلوتامات را به دنبال دارد.",
+    "Bundle deflection changes MET-channel opening, ionic entry, graded receptor potential and glutamate release."
+  ),
+  detail:P(
+    "اندولنف غنی از پتاسیم در اسکالای مدیا نسبت به پری‌لنف حدود ۸۰ میلی‌ولت پتانسیل مثبت دارد. پتانسیل درون سلول مویی نسبت به فضای خارج قاعده‌ای منفی است. اختلاف الکتروشیمیایی حاصل، ورود عمدتاً پتاسیم از کانال‌های تبدیل را تسهیل می‌کند. تیپ‌لینک‌ها اتصالات مکانیکی میان استریوسیلیاهای مجاورند، نه سیم الکتریکی. دپلاریزاسیون سلول موجب فعال‌شدن کانال‌های کلسیمی وابسته به ولتاژ در غشای قاعده‌ای می‌شود. کلسیم آزادسازی گلوتامات از سیناپس نواری را تحریک می‌کند. پتانسیل عمل در فیبر عصبی ایجاد می‌شود، نه در خود سلول مویی بالغ.",
+    "Potassium-rich endolymph is about +80 mV relative to perilymph. Hair-cell interiors are negative relative to the basal extracellular space. This electrochemical environment supports mainly potassium entry through MET channels. Tip links are mechanical connections. Depolarization activates basolateral voltage-dependent calcium channels. Calcium promotes glutamate release at ribbon synapses. Action potentials arise in the nerve fiber rather than the mature receptor cell."
+  ),
+  next:P(
+    "تحریک کافی پایانهٔ آوران باعث ایجاد پتانسیل عمل در فیبر شنوایی می‌شود.",
+    "Sufficient afferent excitation initiates an auditory nerve action potential."
+  )
+},
+
+{
+  name:P("گانگلیون مارپیچی و عصب شنوایی","Spiral Ganglion & Auditory Nerve"),
+  group:3,
+  model:"nerve",
+  focus:"nerve",
+  duration:28,
+  refs:[
+    ["MB",17,31],
+    ["MO",13,14],
+    ["SH",472,25],
+    ["GR",476,7]
+  ],
+  summary:P(
+    "جسم سلولی نورون‌های دوقطبی شنوایی در گانگلیون مارپیچی و درون کانال روزنتال قرار دارد. زوائد مرکزی آن‌ها بخش حلزونی عصب هشتم را تشکیل می‌دهند.",
+    "Bipolar auditory neuron cell bodies occupy the spiral ganglion in Rosenthal’s canal. Their central processes form the cochlear division of CN VIII."
+  ),
+  cause:P(
+    "الگوی تخلیهٔ مجموعه‌ای از فیبرهای دارای فرکانس مشخصه و حساسیت‌های متفاوت، اطلاعات صوتی را به ساقهٔ مغز می‌رساند.",
+    "Population activity across fibers with different characteristic frequencies and sensitivities conveys auditory information to the brainstem."
+  ),
+  detail:P(
+    "حدود ۳۰ هزار فیبر آوران شنوایی در انسان گزارش شده است. تقریباً ۹۰ تا ۹۵ درصد آن‌ها از نوع یک هستند و به سلول‌های مویی داخلی متصل می‌شوند. یک سلول داخلی با چندین فیبر نوع یک ارتباط دارد. فیبرهای نازک نوع دو با چندین سلول مویی خارجی ارتباط برقرار می‌کنند. زوائد محیطی از سوراخ‌های لامینای مارپیچی استخوانی عبور می‌کنند و زوائد مرکزی از مجرای شنوایی داخلی به سمت زاویهٔ پل‌ـ‌مخچه‌ای ادامه می‌یابند.",
+    "Approximately 30,000 afferent auditory fibers are reported in humans. Roughly 90–95% are type I fibers associated with IHCs. Multiple type I fibers contact one IHC, while individual thin type II fibers contact several OHCs. Peripheral processes traverse openings in the osseous spiral lamina. Central axons pass through the internal acoustic meatus toward the cerebellopontine angle."
+  ),
+  next:P(
+    "فیبرهای عصب شنوایی به هسته‌های حلزونی همان سمت وارد می‌شوند.",
+    "Auditory nerve fibers enter the ipsilateral cochlear nuclei."
+  )
+},
+
+{
+  name:P("هسته‌های حلزونی","Cochlear Nuclei"),
+  group:4,
+  model:"brainstem",
+  focus:"",
+  duration:26,
+  refs:[["MB",1,15],["MB",2,16]],
+  summary:P(
+    "هسته‌های حلزونی در ناحیهٔ اتصال پل مغزی و بصل‌النخاع، نخستین ایستگاه اصلی پردازش مرکزی ورودی عصب شنوایی هستند.",
+    "The cochlear nuclei near the pontomedullary junction form the first major central processing station for auditory nerve input."
+  ),
+  cause:P(
+    "ورودی عصب شنوایی میان بخش‌های پشتی و شکمی توزیع می‌شود و مسیرهای پردازشی موازی شکل می‌گیرند.",
+    "Auditory nerve inputs distribute across dorsal and ventral divisions, initiating parallel processing pathways."
+  ),
+  detail:P(
+    "هستهٔ حلزونی شکمی شامل بخش‌های قدامی و خلفی است. انواع نورون‌های این مجموعه به ویژگی‌هایی مانند زمان آغاز محرک، نظم زمانی و ساختار طیفی پاسخ‌های متفاوت نشان می‌دهند. هستهٔ پشتی نیز در تحلیل الگوهای طیفی و ادغام برخی ورودی‌های غیرشنوایی نقش دارد. خروجی این مجموعه الزاماً از تمام ایستگاه‌های بعدی به ترتیب واحد عبور نمی‌کند.",
+    "The ventral nucleus includes anterior and posterior subdivisions. Different neuronal classes encode onset, temporal precision and spectral structure. The dorsal nucleus also processes spectral patterns and integrates selected non-auditory inputs. Not every output follows one obligatory sequence."
+  ),
+  next:P(
+    "بخشی از خروجی‌ها به شبکه‌های دوگوشی ساقهٔ مغز و بخشی به راه‌های صعودی دیگر می‌روند.",
+    "Some outputs reach binaural circuits, while others ascend through parallel routes."
+  )
+},
+
+{
+  name:P("کمپلکس زیتونی فوقانی","Superior Olivary Complex"),
+  group:4,
+  model:"brainstem",
+  focus:"",
+  duration:30,
+  refs:[["MB",2,16],["MO",21,22],["SH",458,11]],
+  summary:P(
+    "کمپلکس زیتونی فوقانی در قسمت تحتانی پل مغزی، یکی از نخستین محل‌های مهم همگرایی ورودی از دو گوش است.",
+    "The superior olivary complex in the caudal pons is an important early site of binaural convergence."
+  ),
+  cause:P(
+    "اختلاف زمان رسیدن صوت و اختلاف سطح آن در دو گوش، اطلاعات لازم برای مکان‌یابی افقی را فراهم می‌کنند.",
+    "Interaural time and level differences provide major cues for horizontal localization."
+  ),
+  detail:P(
+    "زیتون فوقانی داخلی یا MSO به اختلاف‌های زمانی حساس است، به‌ویژه در پردازش فرکانس‌های پایین. زیتون فوقانی خارجی یا LSO در مقایسهٔ سطح دوگوشی با کمک ورودی‌های تحریکی و مهاری نقش دارد. هستهٔ داخلی جسم ذوزنقه‌ای در مسیر مهاری مرتبط با LSO مشارکت می‌کند. اختلاف زمانی بیشینه در مدل سادهٔ سر انسان در حد ۰٫۶ تا ۰٫۷ میلی‌ثانیه است. این سامانه شامل مسیرهای متقاطع و غیرمتقاطع است.",
+    "MSO is sensitive to interaural timing, especially at low frequencies. LSO contributes to level comparison through excitatory and inhibitory inputs, including circuits involving the medial nucleus of the trapezoid body. Maximum interaural delay in simplified adult-head models is around 0.6–0.7 ms. Both crossed and uncrossed projections participate."
+  ),
+  next:P(
+    "خروجی‌های تک‌گوشی و دوگوشی در مسیرهای صعودی ادامه پیدا می‌کنند.",
+    "Monaural and binaural outputs continue along ascending pathways."
+  )
+},
+
+{
+  name:P("لمنیسک جانبی و کولیکولوس تحتانی","Lateral Lemniscus & Inferior Colliculus"),
+  group:4,
+  model:"brainstem",
+  focus:"",
+  duration:28,
+  refs:[["MB",1,15],["MB",2,16]],
+  summary:P(
+    "لمنیسک جانبی یکی از راه‌های اصلی صعود اطلاعات شنوایی است و کولیکولوس تحتانی در مغز میانی مرکز مهم همگرایی این اطلاعات محسوب می‌شود.",
+    "The lateral lemniscus is a major ascending auditory route. The inferior colliculus in the midbrain is an important integration center."
+  ),
+  cause:P(
+    "ورودی از چند مسیر ساقهٔ مغز با پردازش الگوهای زمانی، طیفی و فضایی یکپارچه می‌شود.",
+    "Multiple brainstem inputs converge for temporal, spectral and spatial integration."
+  ),
+  detail:P(
+    "لمنیسک جانبی مجموعه‌ای از رشته‌ها و هسته‌های مرتبط است، نه یک کابل یکنواخت. کولیکولوس تحتانی در بخش پشتی مغز میانی قرار دارد و ورودی‌هایی از هسته‌های حلزونی، کمپلکس زیتونی و هسته‌های لمنیسک جانبی دریافت می‌کند. سازمان تونوتوپیک در بخش‌هایی از آن حفظ می‌شود. ارتباط میان دو کولیکولوس و ارتباطات نزولی، پردازش را از یک زنجیرهٔ ساده پیچیده‌تر می‌کنند.",
+    "The lateral lemniscus comprises fibers and associated nuclei. The inferior colliculus occupies the dorsal midbrain and receives inputs from cochlear nuclei, superior olivary circuits and nuclei of the lateral lemniscus. Tonotopic organization persists in parts of it. Commissural and descending connections add further complexity."
+  ),
+  next:P(
+    "بخش مهمی از پیام‌ها از بازوی کولیکولوس تحتانی به تالاموس می‌روند.",
+    "Major outputs travel through the brachium of the inferior colliculus toward the thalamus."
+  )
+},
+
+{
+  name:P("جسم زانویی داخلی تالاموس","Medial Geniculate Body"),
+  group:4,
+  model:"brain",
+  focus:"",
+  duration:27,
+  refs:[["MB",1,15],["MB",2,16]],
+  summary:P(
+    "جسم زانویی داخلی در بخش خلفی تالاموس، ایستگاه اصلی تالاموسی مسیر شنوایی است.",
+    "The medial geniculate body in the posterior thalamus is the main auditory thalamic relay."
+  ),
+  cause:P(
+    "ورودی‌های سازمان‌یافتهٔ مغز میانی در شبکه‌های تالاموسی پردازش و به نواحی شنوایی قشر منتقل می‌شوند.",
+    "Organized midbrain inputs are processed by thalamic circuits and transmitted to auditory cortex."
+  ),
+  detail:P(
+    "جسم زانویی داخلی دارای بخش‌های شکمی، پشتی و داخلی با الگوهای اتصال متفاوت است. مسیر اصلی تونوتوپیک از بخش مرکزی کولیکولوس تحتانی به بخش شکمی جسم زانویی داخلی و از آنجا به نواحی اولیهٔ قشر شنوایی می‌رسد. تالاموس تحت تأثیر بازخورد قشری نیز قرار دارد و صرفاً یک اتصال غیرفعال نیست.",
+    "The MGB has ventral, dorsal and medial divisions with distinct connections. A principal tonotopic pathway links central inferior colliculus to ventral MGB and primary auditory cortex. Corticothalamic feedback also influences this active relay."
+  ),
+  next:P(
+    "تابش‌های شنوایی اطلاعات را از راه مادهٔ سفید به سطح فوقانی لوب گیجگاهی می‌رسانند.",
+    "Auditory radiations carry information through white matter to the superior temporal plane."
+  )
+},
+
+{
+  name:P("قشر شنوایی اولیه","Primary Auditory Cortex · A1"),
+  group:5,
+  model:"brain",
+  focus:"cortex",
+  duration:37,
+  refs:[["MB",1,15],["MB",2,16]],
+  summary:P(
+    "قشر شنوایی اولیه عمدتاً در ناحیهٔ شکنج‌های عرضی هشل، روی سطح فوقانی لوب گیجگاهی و در عمق شیار جانبی مغز قرار دارد.",
+    "Primary auditory cortex lies mainly on Heschl’s transverse gyri on the superior temporal plane, within the lateral sulcus."
+  ),
+  cause:P(
+    "جمعیت‌های مختلف نورونی، فرکانس، زمان‌بندی و ویژگی‌های پیچیدهٔ صوت را در نقشه‌ها و شبکه‌های توزیع‌شده بازنمایی می‌کنند.",
+    "Neural populations represent frequency, timing and complex sound features in distributed cortical maps and networks."
+  ),
+  detail:P(
+    "در قشر شنوایی اولیه و نواحی مجاور، گرادیان‌های فرکانسی متعددی وجود دارد. نورون‌های مختلف به ویژگی‌های متفاوت محرک حساس‌اند. نواحی هسته‌ای شنوایی با نواحی پیرامونی و شبکه‌های وسیع‌تر گیجگاهی، پیشانی و آهیانه‌ای در ارتباط‌اند. شناخت گفتار، موسیقی و تجربهٔ آگاهانهٔ صدا را نمی‌توان به یک نقطه یا صرفاً A1 نسبت داد. نمایش رنگی این مرحله مفهومی است و نقشهٔ واقعی تصویربرداری مغزی نیست.",
+    "Multiple frequency gradients occur in primary and adjacent auditory cortex. Neurons exhibit different sensitivities to sound features. Core and surrounding auditory regions interact with broader temporal, frontal and parietal networks. Speech, music recognition and conscious auditory experience cannot be assigned solely to A1. The activity map is conceptual, not functional imaging."
+  ),
+  next:P(
+    "سفر از تغییرات فشار هوا تا بازنمایی عصبی صوت به پایان رسید.",
+    "The journey from air-pressure fluctuations to neural representations is complete."
+  )
+}
+
+];
+
+const groups=[
+
+  P("گوش خارجی","EXTERNAL EAR"),
+
+  P("گوش میانی","MIDDLE EAR"),
+
+  P("گوش داخلی","INNER EAR"),
+
+  P("عصب شنوایی محیطی","PERIPHERAL NERVE"),
+
+  P("مسیر شنوایی مرکزی","CENTRAL PATHWAY"),
+
+  P("قشر شنوایی","AUDITORY CORTEX")
+
+];
+
+const MET=[
+
+  P("حرکت موضعی تیغهٔ حلزونی",
+    "Local cochlear partition motion"),
+
+  P("انحراف دستهٔ مویی به سمت استریوسیلیاهای بلندتر",
+    "Bundle deflection toward taller stereocilia"),
+
+  P("افزایش کشش تیپ‌لینک و احتمال بازشدن کانال MET",
+    "Tip-link tension increases MET-channel opening"),
+
+  P("ورود عمدتاً پتاسیم و سهمی از یون‌های کلسیم",
+    "Mainly potassium and some calcium enter"),
+
+  P("دپلاریزاسیون و ایجاد پتانسیل گیرندهٔ تدریجی",
+    "Depolarization produces a graded receptor potential"),
+
+  P("بازشدن کانال‌های کلسیمی وابسته به ولتاژ",
+    "Voltage-gated calcium channels open"),
+
+  P("ورود کلسیم و آزادسازی گلوتامات از سیناپس نواری",
+    "Calcium triggers ribbon-synapse glutamate release"),
+
+  P("فعال‌شدن گیرنده‌های گلوتامات روی پایانهٔ آوران",
+    "Glutamate activates afferent receptors"),
+
+  P("ایجاد پتانسیل عمل در فیبر عصب شنوایی",
+    "Action potential in the auditory nerve fiber")
+
+];
+
+function metStep(){
+
+  return clamp(
+    Math.floor(clamp((progress()-.08)/.84)*9),
+    0,8
+  );
+
+}
+
+/* ==========================================================
+ 04. ORIGINAL VECTOR MEDICAL ILLUSTRATIONS
+=========================================================== */
+
+const defs=`
+<defs>
+
+  <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="#f1c4ad"/>
+    <stop offset=".46" stop-color="#d99584"/>
+    <stop offset="1" stop-color="#97605d"/>
+  </linearGradient>
+
+  <radialGradient id="cavity">
+    <stop stop-color="#633c43"/>
+    <stop offset=".65" stop-color="#a45f59"/>
+    <stop offset="1" stop-color="#da9780"/>
+  </radialGradient>
+
+  <linearGradient id="bone" x1="0" y1="0" x2="1" y2=".65">
+    <stop stop-color="#a87e59"/>
+    <stop offset=".23" stop-color="#eed0a3"/>
+    <stop offset=".52" stop-color="#fff1cf"/>
+    <stop offset=".78" stop-color="#dbb483"/>
+    <stop offset="1" stop-color="#926947"/>
+  </linearGradient>
+
+  <linearGradient id="tissue" x1="0" y1="0" x2="1" y2=".4">
+    <stop stop-color="#975c5b"/>
+    <stop offset=".3" stop-color="#e7a297"/>
+    <stop offset=".62" stop-color="#efb3a3"/>
+    <stop offset="1" stop-color="#b5706a"/>
+  </linearGradient>
+
+  <linearGradient id="support" x1="0" y1="0" x2=".85" y2="1">
+    <stop stop-color="#e2c6aa"/>
+    <stop offset="1" stop-color="#927971"/>
+  </linearGradient>
+
+  <linearGradient id="perilymph" x1="0" y1="0" x2=".2" y2="1">
+    <stop stop-color="#36647e"/>
+    <stop offset="1" stop-color="#193748"/>
+  </linearGradient>
+
+  <linearGradient id="endo" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#588b86"/>
+    <stop offset="1" stop-color="#234d53"/>
+  </linearGradient>
+
+  <linearGradient id="tectorial" x1="0" y1="0" x2=".2" y2="1">
+    <stop stop-color="#dce9e2" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#88b5b0" stop-opacity=".62"/>
+  </linearGradient>
+
+  <radialGradient id="nucleus" cx=".36" cy=".29" r=".8">
+    <stop stop-color="#c98790"/>
+    <stop offset="1" stop-color="#663c55"/>
+  </radialGradient>
+
+  <linearGradient id="drum" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="#d9d2b9"/>
+    <stop offset=".48" stop-color="#9da8a5"/>
+    <stop offset="1" stop-color="#596e76"/>
+  </linearGradient>
+
+  <linearGradient id="brain" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="#dfaba0"/>
+    <stop offset=".48" stop-color="#bc817e"/>
+    <stop offset="1" stop-color="#754c5a"/>
+  </linearGradient>
+
+  <radialGradient id="halo">
+    <stop stop-color="#8af1d9" stop-opacity=".32"/>
+    <stop offset="1" stop-color="#8af1d9" stop-opacity="0"/>
+  </radialGradient>
+
+  <pattern id="trabecula" width="37" height="32"
+           patternUnits="userSpaceOnUse">
+    <rect width="37" height="32" fill="#cfb08b"/>
+    <path d="M3 4Q13 -2 15 8T8 17Q0 12 3 4
+             M23 15Q35 9 34 22T22 28Q17 24 23 15"
+          fill="#89644f" opacity=".77"/>
+    <path d="M4 21Q11 18 15 26M22 3L30 6"
+          stroke="#f0d8ab" stroke-width="3"/>
+  </pattern>
+
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="8" stdDeviation="11"
+                  flood-color="#020b13" flood-opacity=".42"/>
+  </filter>
+
+  <marker id="arrow" markerWidth="7" markerHeight="7"
+          refX="6" refY="3" orient="auto">
+    <path d="M0 0L6 3L0 6Z" fill="#79e3cb"/>
+  </marker>
+
+  <marker id="goldArrow" markerWidth="7" markerHeight="7"
+          refX="6" refY="3" orient="auto">
+    <path d="M0 0L6 3L0 6Z" fill="#ecc18b"/>
+  </marker>
+
+</defs>`;
+
+function path(d,fill="none",stroke="none",width=1,extra=""){
+
+  return `<path d="${d}" fill="${fill}" stroke="${stroke}"
+          stroke-width="${width}" stroke-linecap="round"
+          stroke-linejoin="round" ${extra}/>`;
+
+}
+
+function ellipse(x,y,rx,ry,fill,stroke="none",width=1,extra=""){
+
+  return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"
+          fill="${fill}" stroke="${stroke}" stroke-width="${width}"
+          ${extra}/>`;
+
+}
+
+function dot(x,y,r,color,extra=""){
+
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"
+          ${extra}/>`;
+
+}
+
+function line(x1,y1,x2,y2,color,width=1,extra=""){
+
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+          stroke="${color}" stroke-width="${width}"
+          stroke-linecap="round" ${extra}/>`;
+
+}
+
+function txt(x,y,value,color="#c7dce6",size=15,extra=""){
+
+  return `<text x="${x}" y="${y}"
+          text-anchor="middle"
+          direction="${S.lang?"ltr":"rtl"}"
+          font-size="${size}" fill="${color}"
+          ${extra}>${escapeHTML(value)}</text>`;
+
+}
+
+function latin(x,y,value,color="#c8dce8",size=14){
+
+  return `<text x="${x}" y="${y}" text-anchor="middle"
+          direction="ltr" fill="${color}" font-size="${size}"
+          font-family="Manrope,Arial">${escapeHTML(value)}</text>`;
+
+}
+
+function label(x,y,tx,ty,fa,en){
+
+  if(!S.labels)return "";
+
+  const middle=x+(tx-x)*.54;
+
+  return `
+
+    ${path(
+      `M${x} ${y} L${middle} ${ty-5} L${tx} ${ty-5}`,
+      "none","#a3c4cba5",1.15
+    )}
+
+    ${dot(x,y,3,"#91e2d2")}
+
+    <text class="lab"
+          x="${tx}" y="${ty}"
+          text-anchor="middle"
+          direction="${S.lang?"ltr":"rtl"}">
+
+      ${escapeHTML(T(fa,en))}
+
+    </text>
+
+  `;
+
+}
+
+function group(content,transform="",extra=""){
+
+  return `<g transform="${transform}" ${extra}>${content}</g>`;
+
+}
+
+function polyline(points,color,width=2,extra=""){
+
+  return `<polyline points="${points.map(p=>p.join(",")).join(" ")}"
+          fill="none" stroke="${color}" stroke-width="${width}"
+          stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+
+}
+
+function movingMarker(points,q,color="#ecc18b",r=4){
+
+  if(S.amplitude===0)return "";
+
+  q=((q%1)+1)%1;
+
+  const pos=q*(points.length-1);
+
+  const a=Math.floor(pos);
+
+  const b=Math.min(points.length-1,a+1);
+
+  const k=pos-a;
+
+  const x=lerp(points[a][0],points[b][0],k);
+
+  const y=lerp(points[a][1],points[b][1],k);
+
+  return dot(x,y,r,color);
+
+}
+
+function waveEnvelope(x,impaired=S.impaired){
+
+  const q=peak();
+
+  const width=(x<q?.17:.065)*
+    (1+S.amplitude*.54)*
+    (impaired?1.65:1);
+
+  const gain=impaired
+    ?S.amplitude*.40
+    :Math.pow(S.amplitude,.43);
+
+  return gain*Math.exp(-Math.pow((x-q)/width,2));
+
+}
+
+function mechanicalMotion(){
+
+  const k=3.5+F()*3.6;
+
+  const motion=S.reduced?.35:1;
+
+  const attenuation=S.conductive?.22:1;
+
+  return Math.sin(S.time*k)*
+    S.amplitude*
+    motion*
+    attenuation;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  A. PINNA
+  References: Gray 472, Speech 449, Møller Fig. 1.2
+────────────────────────────────────────────────────────── */
+
+function pinnaAtlas(){
+
+  let s="";
+
+  s+=ellipse(420,256,253,218,"url(#halo)");
+
+  s+=group(`
+
+    ${path(
+      "M410 46 C300 31 236 108 245 214 C249 271 275 308 286 366 C299 425 344 469 393 449 C438 432 429 397 451 356 C469 330 512 317 511 280 C511 249 489 231 488 202 C517 134 492 63 410 46Z",
+      "url(#skin)","#e4af96",2
+    )}
+
+    ${path(
+      "M405 74 C316 66 274 144 281 218 C290 273 309 309 337 331 C369 351 389 319 410 287 C436 248 459 226 470 182 C484 120 455 79 405 74Z",
+      "url(#cavity)"
+    )}
+
+    ${path(
+      "M384 111 C328 106 304 163 312 215 C321 252 334 275 361 286 C386 288 406 258 419 228 C431 201 418 176 431 149",
+      "none","#efbaa1",23
+    )}
+
+    ${path(
+      "M327 183 C347 144 371 144 381 108",
+      "none","#e5a38c",15
+    )}
+
+    ${path(
+      "M316 202 C327 158 313 133 334 110",
+      "none","#e4a18b",13
+    )}
+
+    ${path(
+      "M428 133 C406 150 396 168 397 183 C414 194 443 183 465 163",
+      "#b97468","#d79982",5
+    )}
+
+    ${path(
+      "M344 289 C319 263 328 220 370 207 C404 196 433 208 438 230 C447 258 401 313 363 308Z",
+      "url(#cavity)"
+    )}
+
+    ${path(
+      "M447 203 C421 184 394 183 380 198 C361 217 372 225 393 219",
+      "none","#efb6a1",12
+    )}
+
+    ${ellipse(411,253,29,35,"#52363a")}
+
+    ${ellipse(411,253,19,26,"#271f28")}
+
+    ${path(
+      "M465 230 C439 219 423 238 432 263 C443 284 467 288 481 271 C491 252 481 243 465 230Z",
+      "url(#skin)","#e6a78d",2
+    )}
+
+    ${path(
+      "M342 318 C350 289 382 286 398 307 C389 328 358 342 342 318Z",
+      "url(#skin)"
+    )}
+
+    ${path(
+      "M398 331 C426 348 425 389 399 414 C365 441 319 414 318 380 C314 349 354 332 398 331Z",
+      "url(#skin)"
+    )}
+
+    ${path(
+      "M443 204 C495 79 381 38 307 100 C230 170 287 291 307 324",
+      "none","#f3c8b1",13
+    )}
+
+    ${path(
+      "M304 326 C319 349 339 349 354 338",
+      "none","#ba7466",4
+    )}
+
+  `,"",'filter="url(#shadow)"');
+
+  const angle=S.elevation;
+
+  for(let i=0;i<6;i++){
+
+    const q=(S.time*.21+i/6)%1;
+
+    const x=705-q*201;
+
+    const y=237-(1-q)*angle*1.8;
+
+    const a=20+(1-q)*66;
+
+    const opacity=S.amplitude*(.35+.55*q);
+
+    s+=path(
+      `M${x+15} ${y-a} Q${x-23} ${y} ${x+15} ${y+a}`,
+      "none","#79e3cb",2.2,
+      `opacity="${opacity}"`
+    );
+
+  }
+
+  s+=label(272,128,140,83,"هلیکس","Helix");
+
+  s+=label(321,225,129,187,"آنتی‌هلیکس","Antihelix");
+
+  s+=label(344,143,147,132,"حفرهٔ مثلثی","Triangular fossa");
+
+  s+=label(290,214,115,256,"حفرهٔ اسکافوئید","Scapha");
+
+  s+=label(363,272,138,329,"کونکا","Concha");
+
+  s+=label(374,389,175,421,"نرمهٔ گوش","Lobule");
+
+  s+=label(462,250,606,302,"تراگوس","Tragus");
+
+  s+=label(401,251,617,355,"دهانهٔ مجرا","Meatus");
+
+  s+=label(367,314,585,404,"آنتی‌تراگوس","Antitragus");
+
+  s+=txt(
+    624,55,
+    T("جبهه‌های فشار","Pressure fronts"),
+    "#79e3cb",15
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  B. EAR CANAL
+────────────────────────────────────────────────────────── */
+
+function canalAtlas(){
+
+  const t=S.time;
+
+  let s="";
+
+  s+=path(
+    "M85 115 Q149 63 238 96 L292 120 Q371 98 430 113 L620 86 L695 142 L687 392 L589 422 L472 371 Q330 340 226 385 L123 386Z",
+    "url(#trabecula)","#e2c8a2",3
+  );
+
+  s+=path(
+    "M68 164 Q130 110 208 142 Q257 159 302 175 L305 322 Q227 323 170 355 Q112 371 68 333Z",
+    "url(#skin)"
+  );
+
+  const mainPath=
+    "M73 238 C161 257 186 197 263 207 C350 215 366 260 451 252 Q545 242 604 225";
+
+  s+=path(mainPath,"none","#a86a5c",127);
+
+  s+=path(mainPath,"none","#e6a28c",109);
+
+  s+=path(mainPath,"none","#533c42",88);
+
+  s+=path(mainPath,"none","#795149",79);
+
+  s+=path(
+    "M507 216 Q524 211 541 208 M506 277 Q520 267 537 266",
+    "none","#e7ad97",10
+  );
+
+  for(let i=0;i<14;i++){
+
+    const x=82+i*11;
+
+    const y=203-15*Math.sin(i*.45);
+
+    s+=path(
+      `M${x} ${y} q-6 10 2 17`,
+      "none","#432e31",2
+    );
+
+  }
+
+  const gain=
+    1+1.9*Math.exp(
+      -Math.pow(Math.log(S.frequency/3000)/.5,2)
+    );
+
+  for(let i=0;i<36;i++){
+
+    const q=i/35;
+
+    const x=92+q*480;
+
+    const y=232-25*Math.sin(q*TAU)+8*q;
+
+    const phi=t*5-q*TAU*(1+F()*3);
+
+    const pressure=Math.sin(phi)*S.amplitude;
+
+    const localGain=lerp(1,gain,q);
+
+    const alpha=clamp(
+      Math.abs(pressure)*localGain*.62,0,.84
+    );
+
+    s+=line(
+      x,y-24,x,y+24,
+      pressure>0?"#79e3cb":"#8cbfee",
+      4,`opacity="${alpha}"`
+    );
+
+  }
+
+  const d=mechanicalMotion()*8;
+
+  s+=path(
+    `M585 168 Q${585+d} 235 633 287`,
+    "none","#c8dddf",9
+  );
+
+  s+=path(
+    "M610 169Q653 143 675 176L671 288L633 287",
+    "#bf786a55"
+  );
+
+  s+=label(186,152,159,66,"بخش غضروفی","Cartilaginous");
+
+  s+=label(400,135,408,59,"بخش استخوانی","Bony canal");
+
+  s+=label(514,217,544,121,"ایستموس","Isthmus");
+
+  s+=label(611,252,681,331,"پردهٔ صماخ","Eardrum");
+
+  s+=label(129,206,131,409,"مو و سرومن","Hair and cerumen");
+
+  s+=line(95,446,605,446,"#b5cbd3",1);
+
+  s+=line(95,437,95,455,"#b5cbd3",1);
+
+  s+=line(605,437,605,455,"#b5cbd3",1);
+
+  s+=latin(350,469,"≈ 25 mm","#d7c6ad",15);
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  C. TYMPANIC MEMBRANE
+────────────────────────────────────────────────────────── */
+
+function drumAtlas(){
+
+  const d=mechanicalMotion()*9;
+
+  let s="";
+
+  s+=ellipse(340,244,185,202,"#6f5150","#cfa294",5);
+
+  s+=ellipse(
+    340,244,166,184,
+    "url(#drum)","#d8c7aa",3
+  );
+
+  for(let i=0;i<70;i++){
+
+    const a=i/70*TAU;
+
+    if(Math.sin(a)<-.67)continue;
+
+    const x=340+Math.cos(a)*158;
+
+    const y=244+Math.sin(a)*175;
+
+    s+=line(
+      344+d,270,
+      x,y,
+      "#e7e0c54f",
+      1.05
+    );
+
+  }
+
+  for(let i=0;i<6;i++){
+
+    const r=133+i*5;
+
+    s+=ellipse(
+      340,244,r,r*1.09,
+      "none","#e8e2cc35",1
+    );
+
+  }
+
+  s+=path(
+    "M266 79 Q340 34 414 79 Q410 112 382 112 L298 112 Q269 111 266 79Z",
+    "#c89a8f","#efb8a3",2
+  );
+
+  s+=path(
+    `M390 129 Q${371+d*.7} 192 ${344+d} 270`,
+    "none","#f0d4aa",16
+  );
+
+  s+=dot(390,129,12,"#efd3aa");
+
+  s+=dot(344+d,270,8,"#ffe7ae");
+
+  s+=path(
+    `M${344+d} 270L435 370L386 382Z`,
+    "#fff6ce73"
+  );
+
+  s+=label(340,85,151,69,"پارس فلاکسیدا","Pars flaccida");
+
+  s+=label(239,285,119,285,"پارس تنسا","Pars tensa");
+
+  s+=label(397,125,594,78,"زائدهٔ جانبی چکشی","Lateral process");
+
+  s+=label(369,198,622,167,"دستهٔ چکشی","Manubrium");
+
+  s+=label(344,270,623,264,"امبو","Umbo");
+
+  s+=label(402,351,628,372,"مخروط نور","Cone of light");
+
+  s+=label(507,300,624,440,"آنولوس","Annulus");
+
+  s+=txt(
+    366,476,
+    T("رشته‌های شعاعی و حلقوی در لایهٔ فیبری",
+      "Radial and circular fibrous layers"),
+    "#95b3c2",13
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  D. ARTICULATED OSSICLES
+────────────────────────────────────────────────────────── */
+
+function ossicleAtlas(){
+
+  const d=mechanicalMotion();
+
+  const angle=-d*4.8;
+
+  const k=d*6;
+
+  let s="";
+
+  s+=path(
+    "M138 135 Q205 82 330 78 Q470 86 554 162 Q612 248 563 343 Q463 436 315 421 Q178 398 137 296Z",
+    "#6f45463b","#b7817666",2
+  );
+
+  s+=ellipse(
+    229,292,105,122,
+    "url(#drum)","#d8c7aa",2,
+    'opacity=".75"'
+  );
+
+  s+=path(
+    "M516 253 Q562 214 609 238 Q633 286 596 318 Q550 329 516 301Z",
+    "#5c9cad55","#79e3cb88",2
+  );
+
+  s+=group(`
+
+    ${path(
+      "M238 111 Q235 67 276 51 Q323 39 347 75 Q354 118 333 146 L252 292 Q244 314 220 304 Q200 291 208 262 L249 168 Q226 151 238 111Z",
+      "url(#bone)","#8c6c50",2
+    )}
+
+    ${path(
+      "M237 161 Q264 140 303 140",
+      "url(#bone)","#8c6c50",8
+    )}
+
+    ${path(
+      "M318 84 Q351 48 394 69 Q427 91 414 130 L397 267 Q392 299 370 300 Q346 294 349 268 L364 146 Q336 141 318 116Z",
+      "url(#bone)","#8c6c50",2
+    )}
+
+    ${path(
+      "M318 82 Q342 101 364 146",
+      "none","#996e50",4
+    )}
+
+    ${ellipse(394,290,12,9,"#ecc99e")}
+
+    ${path(
+      "M405 286 Q441 269 468 280",
+      "none","#f0d2a6",12
+    )}
+
+    ${path(
+      "M505 248 Q535 243 547 261 L546 295 Q534 314 505 310 Q481 306 480 279 Q481 253 505 248Z M486 266 Q512 272 513 280 Q510 293 487 292",
+      "url(#bone)","#8c6c50",2
+    )}
+
+    ${dot(405,293,12,"#edd0a3")}
+
+  `,`rotate(${angle} 309 130)`);
+
+  s+=path(
+    "M267 62 Q286 35 305 26",
+    "none","#ae967c",6
+  );
+
+  s+=path(
+    "M165 138 Q190 181 215 225",
+    "none","#bd776f",5
+  );
+
+  s+=path(
+    "M451 218 Q477 228 499 245",
+    "none","#b9706b",5
+  );
+
+  s+=label(294,98,174,55,"چکشی","Malleus");
+
+  s+=label(389,104,511,66,"سندانی","Incus");
+
+  s+=label(521,266,647,206,"رکابی","Stapes");
+
+  s+=label(331,112,459,116,"مفصل چکشی‌ـ‌سندانی","Incudomalleolar joint");
+
+  s+=label(394,290,607,357,"زائدهٔ عدسی‌شکل","Lenticular process");
+
+  s+=label(237,239,108,385,"دستهٔ چکشی","Manubrium");
+
+  s+=label(547,278,665,425,"صفحهٔ پایه","Footplate");
+
+  s+=latin(378,459,"P = F / A","#95b3c2",17);
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  E. WINDOWS AND UNCOILED COCHLEA
+────────────────────────────────────────────────────────── */
+
+function windowsAtlas(){
+
+  const d=mechanicalMotion()*18;
+
+  let s="";
+
+  s+=path(
+    "M175 101 Q382 67 626 107 L626 227 Q386 198 175 227Z",
+    "url(#perilymph)","#a9cedd",2
+  );
+
+  s+=path(
+    "M175 227 Q386 198 626 227 L626 284 Q390 306 175 286Z",
+    "url(#endo)","#91c9bf",2
+  );
+
+  s+=path(
+    "M175 227Q384 197 626 227",
+    "none","#bfdad2",2.5
+  );
+
+  const points=[];
+
+  for(let i=0;i<=150;i++){
+
+    const x=i/150;
+
+    const e=waveEnvelope(x);
+
+    const y=271+
+      Math.sin(S.time*4-x*TAU*(1.2+F()*2.2))*e*19;
+
+    points.push([175+x*451,y]);
+
+  }
+
+  s+=polyline(points,"#e9bd87",3.6);
+
+  s+=path(
+    `M${175+d} 131 Q${133+d} 135 ${106+d} 164`,
+    "none","#f0cca0",12
+  );
+
+  s+=path(
+    `M${175+d} 135 Q${134+d} 201 ${175+d} 202`,
+    "none","#ebc99e",10
+  );
+
+  s+=dot(91+d,168,12,"#ecd0a3");
+
+  s+=path(
+    `M176 303 Q${127-d} ${322-d*.35} 176 345`,
+    "none","#e8a397",8
+  );
+
+  for(let i=0;i<11;i++){
+
+    const q=i/10;
+
+    const a=Math.sin(S.time*3.4-q*TAU);
+
+    const opacity=Math.abs(a)*S.amplitude*.65;
+
+    const x=205+q*382;
+
+    s+=line(
+      x,137,x,209,
+      a>0?"#79e3cb":"#8cbfee",
+      5,
+      `opacity="${opacity}"`
+    );
+
+    s+=line(
+      x,291,x,352,
+      a>0?"#8cbfee":"#79e3cb",
+      5,
+      `opacity="${opacity*.74}"`
+    );
+
+  }
+
+  s+=label(151,168,105,78,"دریچهٔ بیضی","Oval window");
+
+  s+=label(145,322,105,421,"دریچهٔ گرد","Round window");
+
+  s+=label(626,251,650,158,"هلیکوتِرِما","Helicotrema");
+
+  s+=label(405,279,414,419,"غشای پایه","Basilar membrane");
+
+  s+=txt(400,151,"Scala vestibuli","#bdd5e2",15);
+
+  s+=txt(400,248,"Scala media","#b6d7cd",15);
+
+  s+=txt(400,340,"Scala tympani","#bdd5e2",15);
+
+  s+=txt(
+    375,474,
+    T("حلزون بازشده برای نمایش عملکرد",
+      "Uncoiled cochlea for functional display"),
+    "#92adbf",13
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  F. COCHLEAR CROSS-SECTION
+────────────────────────────────────────────────────────── */
+
+function cochlearSection(){
+
+  let s="";
+
+  s+=path(
+    "M112 209 Q111 83 248 58 L548 46 Q650 67 651 204 L642 365 Q566 421 431 406 L210 397 Q116 351 112 209Z",
+    "url(#trabecula)","#e0c39a",3
+  );
+
+  s+=path(
+    "M142 209 Q157 107 280 92 L541 86 Q612 111 610 201 L604 231 Q430 203 198 240Z",
+    "url(#perilymph)","#a9cedd",2
+  );
+
+  s+=path(
+    "M197 240 Q430 203 604 231 L601 294 L278 288 Q213 277 197 240Z",
+    "url(#endo)","#8bc4b8",2
+  );
+
+  s+=path(
+    "M189 302 Q224 374 330 379 L560 371 Q606 348 601 294 L278 288Z",
+    "url(#perilymph)","#a9cedd",2
+  );
+
+  s+=path(
+    "M522 83 L581 82 Q613 105 614 211 L611 296 L563 294 Q580 180 522 83Z",
+    "#d8938a","#f1b9a9",2
+  );
+
+  for(let i=0;i<12;i++){
+
+    const y=117+i*13;
+
+    const x=559+22*Math.sin(i*.67);
+
+    s+=ellipse(x,y,8,4,"#efb1a5");
+
+  }
+
+  s+=path(
+    "M101 272 Q148 239 210 252 L276 289 L212 337 Q145 335 101 272Z",
+    "url(#bone)","#9b7455",2
+  );
+
+  s+=line(198,240,539,102,"#d8e9e1",3);
+
+  s+=path(
+    "M222 238 Q311 207 432 222 Q468 230 469 244 Q413 263 334 258 Q265 259 222 238Z",
+    "url(#tectorial)","#e2f0eb",1.5
+  );
+
+  s+=path(
+    "M277 288 L302 239 L331 239 L331 288Z",
+    "#a88e81"
+  );
+
+  s+=path(
+    "M305 287 L330 245 L356 288Z",
+    "#142b37"
+  );
+
+  s+=path(
+    "M280 267 Q277 238 298 233 Q318 237 322 267 Q311 290 296 289 Q283 286 280 267Z",
+    "url(#tissue)"
+  );
+
+  [365,388,411].forEach((x,i)=>{
+
+    s+=path(
+      `M${x} 242 L${x+14} 242 L${x+15} 287 L${x+2} 287Z`,
+      "url(#tissue)","#a76f6a",1
+    );
+
+    s+=line(x+6,241,x+4,231,"#f2cfa3",3);
+
+    s+=path(
+      `M${x+8} 270 L${x+13} 288 L${x+22} 288 L${x+17} 270Z`,
+      "url(#support)"
+    );
+
+  });
+
+  for(let i=0;i<5;i++){
+
+    const x=452+18*i;
+
+    s+=ellipse(x,269+i*3,17,12,"url(#support)");
+
+  }
+
+  s+=line(278,289,563,294,"#e9c28e",4);
+
+  for(let i=0;i<6;i++){
+
+    s+=path(
+      `M90 ${322+i*5} Q111 ${310+i*4} 126 329`,
+      "none","#e6bc7e",2.2
+    );
+
+    s+=ellipse(
+      117+i*6,327+i*4,
+      8,6,"#d8aa6f"
+    );
+
+  }
+
+  s+=txt(310,120,"Scala vestibuli","#c6dbe6",16);
+
+  s+=latin(310,143,"perilymph","#92b4c6",12);
+
+  s+=txt(365,196,"Scala media","#c2ded5",16);
+
+  s+=latin(365,216,"endolymph","#92b4c6",12);
+
+  s+=txt(390,342,"Scala tympani","#c6dbe6",16);
+
+  s+=latin(390,364,"perilymph","#92b4c6",12);
+
+  s+=label(390,170,405,70,"غشای رایسنر","Reissner membrane");
+
+  s+=label(574,186,655,123,"استریا واسکولاریس","Stria vascularis");
+
+  s+=label(576,291,659,349,"رباط مارپیچی","Spiral ligament");
+
+  s+=label(420,291,448,435,"غشای پایه","Basilar membrane");
+
+  s+=label(356,240,274,117,"غشای تکتوریال","Tectorial membrane");
+
+  s+=label(365,264,151,157,"اندام کورتی","Organ of Corti");
+
+  s+=label(129,330,123,431,"گانگلیون مارپیچی","Spiral ganglion");
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  G. ORGAN OF CORTI
+────────────────────────────────────────────────────────── */
+
+function cortiAtlas(){
+
+  const A=response();
+
+  const d=Math.sin(S.time*(3.4+F()*3))*A;
+
+  const lift=-d*11;
+
+  const shear=d*12;
+
+  let s="";
+
+  s+=path(
+    "M59 82 L700 54 L716 332 L50 332Z",
+    "#4b9a9512"
+  );
+
+  s+=path(
+    "M52 201 Q86 180 111 198 L161 337 L79 337 Q47 277 52 201Z",
+    "url(#bone)","#9b7455",2
+  );
+
+  let body="";
+
+  body+=path(
+    "M112 337 L162 224 Q183 212 199 232 L228 337Z",
+    "#8e776a"
+  );
+
+  body+=path(
+    "M162 321 L201 225 Q216 217 228 233 L246 328Z",
+    "url(#support)"
+  );
+
+  body+=path(
+    "M211 238 Q203 213 224 211 Q245 215 246 238 L240 312 Q224 333 211 312Z",
+    "url(#tissue)","#a76f6a",1.5
+  );
+
+  body+=ellipse(217,275,8,12,"url(#nucleus)");
+
+  body+=path(
+    "M240 330 L266 237 Q283 232 293 245 L318 330Z",
+    "url(#support)","#827069",1.2
+  );
+
+  body+=path(
+    "M278 321 L318 238 L362 330Z",
+    "#0b2330"
+  );
+
+  for(let i=0;i<3;i++){
+
+    const x=368+i*63;
+
+    const y=178-i*3;
+
+    const length=99-d*6;
+
+    body+=path(
+      `M${x+28} ${y+length-5}
+       Q${x+5} ${y+length+16} ${x+14} 329
+       L${x+52} 329
+       Q${x+57} 282 ${x+37} ${y+length+1}Z`,
+      "url(#support)","#807069",1
+    );
+
+    body+=path(
+      `M${x+31} 312 Q${x+34} 283 ${x+32} 260`,
+      "none","#cdb5a1",5
+    );
+
+    body+=path(
+      `M${x} ${y}
+       L${x+25} ${y-2}
+       L${x+44} ${y+length-14}
+       Q${x+46} ${y+length} ${x+28} ${y+length}
+       Q${x+14} ${y+length-5} ${x+11} ${y+length-16}Z`,
+      "url(#tissue)","#a76f6a",1.3
+    );
+
+    body+=ellipse(
+      x+28,y+length-21,
+      8,10,"url(#nucleus)"
+    );
+
+    for(let j=0;j<6;j++){
+
+      const bx=x+3+j*3.6;
+
+      const height=11+j*2;
+
+      body+=line(
+        bx,y-1,
+        bx+shear,y-height,
+        "#f5d2a7",2.8
+      );
+
+    }
+
+  }
+
+  for(let j=0;j<7;j++){
+
+    const x=212+j*4;
+
+    body+=line(
+      x,226,
+      x+shear*.48,219-j*1.4,
+      "#f5d2a7",2.7
+    );
+
+  }
+
+  for(let i=0;i<4;i++){
+
+    const x=551+i*24;
+
+    body+=path(
+      `M${x} ${180+i*19}
+       Q${x+23} ${180+i*18} ${x+27} 219
+       L${x+29} 328L${x+4} 328Z`,
+      "url(#support)","#7c6d68",1
+    );
+
+    body+=ellipse(x+15,277+i*7,8,11,"url(#nucleus)");
+
+  }
+
+  body+=path(
+    "M205 230 L553 158",
+    "none","#accbc2",5
+  );
+
+  for(let i=0;i<6;i++){
+
+    body+=path(
+      `M69 ${351+i*4}
+       Q150 ${339+i*2} 217 300`,
+      "none","#ecc18b",2.2
+    );
+
+  }
+
+  body+=line(105,342,650,340,"#e7bd89",5);
+
+  s+=group(body,`rotate(${-d*1.1} 376 337)`);
+
+  if(S.membrane){
+
+    s+=path(
+      `M105 147
+       Q170 145 242 164
+       Q325 117 ${501+shear} ${110+lift*.35}
+       Q${578+shear} ${108+lift*.4} ${586+shear} ${129+lift*.4}
+       Q${569+shear} ${153+lift*.45} ${525+shear} ${150+lift*.45}
+       L${361+shear} ${160+lift*.45}
+       Q288 179 241 192
+       Q180 170 105 179Z`,
+      "url(#tectorial)","#d7e9e2",1.5
+    );
+
+  }
+
+  s+=label(520,119,650,78,"غشای تکتوریال","Tectorial membrane");
+
+  s+=label(225,258,122,139,"سلول مویی داخلی","Inner hair cell");
+
+  s+=label(269,285,139,258,"سلول پایه‌ای داخلی","Inner pillar cell");
+
+  s+=label(320,304,292,419,"تونل کورتی","Tunnel of Corti");
+
+  s+=label(462,226,508,95,"سه ردیف سلول خارجی","Three OHC rows");
+
+  s+=label(464,307,553,419,"سلول دایترز","Deiters’ cell");
+
+  s+=label(607,258,669,188,"سلول هنسن","Hensen’s cell");
+
+  s+=label(600,340,650,386,"غشای پایه","Basilar membrane");
+
+  s+=label(151,337,126,388,"فیبر آوران","Afferent fiber");
+
+  s+=txt(376,73,T("فضای اندولنف","Endolymph space"),"#8fcac0",14);
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  H. OUTER HAIR CELL AND PRESTIN
+────────────────────────────────────────────────────────── */
+
+function ohcAtlas(){
+
+  const A=response();
+
+  const d=Math.sin(S.time*(3.6+F()*3))*A;
+
+  const len=185-d*13;
+
+  const shear=d*15;
+
+  let s="";
+
+  s+=path(
+    "M69 81 L704 52 L716 402 L55 402Z",
+    "#4b9a9514"
+  );
+
+  s+=path(
+    "M54 365 L714 365 L714 434 L54 434Z",
+    "url(#support)","#807069",2
+  );
+
+  s+=path(
+    `M305 145 Q468 ${103+shear*.25} 632 118
+     Q642 141 600 149 Q460 137 333 166Z`,
+    "url(#tectorial)","#d7e9e2",1.5
+  );
+
+  for(let i=0;i<3;i++){
+
+    const x=180+i*150;
+
+    const y=158-i*5;
+
+    s+=path(
+      `M${x} ${y}
+       L${x+57} ${y-2}
+       L${x+62} ${y+len}
+       Q${x+52} ${y+len+19} ${x+31} ${y+len+19}
+       Q${x+9} ${y+len+17} ${x+6} ${y+len}Z`,
+      "url(#tissue)","#a76f6a",2
+    );
+
+    s+=path(
+      `M${x+7} ${y+17}L${x+9} ${y+len}`,
+      "none","#e6a397",5
+    );
+
+    s+=path(
+      `M${x+58} ${y+14}L${x+62} ${y+len}`,
+      "none","#e6a397",5
+    );
+
+    s+=ellipse(
+      x+32,y+len-28,
+      13,18,"url(#nucleus)"
+    );
+
+    s+=path(
+      `M${x+4} ${y+len+7}
+       Q${x+28} ${y+len+27} ${x+64} ${y+len+5}
+       L${x+74} 402L${x-4} 402Z`,
+      "url(#support)","#807069",1.5
+    );
+
+    for(let j=0;j<8;j++){
+
+      const bx=x+4+j*7;
+
+      const height=13+Math.sin(j/7*Math.PI)*13;
+
+      s+=line(
+        bx,y-2,
+        bx+shear,y-height,
+        "#f6d3a6",3.5
+      );
+
+    }
+
+  }
+
+  for(let i=0;i<12;i++){
+
+    const x=118+i*47;
+
+    const q=(S.time*.8+i/12)%1;
+
+    const y=94+Math.sin(q*TAU)*18;
+
+    if(A>.03)
+      s+=dot(x,y,3,"#91bef0",`opacity="${A}"`);
+
+  }
+
+  s+=label(359,132,376,72,"استریوسیلیا","Stereocilia");
+
+  s+=label(238,255,122,226,"پرستین","Prestin");
+
+  s+=label(359,317,620,269,"هسته","Nucleus");
+
+  s+=label(365,375,616,386,"سلول دایترز","Deiters’ cell");
+
+  s+=label(650,365,657,437,"غشای پایه","Basilar membrane");
+
+  s+=txt(
+    376,56,
+    T(d>0?"دپلاریزاسیون: کوتاه‌شدن":"هایپرپلاریزاسیون: بلندشدن",
+      d>0?"Depolarization: shortening":"Hyperpolarization: lengthening"),
+    d>0?"#e69d92":"#91bef0",16
+  );
+
+  s+=txt(
+    376,462,
+    T("بازخورد فعال سلول‌های خارجی، حساسیت و گزینش‌پذیری فرکانسی را افزایش می‌دهد",
+      "Active OHC feedback improves sensitivity and frequency selectivity"),
+    "#94b0c1",13
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  I. INNER HAIR CELL AND MET CASCADE
+────────────────────────────────────────────────────────── */
+
+function ihcAtlas(){
+
+  const step=metStep();
+
+  const A=response();
+
+  const d=step===0?
+    Math.sin(S.time*3)*A*.2:
+    clamp((step-1)/3)*A;
+
+  const shear=d*18;
+
+  let s="";
+
+  s+=path(
+    "M77 66 L704 47 L718 402 L54 402Z",
+    "#4b9a9514"
+  );
+
+  s+=path(
+    "M53 384 L716 384 L716 443 L53 443Z",
+    "url(#support)","#807069",2
+  );
+
+  s+=path(
+    "M280 144 Q282 117 335 117 L409 117 Q451 117 452 148 Q455 194 414 230 Q392 253 404 303 Q417 363 382 388 Q367 397 350 388 Q316 363 329 304 Q341 252 319 229 Q279 193 280 144Z",
+    "url(#tissue)","#a76f6a",2
+  );
+
+  s+=ellipse(367,337,29,39,"url(#nucleus)");
+
+  s+=ellipse(367,337,15,21,"#4e3048");
+
+  s+=path(
+    "M315 373 Q366 352 418 373 L432 411 L301 411Z",
+    "url(#support)","#807069",1.5
+  );
+
+  for(let j=0;j<11;j++){
+
+    const bx=306+j*10;
+
+    const height=19+j*3.2;
+
+    s+=line(
+      bx,147,
+      bx+shear,147-height,
+      "#f6d3a6",4.2
+    );
+
+    if(j>0&&step>=2){
+
+      s+=line(
+        bx-7+shear*.65,147-height+16,
+        bx+shear,147-height+5,
+        "#ecc18b",1.6
+      );
+
+    }
+
+  }
+
+  if(step>=2){
+
+    s+=path(
+      "M304 146 Q367 118 430 146",
+      "none","#79e3cb",4,
+      `opacity="${.25+A*.55}"`
+    );
+
+  }
+
+  for(let i=0;i<10;i++){
+
+    const x=297+i*15;
+
+    const q=(S.time*.9+i/10)%1;
+
+    const y=108+q*76;
+
+    if(step>=3&&A>.03)
+      s+=dot(x,y,3,"#91bef0",`opacity="${1-q}"`);
+
+  }
+
+  const membrane=step>=4
+    ?-42+A*35
+    :-57;
+
+  s+=path(
+    "M506 175 Q560 154 614 175 L614 330 Q560 351 506 330Z",
+    "#0a1c28cc","#315064",2
+  );
+
+  s+=latin(560,201,"Endolymph","#8fcac0",13);
+
+  s+=latin(560,228,"+80 mV","#79e3cb",19);
+
+  s+=latin(560,282,`${membrane.toFixed(0)} mV`,"#ecc18b",19);
+
+  s+=latin(560,309,"intracellular","#91aebe",12);
+
+  if(step>=5){
+
+    for(let i=0;i<4;i++){
+
+      const x=319+i*30;
+
+      s+=path(
+        `M${x} 350 Q${x+5} 370 ${x} 390`,
+        "none","#91bef0",5
+      );
+
+    }
+
+  }
+
+  for(let i=0;i<9;i++){
+
+    const x=305+i*14;
+
+    const y=382+Math.sin(i*1.4+S.time*3)*5;
+
+    if(step>=6&&A>.03)
+      s+=dot(x,y,3.4,"#ecc18b",`opacity="${A}"`);
+
+  }
+
+  s+=path(
+    "M273 401 Q374 377 474 401 L474 442 Q374 420 273 442Z",
+    "#b98955"
+  );
+
+  for(let i=0;i<5;i++){
+
+    const x=318+i*25;
+
+    s+=ellipse(x,418,12,10,"#e7c38c");
+
+    s+=ellipse(x,418,5,4,"url(#nucleus)");
+
+  }
+
+  if(step>=8){
+
+    s+=path(
+      "M360 424 Q462 442 548 429",
+      "none","#ecc18b",5,
+      'marker-end="url(#goldArrow)"'
+    );
+
+  }
+
+  s+=label(373,103,376,62,"دستهٔ مویی","Hair bundle");
+
+  s+=label(299,258,139,225,"سلول مویی داخلی","Inner hair cell");
+
+  s+=label(367,337,147,347,"هسته","Nucleus");
+
+  s+=label(380,386,626,400,"سیناپس نواری","Ribbon synapse");
+
+  s+=label(430,418,631,442,"پایانهٔ آوران","Afferent terminal");
+
+  s+=txt(
+    376,463,
+    L(MET[step]),
+    "#ecc18b",16
+  );
+
+  s+=latin(
+    376,43,
+    `MET ${step+1} / 9`,
+    "#79e3cb",14
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  J. SPIRAL GANGLION AND AUDITORY NERVE
+────────────────────────────────────────────────────────── */
+
+function nerveAtlas(){
+
+  const t=S.time;
+
+  let s="";
+
+  s+=path(
+    "M87 245 Q94 91 235 60 Q394 35 438 158 Q473 261 387 347 Q268 437 153 369 Q87 326 87 245Z",
+    "url(#trabecula)","#dec09b",3
+  );
+
+  s+=path(
+    "M111 245 Q117 111 235 84 Q368 63 407 166 Q436 256 366 329 Q263 405 166 347 Q111 314 111 245Z",
+    "url(#endo)","#91c9bf",2
+  );
+
+  for(let turn=0;turn<3;turn++){
+
+    const points=[];
+
+    for(let i=0;i<=80;i++){
+
+      const q=i/80;
+
+      const a=q*TAU+turn*.35;
+
+      const r=48+turn*43+q*13;
+
+      points.push([260+Math.cos(a)*r,245+Math.sin(a)*r*.82]);
+
+    }
+
+    s+=polyline(points,"#79e3cb33",2);
+
+  }
+
+  const fibers=[];
+
+  for(let i=0;i<15;i++){
+
+    const q=i/14;
+
+    const cf=20*Math.pow(1000,q);
+
+    const dist=Math.abs(Math.log(S.frequency/cf)/Math.log(2));
+
+    const activity=response()*Math.exp(-dist*dist/1.4);
+
+    const x=126+q*235;
+
+    const y=244-Math.sin(q*Math.PI*2.45)*137*(1-q*.35);
+
+    fibers.push({x,y,activity,cf});
+
+  }
+
+  fibers.forEach((f,i)=>{
+
+    const mid=(f.x+399)/2;
+
+    s+=path(
+      `M${f.x} ${f.y}
+       Q${mid} ${lerp(f.y,252,.55)} 399 252`,
+      "none",
+      f.activity>.15?"#ecc18b":"#7fa8b866",
+      2,
+      `opacity="${.3+f.activity*.7}"`
+    );
+
+    s+=ellipse(f.x,f.y,12,8,"#d8aa6f");
+
+    s+=dot(f.x,f.y,3.5,"url(#nucleus)");
+
+    const spike=
+      ((S.time*1.15+i*.071)%1);
+
+    if(f.activity>.15)
+      s+=movingMarker(
+        [[f.x,f.y],[mid,lerp(f.y,252,.55)],[399,252]],
+        spike,
+        "#ecc18b",
+        3.4
+      );
+
+  });
+
+  const trunk=[
+    [399,252],
+    [478,252],
+    [562,245],
+    [654,238]
+  ];
+
+  s+=polyline(trunk,"#d8aa6f",25);
+
+  s+=polyline(trunk,"#f1cf95",17);
+
+  for(let i=0;i<8;i++){
+
+    s+=movingMarker(
+      trunk,
+      S.time*.55+i/8,
+      "#fff1bd",4
+    );
+
+  }
+
+  s+=label(174,130,130,66,"اندام کورتی","Organ of Corti");
+
+  s+=label(239,335,190,431,"گانگلیون مارپیچی","Spiral ganglion");
+
+  s+=label(399,252,471,181,"فیبرهای نوع یک","Type I fibers");
+
+  s+=label(553,244,570,337,"عصب شنوایی VIII","Auditory nerve VIII");
+
+  s+=label(650,238,650,141,"به ساقهٔ مغز","To brainstem");
+
+  s+=txt(
+    376,461,
+    T("جسم سلولی نورون‌های دوقطبی در کانال روزنتال",
+      "Bipolar neuron cell bodies in Rosenthal’s canal"),
+    "#95b3c2",13
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  K. CENTRAL AUDITORY PATHWAY
+────────────────────────────────────────────────────────── */
+
+function centralAtlas(){
+
+  const index=S.index;
+
+  const t=S.time;
+
+  let s="";
+
+  const leftEar=[105,105];
+
+  const rightEar=[647,105];
+
+  const cnL=[220,180];
+
+  const cnR=[532,180];
+
+  const soc=[376,238];
+
+  const icL=[302,326];
+
+  const icR=[450,326];
+
+  const mgbL=[258,405];
+
+  const mgbR=[494,405];
+
+  const ctxL=[135,426];
+
+  const ctxR=[617,426];
+
+  s+=path(
+    "M300 87 Q335 45 376 76 Q417 45 452 87 L455 448 Q414 476 376 448 Q338 476 297 448Z",
+    "url(#brain)","#d8aaa0",2
+  );
+
+  s+=path(
+    "M302 108 Q334 82 376 108 Q418 82 450 108 M376 98 L376 443",
+    "none","#8a5f68",3
+  );
+
+  const node=(p,labelText,fa,active,size=23)=>{
+
+    let out=ellipse(
+      p[0],p[1],size,size*.72,
+      active?"#9ce8d6":"url(#brain)",
+      active?"#dcfff6":"#d8aaa0",2
+    );
+
+    out+=latin(
+      p[0],p[1]+4,labelText,
+      active?"#0b3028":"#f3ddd4",12
+    );
+
+    if(S.labels)
+      out+=txt(
+        p[0],p[1]+size+17,
+        T(fa,labelText),
+        active?"#79e3cb":"#a9c1cf",12
+      );
+
+    return out;
+
+  };
+
+  const link=(a,b,active,extra="")=>{
+
+    const mx=(a[0]+b[0])/2;
+
+    const my=(a[1]+b[1])/2-18;
+
+    let out=path(
+      `M${a[0]} ${a[1]} Q${mx} ${my} ${b[0]} ${b[1]}`,
+      "none",
+      active?"#79e3cb":"#7fa8b888",
+      active?3.3:2,
+      extra
+    );
+
+    if(active)
+      out+=movingMarker(
+        [a,[mx,my],b],
+        t*.48,
+        "#ecc18b",3.7
+      );
+
+    return out;
+
+  };
+
+  s+=link(leftEar,cnL,index>=10);
+
+  s+=link(rightEar,cnR,index>=10);
+
+  s+=link(cnL,soc,index>=11);
+
+  s+=link(cnR,soc,index>=11);
+
+  s+=link(cnL,icL,index>=12);
+
+  s+=link(cnR,icR,index>=12);
+
+  s+=link(soc,icL,index>=12);
+
+  s+=link(soc,icR,index>=12);
+
+  s+=link(icL,mgbL,index>=13);
+
+  s+=link(icR,mgbR,index>=13);
+
+  s+=link(icL,icR,index>=12,'stroke-dasharray="5 5"');
+
+  s+=link(mgbL,ctxL,index>=14);
+
+  s+=link(mgbR,ctxR,index>=14);
+
+  s+=node(leftEar,"EAR","گوش چپ",true,27);
+
+  s+=node(rightEar,"EAR","گوش راست",true,27);
+
+  s+=node(cnL,"CN","هستهٔ حلزونی",index===10);
+
+  s+=node(cnR,"CN","هستهٔ حلزونی",index===10);
+
+  s+=node(soc,"SOC","زیتونی فوقانی",index===11,27);
+
+  s+=node(icL,"IC","کولیکولوس",index===12);
+
+  s+=node(icR,"IC","کولیکولوس",index===12);
+
+  s+=node(mgbL,"MGB","جسم زانویی",index===13);
+
+  s+=node(mgbR,"MGB","جسم زانویی",index===13);
+
+  s+=node(ctxL,"A1","قشر شنوایی",index===14,31);
+
+  s+=node(ctxR,"A1","قشر شنوایی",index===14,31);
+
+  if(index===11){
+
+    const itd=(S.side/55*.65).toFixed(2);
+
+    s+=txt(
+      376,57,
+      `ITD ≈ ${itd} ms`,
+      "#ecc18b",15
+    );
+
+  }
+
+  s+=txt(
+    376,475,
+    T("مسیرهای متقاطع و غیرمتقاطع، دو سوی مغز را درگیر می‌کنند",
+      "Crossed and uncrossed projections involve both hemispheres"),
+    "#92adbf",13
+  );
+
+  return s;
+
+}
+
+/* ──────────────────────────────────────────────────────────
+  L. AUDITORY CORTEX
+────────────────────────────────────────────────────────── */
+
+function cortexAtlas(){
+
+  let s="";
+
+  s+=ellipse(376,256,294,220,"url(#halo)");
+
+  s+=path(
+    "M177 365 Q104 322 125 240 Q121 145 212 105 Q267 52 376 79 Q487 50 548 112 Q642 151 628 247 Q651 335 572 372 Q490 423 376 397 Q254 424 177 365Z",
+    "url(#brain)","#e0b0a4",3
+  );
+
+  for(let i=0;i<14;i++){
+
+    const x=180+(i*31)%390;
+
+    const y=125+(i*47)%220;
+
+    s+=path(
+      `M${x} ${y} q28 -23 57 2 q-25 25 -57 -2`,
+      "none","#8a5f68",4
+    );
+
+  }
+
+  s+=path(
+    "M150 300 Q375 235 604 300",
+    "none","#6d4b55",8
+  );
+
+  const q=peak();
+
+  for(let i=0;i<65;i++){
+
+    const x=205+i*5.2;
+
+    const y=301-Math.sin(i*.19)*21-i*.13;
+
+    const dist=Math.abs(i/64-q);
+
+    const activity=response()*Math.exp(-dist*dist/.025);
+
+    const pulse=.72+.28*Math.sin(S.time*5-i*.35);
+
+    s+=dot(
+      x,y,
+      4+activity*7*pulse,
+      activity>.45?"#79e3cb":"#ecc18b",
+      `opacity="${.28+activity*.72}"`
+    );
+
+  }
+
+  s+=label(376,276,376,111,"شکنج‌های هشل","Heschl’s gyri");
+
+  s+=label(376,281,376,421,"قشر شنوایی اولیه A1","Primary auditory cortex");
+
+  s+=label(248,315,151,388,"نواحی پیرامونی","Belt areas");
+
+  s+=label(540,318,612,393,"سطح فوقانی لوب گیجگاهی","Superior temporal plane");
+
+  s+=txt(
+    376,475,
+    T("نقشهٔ فعالیت مفهومی است؛ تصویربرداری واقعی مغز نیست",
+      "Conceptual activity map, not functional brain imaging"),
+    "#92adbf",13
+  );
+
+  return s;
+
+}
+
+const atlasRenderers=[
+  pinnaAtlas,
+  canalAtlas,
+  drumAtlas,
+  ossicleAtlas,
+  windowsAtlas,
+  cochlearSection,
+  cortiAtlas,
+  ohcAtlas,
+  ihcAtlas,
+  nerveAtlas,
+  centralAtlas,
+  centralAtlas,
+  centralAtlas,
+  centralAtlas,
+  cortexAtlas
+];
+
+function renderAtlas(){
+
+  $("atlas").innerHTML=`
+    <svg viewBox="0 0 752 502" role="img">
+      ${defs}
+      ${atlasRenderers[S.index]()}
+    </svg>
+  `;
+
+}
+
+/* ==========================================================
+ 05. CHARTS
+=========================================================== */
+
+function drawChart(canvas=$("chart")){
+
+  const rect=canvas.getBoundingClientRect();
+
+  const dpr=Math.min(devicePixelRatio||1,2);
+
+  const w=Math.max(rect.width,80);
+
+  const h=Math.max(rect.height,60);
+
+  if(canvas.width!==Math.round(w*dpr))
+    canvas.width=Math.round(w*dpr);
+
+  if(canvas.height!==Math.round(h*dpr))
+    canvas.height=Math.round(h*dpr);
+
+  const c=canvas.getContext("2d");
+
+  c.setTransform(dpr,0,0,dpr,0,0);
+
+  c.clearRect(0,0,w,h);
+
+  const left=38;
+
+  const right=w-12;
+
+  const top=12;
+
+  const bottom=h-24;
+
+  const base=bottom-9;
+
+  c.strokeStyle="#315064";
+
+  c.lineWidth=1;
+
+  c.beginPath();
+
+  c.moveTo(left,top);
+
+  c.lineTo(left,bottom);
+
+  c.lineTo(right,bottom);
+
+  c.stroke();
+
+  const logAxis=(x)=>
+    left+x*(right-left);
+
+  if(S.index===5){
+
+    $("chartTitle").textContent=
+      T("پاسخ غشای پایه بر حسب فرکانس مشخصه",
+        "Basilar-membrane response by characteristic frequency");
+
+    [20,100,1000,10000,20000].forEach(f=>{
+
+      const x=logAxis(
+        Math.log(f/20)/Math.log(1000)
+      );
+
+      c.fillStyle="#8da7b9";
+
+      c.font="10px Manrope";
+
+      c.textAlign="center";
+
+      c.fillText(
+        f>=1000?`${f/1000}k`:f,
+        x,bottom+16
+      );
+
+    });
+
+    const drawCurve=(impaired,color)=>{
+
+      c.beginPath();
+
+      for(let i=0;i<=180;i++){
+
+        const x=i/180;
+
+        const px=logAxis(x);
+
+        const py=base-
+          waveEnvelope(x,impaired)*(bottom-top-18);
+
+        i?c.lineTo(px,py):c.moveTo(px,py);
+
+      }
+
+      c.strokeStyle=color;
+
+      c.lineWidth=2.3;
+
+      c.stroke();
+
+    };
+
+    drawCurve(false,"#79e3cb");
+
+    if(S.impaired)
+      drawCurve(true,"#e69d92");
+
+    const px=logAxis(F());
+
+    c.strokeStyle="#ecc18b";
+
+    c.beginPath();
+
+    c.moveTo(px,top);
+
+    c.lineTo(px,bottom);
+
+    c.stroke();
+
+    return;
+
+  }
+
+  if(S.index===8){
+
+    $("chartTitle").textContent=
+      T("پیشرفت زنجیرهٔ تبدیل مکانیکی‌ـ‌الکتریکی",
+        "Mechanotransduction cascade");
+
+    const step=metStep();
+
+    for(let i=0;i<9;i++){
+
+      const x=left+i*(right-left)/9+3;
+
+      const bw=(right-left)/9-6;
+
+      const bh=i<=step?(bottom-top-16)*(.25+i/12):8;
+
+      c.fillStyle=i===step?"#ecc18b":"#79e3cb";
+
+      c.fillRect(x,base-bh,bw,bh);
+
+      c.fillStyle="#8da7b9";
+
+      c.font="10px Manrope";
+
+      c.textAlign="center";
+
+      c.fillText(i+1,x+bw/2,bottom+15);
+
+    }
+
+    return;
+
+  }
+
+  $("chartTitle").textContent=
+    T("پاسخ موضعی نسبی","Relative local response");
+
+  const points=[];
+
+  for(let i=0;i<=180;i++){
+
+    const x=i/180;
+
+    const local=Math.exp(
+      -Math.pow((x-F())/.18,2)
+    );
+
+    const y=base-
+      response()*local*(bottom-top-16);
+
+    points.push([logAxis(x),y]);
+
+  }
+
+  c.beginPath();
+
+  points.forEach((p,i)=>
+    i?c.lineTo(...p):c.moveTo(...p)
+  );
+
+  c.strokeStyle="#79e3cb";
+
+  c.lineWidth=2.4;
+
+  c.stroke();
+
+}
+
+/* ==========================================================
+ 06. INTERFACE AND TEXT
+=========================================================== */
+
+const strings={
+
+  headerTitle:P(
+
+    "اطلس تعاملی آناتومی و فیزیولوژی شنوایی",
+
+    "Interactive atlas of auditory anatomy and physiology"
+
+  ),
+
+  models:P("مدل‌ها","Models"),
+
+  books:P("منابع","Sources"),
+
+  guide:P("راهنما","Guide"),
+
+  auto:P("سفر خودکار","Automatic journey"),
+
+  glb:P("مدل سه‌بعدی","3D model"),
+
+  atlas:P("اطلس عملکردی","Functional atlas"),
+
+  labels:P("برچسب‌ها","Labels"),
+
+  layers:P("لایه‌ها","Layers"),
+
+  cause:P("سازوکار فیزیولوژیک","Physiological mechanism"),
+
+  next:P("در مرحلهٔ بعد","Next station"),
+
+  more:P("توضیح تخصصی و منابع ←","Detailed explanation and sources →"),
+
+  guided:P("هدایت‌شده","Guided"),
+
+  free:P("کاوش آزاد","Free exploration"),
+
+  soundOn:P("صدا روشن","Sound on"),
+
+  soundOff:P("صدا خاموش","Sound off"),
+
+  voice:P("گفتار","Narration"),
+
+  frequency:P("فرکانس محرک","Stimulus frequency"),
+
+  amplitude:P("دامنهٔ نسبی","Relative amplitude"),
+
+  experiment:P("آزمایش تعاملی","Interactive experiment"),
+
+  legend:[
+
+    P("بافت","Tissue"),
+
+    P("حرکت و فشار","Motion and pressure"),
+
+    P("جریان یونی","Ionic flow"),
+
+    P("فعالیت عصبی","Neural activity")
+
+  ],
+
+  disclaimer:P(
+
+    "بازنمایی آموزشی؛ حرکت‌ها بزرگ‌نمایی شده‌اند و مقیاس زمانی واقعی نیست.",
+
+    "Educational representation; motion is magnified and timing is not real-time."
+
+  )
+
+};
+
+function buildNav(){
+
+  $("stationNav").replaceChildren();
+
+  STATIONS.forEach((st,i)=>{
+
+    const b=document.createElement("button");
+
+    b.className="station";
+
+    b.textContent=String(i+1).padStart(2,"0");
+
+    b.title=L(st.name);
+
+    b.setAttribute("aria-label",L(st.name));
+
+    b.onclick=()=>go(i);
+
+    $("stationNav").appendChild(b);
+
+  });
+
+}
+
+function setFrequency(f){
+
+  S.frequency=clamp(f,20,20000);
+
+  $("frequency").value=F()*1000;
+
+  updateStimulus();
+
+  renderAtlas();
+
+  audioUpdate();
+
+}
+
+function updateStimulus(){
+
+  $("frequencyValue").textContent=
+
+    Math.round(S.frequency).toLocaleString("en-US")+" Hz";
+
+  $("amplitudeValue").textContent=
+
+    Math.round(S.amplitude*100)+"%";
+
+}
+
+function updateView(){
+
+  const p=progress();
+
+  const autoGL=
+
+    S.view==="auto"&&
+
+    S.modelStatus==="ready"&&
+
+    p<.43;
+
+  const showGL=
+
+    S.view==="glb"||
+
+    autoGL;
+
+  $("glScene").hidden=!showGL;
+
+  $("atlas").hidden=showGL;
+
+  $("meshLabels").hidden=!showGL;
+
+  $("viewAuto").classList.toggle("on",S.view==="auto");
+
+  $("viewGLB").classList.toggle("on",S.view==="glb");
+
+  $("viewAtlas").classList.toggle("on",S.view==="atlas");
+
+  if(showGL)resizeGL();
+
+}
+
+function go(index,resetView=true){
+
+  S.index=clamp(index,0,14);
+
+  S.time=0;
+
+  S.visited.add(S.index);
+
+  S.lastCaption="";
+
+  if(resetView)S.view="auto";
+
+  if(S.index!==5)S.sectionView=false;
+
+  stopSpeaking();
+
+  updateUI();
+
+  showModel(station().model);
+
+}
+
+function updateUI(){
+
+  const st=station();
+
+  document.documentElement.lang=S.lang?"en":"fa";
+
+  document.documentElement.dir=S.lang?"ltr":"rtl";
+
+  $("headerTitle").textContent=L(strings.headerTitle);
+
+  $("modelsButton").textContent=L(strings.models);
+
+  $("booksButton").textContent=L(strings.books);
+
+  $("guideButton").textContent=L(strings.guide);
+
+  $("language").textContent=S.lang?"فا":"EN";
+
+  $("viewAuto").textContent=L(strings.auto);
+
+  $("viewGLB").textContent=L(strings.glb);
+
+  $("viewAtlas").textContent=L(strings.atlas);
+
+  $("labelsButton").textContent=L(strings.labels);
+
+  $("layersButton").textContent=L(strings.layers);
+
+  $("causeTitle").textContent=L(strings.cause);
+
+  $("nextTitle").textContent=L(strings.next);
+
+  $("more").textContent=L(strings.more);
+
+  $("guided").textContent=L(strings.guided);
+
+  $("free").textContent=L(strings.free);
+
+  $("sound").textContent=
+
+    L(S.sound?strings.soundOn:strings.soundOff);
+
+  $("voice").textContent=L(strings.voice);
+
+  $("frequencyLabel").textContent=L(strings.frequency);
+
+  $("amplitudeLabel").textContent=L(strings.amplitude);
+
+  $("experimentTitle").textContent=L(strings.experiment);
+
+  $("legend1").textContent=L(strings.legend[0]);
+
+  $("legend2").textContent=L(strings.legend[1]);
+
+  $("legend3").textContent=L(strings.legend[2]);
+
+  $("legend4").textContent=L(strings.legend[3]);
+
+  $("disclaimer").textContent=L(strings.disclaimer);
+
+  $("region").textContent=L(groups[st.group]);
+
+  $("count").textContent=
+
+    String(S.index+1).padStart(2,"0")+" / 15";
+
+  $("title").textContent=L(st.name);
+
+  $("english").textContent=st.name[S.lang?0:1];
+
+  $("summary").textContent=L(st.summary);
+
+  $("cause").textContent=L(st.cause);
+
+  $("nextText").textContent=
+
+    S.index<14?L(st.next):
+
+    T("پایان سفر","End of journey");
+
+  [...$("stationNav").children].forEach((b,i)=>{
+
+    b.classList.toggle("current",i===S.index);
+
+    b.classList.toggle("done",S.visited.has(i)&&i!==S.index);
+
+    b.title=L(STATIONS[i].name);
+
+  });
+
+  $("labelsButton").classList.toggle("on",S.labels);
+
+  $("guided").classList.toggle("on",S.guided);
+
+  $("free").classList.toggle("on",!S.guided);
+
+  $("sound").classList.toggle("on",S.sound);
+
+  $("voice").classList.toggle("on",S.voice);
+
+  $("cc").classList.toggle("on",S.captions);
+
+  $("caption").hidden=!S.captions;
+
+  $("prev").disabled=S.index===0;
+
+  $("next").disabled=S.index===14;
+
+  $("play").textContent=S.playing?"Ⅱ":"▶";
+
+  $("frequency").value=F()*1000;
+
+  $("amplitude").value=S.amplitude*100;
+
+  $("speed").value=String(S.speed);
+
+  renderAtlas(true);
+
+  drawChart();
+
+  $("references").replaceChildren();
+  st.refs.forEach(ref=>{
+    const [key,page]=ref;
+    const b=document.createElement("button");
+    b.textContent=key+" · p."+page;
+    b.title=BOOKS[key].title;
+    b.onclick=()=>openReference(ref);
+    $("references").appendChild(b);
+  });
+  $("stepButtons").hidden=S.index!==8;
+  if(S.index===8){
+    $("stepButtons").replaceChildren();
+    MET.forEach((item,i)=>{
+      const b=document.createElement("button");
+      b.textContent=i+1;
+      b.title=L(item);
+      b.onclick=()=>{
+        S.time=station().duration*
+          (.08+.84*(i+.32)/9);
+        S.playing=false;
+        $("play").textContent="▶";
+        S.view="atlas";
+        audioUpdate();
+        updateUI();
+        updateTimeline();
+      };
+      $("stepButtons").appendChild(b);
+    });
+  }
+  buildExperiments();
+  setMeshLabels();
+  updateStimulus();
+  updateView();
+  updateTimeline();
+  updateCaption(true);
+}
+function buildExperiments(){
+  const box=$("experimentButtons");
+  box.replaceChildren();
+  const description=$("experimentDescription");
+  function add(name,action,active=false){
+    const b=document.createElement("button");
+    b.textContent=name;
+    b.classList.toggle("on",active);
+    b.onclick=()=>{
+      action();
+      renderAtlas(true);
+      buildExperiments();
+      updateView();
+    };
+    box.appendChild(b);
+  }
+  function presets(values){
+    values.forEach(f=>{
+      add(
+        f.toLocaleString("en-US")+" Hz",
+        ()=>setFrequency(f),
+        Math.abs(f-S.frequency)<4
+      );
+    });
+  }
+  switch(S.index){
+    case 0:
+      [-30,0,30,60].forEach(angle=>{
+        add(angle+"°",()=>{
+          S.elevation=angle;
+          S.view="atlas";
+          updateUI();
+        },S.elevation===angle);
+      });
+      description.textContent=T(
+        "تغییر زاویهٔ ارتفاع؛ پالایش طیفی به‌صورت کیفی نمایش داده می‌شود.",
+        "Change elevation to inspect qualitative spectral filtering."
+      );
+      break;
+    case 1:
+      presets([500,1000,3000,6000]);
+      description.textContent=T(
+        "پاسخ مجرا را در حوالی ۳ کیلوهرتز مقایسه کنید.",
+        "Compare canal response around 3 kHz."
+      );
+      break;
+    case 2:
+    case 3:
+    case 4:
+      add(
+        T("انتقال مرجع","Reference"),
+        ()=>{S.conductive=false},
+        !S.conductive
+      );
+      add(
+        T("کاهش انتقال","Reduced transmission"),
+        ()=>{S.conductive=true},
+        S.conductive
+      );
+      description.textContent=T(
+        "نمونهٔ کیفی کاهش حرکت؛ نه تعیین مقدار کم‌شنوایی.",
+        "Qualitative attenuation, not a measured hearing loss."
+      );
+      break;
+    case 5:
+      add(
+        T("برش حلزون","Cross-section"),
+        ()=>{
+          S.view="atlas";
+          S.sectionView=true;
+          updateUI();
+        },
+        !!S.sectionView
+      );
+      add(
+        T("موج رونده","Traveling wave"),
+        ()=>{
+          S.view="atlas";
+          S.sectionView=false;
+          updateUI();
+        },
+        !S.sectionView
+      );
+      presets([125,500,1500,3500,8000]);
+      description.textContent=T(
+        "محل قله و پهنای پوش پاسخ را بررسی کنید.",
+        "Inspect peak location and envelope width."
+      );
+      break;
+    case 6:
+      add(
+        T("غشای تکتوریال","Tectorial membrane"),
+        ()=>{S.membrane=!S.membrane},
+        S.membrane
+      );
+      description.textContent=T(
+        "تفاوت ارتباط مکانیکی دسته‌های مویی داخلی و خارجی را بررسی کنید.",
+        "Compare inner and outer hair-bundle coupling."
+      );
+      break;
+    case 7:
+      add(
+        T("عملکرد طبیعی","Reference OHC"),
+        ()=>{S.impaired=false},
+        !S.impaired
+      );
+      add(
+        T("کاهش عملکرد OHC","Reduced OHC"),
+        ()=>{S.impaired=true},
+        S.impaired
+      );
+      presets([500,2000,4000]);
+      description.textContent=T(
+        "کاهش حساسیت و پهن‌تر شدن تنظیم فرکانسی را در نمودار ببینید.",
+        "Observe weaker responses and broader tuning."
+      );
+      break;
+    case 8:
+      add(
+        T("تکرار ۹ مرحله","Replay 9 steps"),
+        ()=>{
+          S.time=0;
+          S.playing=true;
+          updateUI();
+        }
+      );
+      add(
+        T("حرکت آهسته","Slow motion"),
+        ()=>{
+          S.speed=.25;
+          $("speed").value=".25";
+        }
+      );
+      description.textContent=T(
+        "برای توقف روی هر رویداد، شمارهٔ مرحله را انتخاب کنید.",
+        "Select a numbered event to inspect it."
+      );
+      break;
+    case 11:
+      [
+        [-1,T("منبع چپ","Left source")],
+        [0,T("روبه‌رو","Front")],
+        [1,T("منبع راست","Right source")]
+      ].forEach(([value,label])=>{
+        add(label,()=>{S.side=value},S.side===value);
+      });
+      presets([500,4000]);
+      description.textContent=T(
+        "تفاوت وابسته به جهت در دو ورودی؛ زمان‌بندی شماتیک است.",
+        "Direction-dependent binaural inputs; timing is schematic."
+      );
+      break;
+    default:
+      presets([250,500,1000,2000,4000,8000]);
+      description.textContent=T(
+        "تغییر توزیع فعالیت جمعیت‌های عصبی را بررسی کنید.",
+        "Explore changes in neural population activity."
+      );
+  }
+}
+function updateCaption(force=false){
+  const p=progress();
+  const st=station();
+  let message;
+  if(S.index===8&&p>=.08&&p<.92){
+    const i=metStep();
+    message=(i+1)+"/9 · "+L(MET[i]);
+    [...$("stepButtons").children].forEach((b,j)=>{
+      b.classList.toggle("on",i===j);
+    });
+  }else if(p<.14){
+    message=L(st.name);
+  }else if(p<.42){
+    message=L(st.summary);
+  }else if(p<.82){
+    message=L(st.cause);
+  }else{
+    message=L(st.next);
+  }
+  if(S.amplitude===0&&p>.20&&p<.81){
+    message=T(
+      "دامنهٔ محرک صفر است؛ پاسخ برانگیخته نمایش داده نمی‌شود.",
+      "Zero stimulus amplitude: no evoked activity is shown."
+    );
+  }
+  if(force||message!==S.lastCaption){
+    const changed=message!==S.lastCaption;
+    S.lastCaption=message;
+    $("caption").textContent=message;
+    if(changed&&S.voice&&S.playing&&!$("dialog").open){
+      speak(message);
+    }
+  }
+}
+function updateTimeline(){
+  function format(sec){
+    return String(Math.floor(sec/60)).padStart(2,"0")+
+      ":"+
+      String(Math.floor(sec%60)).padStart(2,"0");
+  }
+  $("time").textContent=
+    format(S.time)+" / "+format(station().duration);
+  $("seek").value=progress()*1000;
+  const percent=Math.round(
+    (S.index+progress())/15*100
+  );
+  $("progressText").textContent=
+    T("پیشرفت سفر: ","Journey: ")+percent+"%";
+}
+/* ==========================================================
+ 11. SOUND AND OPTIONAL NARRATION
+=========================================================== */
+let audioContext;
+let oscillator;
+let gain;
+async function toggleAudio(){
+  try{
+    if(!audioContext){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)throw new Error("unsupported");
+      audioContext=new AC();
+      oscillator=audioContext.createOscillator();
+      gain=audioContext.createGain();
+      oscillator.type="sine";
+      gain.gain.value=0;
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+    }
+    await audioContext.resume();
+    S.sound=!S.sound;
+    audioUpdate();
+    updateUI();
+  }catch(error){
+    toast(T(
+      "پخش صوت در این مرورگر فعال نشد.",
+      "Audio playback could not start in this browser."
+    ));
+  }
+}
+function audioUpdate(){
+  if(!audioContext)return;
+  const t=audioContext.currentTime;
+  oscillator.frequency.setTargetAtTime(
+    Math.min(S.frequency,10000),
+    t,.025
+  );
+  const active=S.sound&&
+    S.playing&&
+    !document.hidden&&
+    !$("dialog").open;
+  gain.gain.setTargetAtTime(
+    active?S.amplitude*.012:0,
+    t,.04
+  );
+}
+function speak(text){
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=S.lang?"en-US":"fa-IR";
+  u.rate=.93;
+  u.volume=.63;
+  const voice=speechSynthesis.getVoices().find(
+    v=>v.lang.toLowerCase().startsWith(S.lang?"en":"fa")
+  );
+  if(voice)u.voice=voice;
+  speechSynthesis.speak(u);
+}
+function stopSpeaking(){
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+}
+/* ==========================================================
+ 12. MODALS, MODELS AND BOOK PAGES
+=========================================================== */
+let wasPlaying=false;
+let largeChart=null;
+function modal(title,html){
+  if(!$("dialog").open){
+    wasPlaying=S.playing;
+    S.playing=false;
+    stopSpeaking();
+  }
+  $("dialogTitle").textContent=title;
+  $("dialogBody").innerHTML=html;
+  if(!$("dialog").open)$("dialog").showModal();
+  $("dialog").scrollTop=0;
+  $("play").textContent="▶";
+  audioUpdate();
+}
+$("closeDialog").onclick=()=>$("dialog").close();
+$("dialog").addEventListener("close",()=>{
+  S.playing=wasPlaying;
+  $("play").textContent=S.playing?"Ⅱ":"▶";
+  largeChart=null;
+  audioUpdate();
+});
+function showDetails(){
+  const st=station();
+  let extra="";
+  if(S.index===5){
+    extra=`
+      <h3>${T("سه فضای حلزون","Three cochlear scalae")}</h3>
+      <ul>
+        <li>Scala vestibuli — ${T("پری‌لنف","perilymph")}</li>
+        <li>Scala media — ${T("اندولنف","endolymph")}</li>
+        <li>Scala tympani — ${T("پری‌لنف","perilymph")}</li>
+        <li>Reissner’s membrane — ${T("سقف مجرای حلزونی","roof of cochlear duct")}</li>
+        <li>Basilar membrane — ${T("کف مجرای حلزونی","floor of cochlear duct")}</li>
+        <li>Stria vascularis — ${T("دیوارهٔ خارجی مجرای حلزونی","lateral wall of cochlear duct")}</li>
+      </ul>
+    `;
+  }
+  if(S.index===8){
+    extra=`
+      <h3>${T("توالی تبدیل مکانیکی‌ـ‌الکتریکی","MET cascade")}</h3>
+      <ol>
+        ${MET.map(item=>"<li>"+escapeHTML(L(item))+"</li>").join("")}
+      </ol>
+      <div class="notice">
+        ${T(
+          "در بدن واقعی این رویدادها هم‌پوشانی زمانی دارند و نمایش ۹ مرحله‌ای برای آموزش جداسازی شده است.",
+          "These events overlap in time and are separated only for teaching."
+        )}
+      </div>
+    `;
+  }
+  if(S.index>=10){
+    extra+=`
+      <div class="notice">
+        ${T(
+          "منبع ارسالی برای بخش مرکزی محدود است؛ این مراحل نمای شماتیک شبکه‌ای هستند، نه برش آناتومی دقیق از کتاب.",
+          "The supplied source coverage of the central pathway is limited; these are schematic network diagrams."
+        )}
+      </div>
+    `;
+  }
+  modal(
+    L(st.name),
+    `
+      <h3>${T("موقعیت و ساختار","Location and structure")}</h3>
+      <p>${L(st.summary)}</p>
+      <h3>${T("توضیح آناتومی و فیزیولوژی","Anatomy and physiology")}</h3>
+      <p>${L(st.detail)}</p>
+      ${extra}
+      <h3>${T("رابطه با مراحل مجاور","Relation to adjacent stations")}</h3>
+      <p>${L(st.cause)}</p>
+      <p>${L(st.next)}</p>
+      <h3>${T("صفحات منابع","Source pages")}</h3>
+      ${st.refs.map(([key,page],i)=>`
+        <button data-ref="${i}" class="ltr">
+          ${BOOKS[key].name} · p.${page}
+        </button>
+      `).join("")}
+      <div class="notice">
+        ${T(
+          "این مدل برای آموزش است و جایگزین اطلس تشریحی، تشخیص یا ارزیابی بالینی نیست.",
+          "This model is educational and does not replace an anatomical atlas or clinical evaluation."
+        )}
+        )}
+      </div>
+    `
+  );
+  document.querySelectorAll("[data-ref]")
+  .forEach(button=>{
+    button.onclick=()=>{
+      openReference(
+        st.refs[+button.dataset.ref]
+      );
+    };
+  });
+}
+function showBooks(){
+  modal(
+    T("منابع و صفحات کتاب‌ها","Books and source pages"),
+    `
+      <p>${T(
+        "این نسخه بر اساس چهار فایل ارسالی ساخته شده است. برای مشاهدهٔ صفحهٔ اصلی، PDF هر کتاب را از دستگاه انتخاب کنید.",
+        "This version is based on the four supplied files. Select each PDF from your device to view its original pages."
+      )}</p>
+      ${Object.entries(BOOKS).map(([key,book])=>`
+        <div class="assetRow">
+          <strong class="ltr">${key} · ${book.name}</strong>
+          <p class="ltr">${book.title}</p>
+          <p>${L(book.note)}</p>
+          <p>${pdfFiles[key]?
+            T("PDF انتخاب شده است.","PDF selected."):
+            T("PDF هنوز انتخاب نشده است.","No PDF selected yet.")
+          }</p>
+          <button data-book-file="${key}">
+            ${T("انتخاب PDF","Choose PDF")}
+          </button>
+        </div>
+      `).join("")}
+      <div class="notice">
+        ${T(
+          "فایل‌های PDF در مرورگر باقی می‌مانند و در این برنامه به سرور ارسال نمی‌شوند.",
+          "PDF files remain in the browser and are not uploaded by this app."
+        )}
+      </div>
+    `
+  );
+  document.querySelectorAll("[data-book-file]")
+  .forEach(button=>{
+    button.onclick=()=>{
+      currentPDFKey=button.dataset.bookFile;
+      $("bookFile").click();
+    };
+  });
+}
+function openReference(ref){
+  const [key,page,pdfPage]=ref;
+  const book=BOOKS[key];
+  modal(
+    book.name+" · p."+page,
+    `
+      <p class="ltr"><strong>${book.title}</strong></p>
+      <p>${L(book.note)}</p>
+      <p>${T("صفحهٔ چاپی","Printed page")}: ${page}</p>
+      <p>${T("صفحهٔ فایل ارسالی","Supplied PDF page")}: ${pdfPage}</p>
+      ${pdfFiles[key]?`
+        <iframe id="pdfView"
+          title="${book.name}"
+          src="${pdfFiles[key]}#page=${pdfPage}">
+        </iframe>
+      `:`
+        <div class="notice">
+          ${T(
+            "برای مشاهدهٔ صفحه، فایل PDF این کتاب را انتخاب کنید. شمارهٔ صفحهٔ ارسالی در کد از قبل مشخص شده است.",
+            "Select this book’s PDF to view the page. The supplied-file page number is already mapped."
+          )}
+        </div>
+        <button id="chooseBook">
+          ${T("انتخاب PDF کتاب","Choose book PDF")}
+        </button>
+      `}
+    `
+  );
+  const choose=$("chooseBook");
+  if(choose){
+    choose.onclick=()=>{
+      currentPDFKey=key;
+      $("bookFile").click();
+    };
+  }
+}
+function showModels(){
+  const urlValue=key=>
+    localModels[key]?
+    T("فایل محلی انتخاب شده","Local file selected"):
+    escapeHTML(MODELS[key]||"");
+  modal(
+    T("مدل‌های سه‌بعدی GLB","3D GLB models"),
+    `
+      <p>${T(
+        "اگر مدل از لینک بارگذاری نشود، فایل GLB را از دستگاه انتخاب کنید. مسیرهای پیش‌فرض در ابتدای کد قابل تغییرند.",
+        "If a model does not load from its URL, choose a GLB from your device. Default paths are editable at the top of the code."
+      )}</p>
+      ${Object.keys(modelNames).map(key=>`
+        <div class="assetRow">
+          <strong>${L(modelNames[key])}</strong>
+          <input type="text"
+            data-model-url="${key}"
+            value="${urlValue(key)}">
+          <button data-model-file="${key}">
+            ${T("انتخاب فایل GLB","Choose GLB file")}
+          </button>
+          <button data-model-load="${key}">
+            ${T("بارگذاری","Load")}
+          </button>
+        </div>
+      `).join("")}
+      <div class="notice">
+        ${T(
+          "مدل‌های اختصاصی اندام کورتی، سلول مویی، عصب و مغز در فهرست فعلی خالی‌اند؛ در آن ایستگاه‌ها تصویرسازی علمی نمایش داده می‌شود.",
+          "Dedicated Corti, hair-cell, nerve and brain models are currently unset; scientific illustrations are shown at those stations."
+        )}
+      </div>
+    `
+  );
+  document.querySelectorAll("[data-model-file]")
+  .forEach(button=>{
+    button.onclick=()=>{
+      currentModelKey=button.dataset.modelFile;
+      $("modelFile").click();
+    };
+  });
+  document.querySelectorAll("[data-model-load]")
+  .forEach(button=>{
+    button.onclick=()=>{
+      const key=button.dataset.modelLoad;
+      const input=document.querySelector(
+        `[data-model-url="${key}"]`
+      );
+      const value=input.value.trim();
+      if(value&&!localModels[key]){
+        MODELS[key]=value;
+      }
+      delete loadedModels[key];
+      $("dialog").close();
+      S.view="glb";
+      showModel(key,true);
+    };
+  });
+}
+function showGuide(){
+  modal(
+    T("راهنمای Auralis Atlas","Auralis Atlas guide"),
+    `
+      <h3>${T("حالت‌های نمایش","Display modes")}</h3>
+      <p>${T(
+        "سفر خودکار در هر ایستگاه مدل سه‌بعدی را در صورت بارگذاری موفق نشان می‌دهد و سپس به اطلس عملکردی می‌رود. حالت مدل سه‌بعدی و اطلس عملکردی قابل انتخاب دستی‌اند.",
+        "Automatic journey shows a successfully loaded 3D model before moving to the functional atlas. Both views can also be selected manually."
+      )}</p>
+      <h3>${T("کنترل‌ها","Controls")}</h3>
+      <p>${T(
+        "با کلیدهای جهت‌دار میان ایستگاه‌ها حرکت کنید، با Space پخش را متوقف یا ادامه دهید و با کشیدن مدل سه‌بعدی آن را بچرخانید.",
+        "Use arrow keys to change station, Space to pause or resume, and drag the 3D model to rotate it."
+      )}</p>
+      <h3>${T("محدودیت علمی نمایش","Scientific limitations")}</h3>
+      <p>${T(
+        "حرکت‌ها، اندازه‌ها و زمان‌بندی‌ها برای آموزش بزرگ‌نمایی و کند شده‌اند. مدل‌های عمومی GLB جایگزین بازسازی اختصاصی از تصاویر پزشکی یا بررسی متخصص آناتومی نیستند.",
+        "Motion, size and timing are magnified and slowed for education. General GLB models do not replace patient-specific reconstruction or specialist anatomical review."
+      )}</p>
+    `
+  );
+}
+function showLayers(){
+  modal(
+    T("لایه‌ها و مش‌های مدل","Layers and model meshes"),
+    `
+      <label>
+        <input id="layerLabels" type="checkbox"
+          ${S.labels?"checked":""}>
+        ${T("نمایش برچسب‌ها","Show labels")}
+      </label>
+      <label>
+        <input id="layerMembrane" type="checkbox"
+          ${S.membrane?"checked":""}>
+        ${T("نمایش غشای تکتوریال در اندام کورتی","Show tectorial membrane in organ of Corti")}
+      </label>
+      <p>${T(
+        "اگر نام دقیق مش‌های مدل را می‌دانید، آن‌ها را وارد کنید تا برچسب سه‌بعدی به همان بخش متصل شود.",
+        "Enter exact mesh names to attach 3D labels to model parts."
+      )}</p>
+      ${Object.entries(window.AURALIS_MESH_NAMES).map(([key,value])=>`
+        <div class="meshRow">
+          <span>${key}</span>
+          <input type="text" data-mesh="${key}"
+            value="${escapeHTML(value)}">
+        </div>
+      `).join("")}
+      <button id="saveMesh">
+        ${T("ذخیرهٔ نام مش‌ها","Save mesh names")}
+      </button>
+    `
+  );
+  $("layerLabels").onchange=e=>{
+    S.labels=e.target.checked;
+    updateUI();
+  };
+  $("layerMembrane").onchange=e=>{
+    S.membrane=e.target.checked;
+    renderAtlas(true);
+  };
+  $("saveMesh").onclick=()=>{
+    document.querySelectorAll("[data-mesh]")
+    .forEach(input=>{
+      window.AURALIS_MESH_NAMES[input.dataset.mesh]=
+        input.value.trim();
+    });
+    setMeshLabels();
+    toast(T(
+      "نام مش‌ها در این نشست ذخیره شد.",
+      "Mesh names saved for this session."
+    ));
+  };
+}
+function showLargeChart(){
+  modal(
+    $("chartTitle").textContent,
+    `<canvas id="largeChartCanvas"
+      style="width:100%;height:52vh"></canvas>`
+  );
+  largeChart=$("largeChartCanvas");
+  drawChart(largeChart);
+}
+$("bookFile").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(pdfFiles[currentPDFKey]){
+    URL.revokeObjectURL(pdfFiles[currentPDFKey]);
+  }
+  pdfFiles[currentPDFKey]=URL.createObjectURL(file);
+  e.target.value="";
+  showBooks();
+});
+$("modelFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(localModels[currentModelKey]){
+    URL.revokeObjectURL(localModels[currentModelKey]);
+  }
+  localModels[currentModelKey]=URL.createObjectURL(file);
+  delete loadedModels[currentModelKey];
+  e.target.value="";
+  if($("dialog").open)$("dialog").close();
+  S.view="glb";
+  await showModel(currentModelKey,true);
+});
+/* ==========================================================
+ 13. GLB VIEWER
+=========================================================== */
+let THREE=null;
+let OrbitControls=null;
+let GLTFLoader=null;
+let renderer=null;
+let scene=null;
+let camera=null;
+let controls=null;
+let currentObject=null;
+let currentKey=null;
+const loadedModels={};
+const modelLoads={};
+async function initGL(){
+  if(renderer)return true;
+  try{
+    const threeModule=await import("three");
+    const controlsModule=await import(
+      "three/addons/controls/OrbitControls.js"
+    );
+    const loaderModule=await import(
+      "three/addons/loaders/GLTFLoader.js"
+    );
+    THREE=threeModule;
+    OrbitControls=controlsModule.OrbitControls;
+    GLTFLoader=loaderModule.GLTFLoader;
+    renderer=new THREE.WebGLRenderer({
+      antialias:true,
+      alpha:true
+    });
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio||1,2)
+    );
+    $("glScene").appendChild(renderer.domElement);
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(
+      40,1,.01,100
+    );
+    camera.position.set(0,.35,4.4);
+    controls=new OrbitControls(
+      camera,renderer.domElement
+    );
+    controls.enableDamping=true;
+    controls.dampingFactor=.08;
+    controls.minDistance=1.1;
+    controls.maxDistance=9;
+    scene.add(new THREE.HemisphereLight(
+      0xeaf7ff,0x24333d,2.2
+    ));
+    const key=new THREE.DirectionalLight(0xffffff,3.2);
+    key.position.set(3,4,5);
+    scene.add(key);
+      const fill=new THREE.DirectionalLight(0x91bef0,1.25);
+      fill.position.set(-4,1.5,3);
+      scene.add(fill);
+      const rim=new THREE.DirectionalLight(0x79e3cb,1.05);
+      rim.position.set(0,3,-5);
+      scene.add(rim);
+      resizeGL();
+      return true;
+    }catch(error){
+      console.warn(error);
+      return false;
+    }
+}
+function resizeGL(){
+  if(!renderer)return;
+  const box=$("visual").getBoundingClientRect();
+  const w=Math.max(box.width,1);
+  const h=Math.max(box.height,1);
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+}
+function normalizeObject(object){
+  const box=new THREE.Box3().setFromObject(object);
+  const size=box.getSize(new THREE.Vector3());
+  const center=box.getCenter(new THREE.Vector3());
+  const maxSize=Math.max(size.x,size.y,size.z)||1;
+  const scale=2.45/maxSize;
+  object.scale.setScalar(scale);
+  object.position.set(
+    -center.x*scale,
+    -center.y*scale,
+    -center.z*scale
+  );
+  object.traverse(child=>{
+    if(child.isMesh){
+      child.castShadow=false;
+      child.receiveShadow=false;
+      const materials=Array.isArray(child.material)?
+        child.material:[child.material];
+      materials.forEach(material=>{
+        if(material){
+          material.side=THREE.DoubleSide;
+          material.transparent=false;
+          material.needsUpdate=true;
+        }
+      });
+    }
+  });
+  const wrapper=new THREE.Group();
+  wrapper.add(object);
+  return wrapper;
+}
+async function loadModel(key){
+  if(loadedModels[key])return loadedModels[key];
+  if(modelLoads[key])return modelLoads[key];
+  const url=localModels[key]||window.auralisEmbeddedUrl(key)||MODELS[key];
+  if(!url)return null;
+  modelLoads[key]=(async()=>{
+    if(!await initGL())return null;
+    const loader=new GLTFLoader();
+    const gltf=await loader.loadAsync(url);
+    const object=normalizeObject(gltf.scene);
+    const rotation=window.AURALIS_ROTATIONS[key]||[0,0,0];
+    object.rotation.set(
+      rotation[0]||0,
+      rotation[1]||0,
+      rotation[2]||0
+    );
+    loadedModels[key]=object;
+    return object;
+  })();
+  try{
+    return await modelLoads[key];
+  }catch(error){
+    console.warn(key,error);
+    return null;
+  }finally{
+    delete modelLoads[key];
+  }
+}
+async function showModel(key,force=false){
+  const requestKey=key;
+  if(currentObject&&currentKey!==key){
+    scene?.remove(currentObject);
+    currentObject=null;
+    currentKey=null;
+  }
+  $("modelState").className="";
+  $("modelState").textContent=T(
+    "در حال بارگذاری مدل سه‌بعدی…",
+    "Loading 3D model…"
+  );
+  S.modelStatus="loading";
+  const object=await loadModel(key);
+  if(requestKey!==station().model&&!force){
+    return false;
+  }
+  if(!object){
+    S.modelStatus="failed";
+    $("modelState").className="error";
+    $("modelState").textContent=T(
+      "مدل سه‌بعدی این ایستگاه بارگذاری نشد؛ تصویرسازی علمی نمایش داده می‌شود.",
+      "The 3D model could not be loaded; showing the scientific illustration."
+    );
+    if(S.view==="glb"){
+      $("glScene").hidden=true;
+      $("atlas").hidden=false;
+    }
+    setMeshLabels();
+    return false;
+  }
+  if(currentObject!==object){
+    if(currentObject)scene.remove(currentObject);
+    currentObject=object;
+    currentKey=key;
+    scene.add(object);
+  }
+  S.modelStatus="ready";
+  $("modelState").textContent=
+    T("مدل سه‌بعدی: ","3D model: ")+
+    L(modelNames[key]||P(key,key));
+  resizeGL();
+  updateView();
+  setMeshLabels();
+  return true;
+}
+function setMeshLabels(){
+  const box=$("meshLabels");
+  box.replaceChildren();
+  if(!currentObject||$("glScene").hidden||!S.labels){
+    return;
+  }
+  const names=window.AURALIS_MESH_NAMES;
+  const wanted=Object.entries(names)
+    .filter(([,name])=>name);
+  if(!wanted.length)return;
+  wanted.forEach(([part,name])=>{
+    const mesh=currentObject.getObjectByName(name);
+    if(!mesh)return;
+    const label=document.createElement("div");
+    label.className="meshLabel";
+    label.textContent=T(
+      {
+        pinna:"لالهٔ گوش",
+        canal:"مجرای گوش",
+        membrane:"پردهٔ صماخ",
+        malleus:"چکشی",
+        incus:"سندانی",
+        stapes:"رکابی",
+          oval:"دریچهٔ بیضی",
+          round:"دریچهٔ گرد",
+          cochlea:"حلزون",
+          nerve:"عصب شنوایی",
+          cortex:"قشر شنوایی"
+        }[part]||part,
+        part
+      );
+      label.dataset.mesh=name;
+      box.appendChild(label);
+    });
+    positionMeshLabels();
+}
+function positionMeshLabels(){
+  if(!currentObject||!camera)return;
+  const box=$("visual").getBoundingClientRect();
+  [...$("meshLabels").children].forEach(label=>{
+    const mesh=currentObject.getObjectByName(
+      label.dataset.mesh
+    );
+    if(!mesh)return;
+    const position=new THREE.Vector3();
+    mesh.getWorldPosition(position);
+    position.project(camera);
+    const visible=position.z>-1&&position.z<1;
+    label.hidden=!visible;
+    label.style.left=
+      ((position.x*.5+.5)*box.width)+"px";
+    label.style.top=
+      ((-position.y*.5+.5)*box.height)+"px";
+  });
+}
+function animateObject(){
+  if(!currentObject)return;
+  const d=mechanicalMotion();
+  currentObject.position.y=
+    S.index===2?d*.025:0;
+  currentObject.rotation.y=
+    S.guided&&!S.reduced?
+    Math.sin(S.time*.18)*.14:0;
+  if(S.index===5){
+    currentObject.rotation.z=
+      Math.sin(S.time*.4)*.035*response();
+  }else{
+    currentObject.rotation.z=0;
+  }
+}
+/* ==========================================================
+ 14. EVENTS
+=========================================================== */
+$("play").onclick=()=>{
+  S.playing=!S.playing;
+  $("play").textContent=S.playing?"Ⅱ":"▶";
+  audioUpdate();
+  if(!S.playing)stopSpeaking();
+};
+$("prev").onclick=()=>go(S.index-1);
+$("next").onclick=()=>go(S.index+1);
+$("replay").onclick=()=>{
+  S.time=0;
+  S.playing=true;
+  $("play").textContent="Ⅱ";
+  S.lastCaption="";
+  updateUI();
+};
+$("speed").onchange=e=>{
+  S.speed=+e.target.value;
+};
+$("guided").onclick=()=>{
+  S.guided=true;
+  updateUI();
+};
+$("free").onclick=()=>{
+  S.guided=false;
+  updateUI();
+};
+$("sound").onclick=toggleAudio;
+$("voice").onclick=()=>{
+  S.voice=!S.voice;
+  if(!S.voice)stopSpeaking();
+  updateUI();
+};
+$("cc").onclick=()=>{
+  S.captions=!S.captions;
+  updateUI();
+};
+$("labelsButton").onclick=()=>{
+  S.labels=!S.labels;
+  updateUI();
+};
+$("layersButton").onclick=showLayers;
+$("modelsButton").onclick=showModels;
+$("booksButton").onclick=showBooks;
+$("guideButton").onclick=showGuide;
+$("more").onclick=showDetails;
+$("chartExpand").onclick=showLargeChart;
+$("viewAuto").onclick=()=>{
+  S.view="auto";
+  updateView();
+  showModel(station().model);
+};
+$("viewGLB").onclick=()=>{
+  S.view="glb";
+  updateView();
+  showModel(station().model,true);
+};
+$("viewAtlas").onclick=()=>{
+  S.view="atlas";
+  updateView();
+};
+$("resetView").onclick=()=>{
+  if(camera&&controls){
+    camera.position.set(0,.35,4.4);
+    controls.target.set(0,0,0);
+    controls.update();
+  }
+  toast(T(
+    "نمای سه‌بعدی بازنشانی شد.",
+    "3D view reset."
+  ));
+};
+$("fullscreen").onclick=async()=>{
+  try{
+    if(document.fullscreenElement){
+      await document.exitFullscreen();
+    }else{
+      await $("viewer").requestFullscreen();
+    }
+  }catch(error){
+    toast(T(
+      "تمام‌صفحه در این مرورگر فعال نشد.",
+      "Fullscreen is unavailable."
+    ));
+  }
+};
+$("language").onclick=()=>{
+  S.lang=S.lang?0:1;
+  S.lastCaption="";
+  stopSpeaking();
+  buildNav();
+  updateUI();
+};
+$("frequency").addEventListener("input",e=>{
+  const x=+e.target.value/1000;
+  S.frequency=20*Math.pow(1000,x);
+  updateStimulus();
+  renderAtlas();
+  audioUpdate();
+});
+$("amplitude").addEventListener("input",e=>{
+  S.amplitude=+e.target.value/100;
+  updateStimulus();
+  renderAtlas();
+  audioUpdate();
+});
+$("seek").addEventListener("input",e=>{
+  S.time=station().duration*
+    (+e.target.value/1000);
+  updateTimeline();
+  updateCaption();
+  renderAtlas();
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select,textarea"))return;
+  if(e.code==="Space"){
+    e.preventDefault();
+    $("play").click();
+  }
+  if(e.key==="ArrowLeft"){
+    go(S.index+(S.lang?-1:1));
+  }
+  if(e.key==="ArrowRight"){
+    go(S.index+(S.lang?1:-1));
+  }
+  if(e.key.toLowerCase()==="f"){
+    $("fullscreen").click();
+  }
+});
+window.addEventListener("resize",()=>{
+  resizeGL();
+  renderAtlas();
+  drawChart();
+  if(largeChart)drawChart(largeChart);
+});
+document.addEventListener("fullscreenchange",()=>{
+  setTimeout(()=>{
+    resizeGL();
+    renderAtlas();
+    drawChart();
+  },80);
+});
+document.addEventListener("visibilitychange",()=>{
+  audioUpdate();
+  if(document.hidden)stopSpeaking();
+});
+/* ==========================================================
+ 15. MAIN LOOP AND INITIALIZATION
+=========================================================== */
+let previous=performance.now();
+let atlasClock=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min((now-previous)/1000,.05);
+  previous=now;
+  if(S.playing&&!$("dialog").open){
+    S.time+=dt*S.speed;
+    if(S.time>=station().duration){
+      if(S.guided&&S.index<14){
+        go(S.index+1,false);
+      }else if(S.index===14){
+        S.time=station().duration;
+        S.playing=false;
+        $("play").textContent="▶";
+        audioUpdate();
+      }else{
+        S.time=0;
+      }
+    }
+  }
+  atlasClock+=dt;
+  const atlasVisible=!$("atlas").hidden;
+  const glVisible=!$("glScene").hidden;
+  if(atlasVisible&&atlasClock>.033){
+    atlasClock=0;
+    renderAtlas();
+  }
+  updateView();
+  updateTimeline();
+  updateCaption();
+  drawChart();
+  if(largeChart)drawChart(largeChart);
+  if(renderer&&scene&&camera&&glVisible){
+    animateObject();
+    controls?.update();
+    renderer.render(scene,camera);
+    positionMeshLabels();
+  }
+}
+buildNav();
+updateUI();
+showModel(station().model);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -20,6 +20,7 @@ import { AnatomicalStructure } from '../types';
 import { playComplexCochlearFrequency } from '../utils/audioSynth';
 import { Ear3DCanvas } from './Ear3DCanvas';
 import { EarSketchfabViewer } from './EarSketchfabViewer';
+import { assetUrl } from '../utils/assetPath';
 
 interface LessonOption {
   id: string;
@@ -63,6 +64,7 @@ const INTERACTIVE_LESSONS: LessonOption[] = [
 
 export const InteractiveEarAnatomy: React.FC = () => {
   const [viewMode, setViewMode] = useState<'model' | '3d' | '2d'>('model');
+  const [journeyModel, setJourneyModel] = useState<'simple' | 'atlas'>('atlas');
   const [selectedRegion, setSelectedRegion] = useState<'outer' | 'middle' | 'inner' | 'neural' | 'all'>('all');
   const [activeStructure, setActiveStructure] = useState<AnatomicalStructure>(ANATOMICAL_STRUCTURES[0]);
   const [activeFreqNode, setActiveFreqNode] = useState<number | null>(null);
@@ -90,7 +92,57 @@ export const InteractiveEarAnatomy: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      
+
+      {/* Interactive sound-journey models: simple vs advanced, inside the anatomy section */}
+      <section className="rounded-3xl border border-cyan-500/40 bg-zinc-950 p-4 sm:p-6 text-white shadow-xl space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-xl sm:text-2xl font-extrabold">سفر صدا — مدل‌های تعاملی آناتومی گوش</h3>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              مسیر صدا از لالهٔ گوش تا قشر شنوایی؛ مدل ساده برای مرور سریع، مدل پیشرفته برای مطالعهٔ تخصصی ۱۵ ایستگاه.
+            </p>
+          </div>
+          <div className="flex shrink-0 rounded-full border border-zinc-700 bg-zinc-900 p-1" role="tablist" aria-label="انتخاب مدل آناتومی">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={journeyModel === 'simple'}
+              onClick={() => setJourneyModel('simple')}
+              className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${journeyModel === 'simple' ? 'bg-cyan-400 text-zinc-950' : 'text-zinc-200 hover:bg-zinc-800'}`}
+            >
+              مدل ساده
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={journeyModel === 'atlas'}
+              onClick={() => setJourneyModel('atlas')}
+              className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${journeyModel === 'atlas' ? 'bg-cyan-400 text-zinc-950' : 'text-zinc-200 hover:bg-zinc-800'}`}
+            >
+              مدل پیشرفته
+            </button>
+          </div>
+        </div>
+        <iframe
+          key={journeyModel}
+          src={assetUrl(journeyModel === 'simple' ? 'anatomy/simple.html' : 'anatomy/atlas.html')}
+          title={journeyModel === 'simple' ? 'مدل سادهٔ آناتومی گوش' : 'مدل پیشرفتهٔ آناتومی گوش'}
+          className="w-full rounded-2xl border border-zinc-800 bg-zinc-900"
+          style={{ height: '80vh', minHeight: '520px' }}
+          allowFullScreen
+        />
+        <div className="flex justify-end">
+          <a
+            href={assetUrl(journeyModel === 'simple' ? 'anatomy/simple.html' : 'anatomy/atlas.html')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs sm:text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+          >
+            باز کردن در صفحهٔ جدا ↗
+          </a>
+        </div>
+      </section>
+
       {/* Top Section Banner */}
       <div className="bg-gradient-to-r from-zinc-900 via-zinc-950 to-zinc-900 rounded-3xl p-6 sm:p-8 border border-zinc-800 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">

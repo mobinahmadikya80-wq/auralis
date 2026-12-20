@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>از صدا تا ادراک | سازوکار شنوایی</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+*{box-sizing:border-box}
+:root{--bg:#050d1b;--cyan:#50e5ff;--gold:#ffd477;--purple:#c49aff;--green:#62f3ca;--muted:#8198b5}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#10223c,#050b16 75%);color:#edf6ff;font-family:Vazirmatn,Tahoma,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{width:min(1500px,100%);padding:clamp(8px,2vw,28px)}
+.player{overflow:hidden;border:1px solid #ffffff16;border-radius:25px;background:#081224;box-shadow:0 38px 110px #0008;position:relative}
+.player:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0;background:#050d1b}
+.player:fullscreen .scene{min-height:0;flex:1;display:flex;align-items:center;justify-content:center}
+.player:fullscreen svg.main{max-height:100%}
+header{display:flex;justify-content:space-between;align-items:center;padding:23px 30px 8px;gap:13px}
+.title{display:flex;align-items:center;gap:13px}
+.logo{width:43px;height:43px;border:1px solid #50e5ff30;border-radius:13px;background:#50e5ff0c;display:grid;place-items:center;color:var(--cyan)}
+h1{font-size:clamp(16px,2vw,25px);margin:0;font-weight:600;letter-spacing:-.5px}
+.english{font:10px Arial,sans-serif;color:#728aa9;letter-spacing:3px;margin-top:7px;direction:ltr;text-align:right}
+.status{display:flex;gap:9px;align-items:center;background:#50e5ff0a;border:1px solid #50e5ff20;padding:10px 15px;border-radius:30px;font-size:12px;color:var(--cyan);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;animation:blink 1.7s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.scene{position:relative;direction:ltr}
+svg.main{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Vazirmatn,Tahoma,"Segoe UI",Arial,sans-serif}
+.label{cursor:pointer;outline:none}
+.label rect{fill:#101f35;stroke:#2a405b;stroke-width:1;transition:fill .35s,stroke .35s}
+.label text{fill:#afc3d9;font-size:17px;text-anchor:middle;direction:rtl;transition:fill .35s}
+.label path{fill:none;stroke:#47617e;stroke-width:1.2;transition:stroke .35s}
+.label circle{fill:#637e9d}
+.label.active rect,.label:hover rect,.label:focus rect{fill:#123549;stroke:var(--accent,#50e5ff)}
+.label.active text,.label:hover text,.label:focus text{fill:var(--accent,#50e5ff)}
+.label.active path,.label:hover path{stroke:var(--accent,#50e5ff)}
+.label.active circle{fill:var(--accent,#50e5ff)}
+.fine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#brainFlash,#earGlow,#fluidGlow{pointer-events:none}
+.controls{padding:12px 30px 23px;border-top:1px solid #ffffff0a;background:linear-gradient(180deg,#0a1629,#081223)}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:ltr;margin:2px 0 21px}
+.step{border:1px solid transparent;border-radius:10px;padding:11px 3px;color:#7e96b2;background:transparent;font-size:12px;white-space:nowrap;transition:all .3s;direction:rtl}
+.step span{font-family:Vazirmatn,Arial,sans-serif;display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid #324862;border-radius:50%;font-size:10px;margin-left:5px;transition:all .3s}
+.step:hover{background:#ffffff08;color:white}
+.step.active{color:var(--s);border-color:color-mix(in srgb,var(--s) 25%,transparent);background:color-mix(in srgb,var(--s) 8%,transparent)}
+.step.active span{border-color:var(--s);color:#071224;background:var(--s);box-shadow:0 0 14px color-mix(in srgb,var(--s) 30%,transparent)}
+.progress{position:relative;height:20px;display:flex;align-items:center;direction:ltr}
+.rail{height:5px;width:100%;border-radius:20px;background:#20314a;position:relative}
+#filled{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,#40dcff,#62f3ca,#d7a0ff);border-radius:20px;box-shadow:0 0 13px #50e5ff55}
+#thumb{position:absolute;width:13px;height:13px;border-radius:50%;background:#f1fbff;top:50%;left:0;transform:translate(-50%,-50%);box-shadow:0 0 15px #50e5ff}
+.tick{position:absolute;width:3px;height:9px;background:#647b99;border-radius:3px;top:50%;transform:translateY(-50%)}
+#seek{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;touch-action:none}
+.actions{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-top:12px}
+.group{display:flex;align-items:center;gap:10px}
+.icon{width:40px;height:40px;border:1px solid #ffffff13;color:#cadbf0;background:#ffffff05;display:grid;place-items:center;border-radius:12px;transition:.2s}
+.icon:hover{background:#ffffff15;transform:translateY(-1px)}
+.icon svg{width:19px;height:19px}
+.play{width:46px;height:46px;color:#071a2a;background:var(--cyan);border:0;border-radius:50%;box-shadow:0 0 24px #50e5ff25}
+.play:hover{background:#95efff}
+#time{font:13px ui-monospace,Consolas,monospace;color:#a5bed9;margin-left:5px;font-variant-numeric:tabular-nums}
+.speed{width:64px;font:14px Arial,sans-serif}
+.legend{display:flex;gap:18px;align-items:center;font-size:11px;direction:rtl;color:#92a9c5}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);margin-left:5px}
+button:focus-visible{outline:2px solid #75ddff;outline-offset:3px}
+.paused .dot{animation-play-state:paused}
+@media(max-width:800px){.app{padding:0}.player{border-radius:12px}header{padding:15px 14px 4px}.controls{padding:10px 13px 17px}.legend{display:none}.step{font-size:10px;padding:7px 1px}.step span{display:grid;margin:0 auto 5px}.status{font-size:10px;padding:8px}.logo{width:35px;height:35px}.english{font-size:8px;letter-spacing:2px}.steps{gap:2px;margin-bottom:12px}}
+@media(max-width:470px){.step{font-size:9px}.status{display:none}.group{gap:7px}.icon{width:35px;height:35px}.play{width:41px;height:41px}.speed{width:51px}#time{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<main class="player" id="player">
+<header>
+  <div class="title">
+    <div class="logo">
+      <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M3 14V18M8 9V23M13 4V28M18 10V22M23 6V26M28 12V20"/>
+      </svg>
+    </div>
+    <div>
+      <h1>از صدا تا ادراک</h1>
+      <div class="english">THE JOURNEY OF SOUND</div>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <i class="dot"></i>
+    <span id="statusText">دریافت موج صوتی</span>
+  </div>
+</header>
+<div class="scene">
+<svg class="main" id="diagram" viewBox="0 0 1280 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمای متحرک مسیر شنوایی از لاله گوش تا قشر شنوایی">
+<defs>
+  <radialGradient id="back"><stop stop-color="#10253f"/><stop offset="1" stop-color="#081224"/></radialGradient>
+  <pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#8ac8fa" opacity=".13"/></pattern>
+  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc5ad"/><stop offset=".34" stop-color="#ec9b94"/><stop offset=".73" stop-color="#b96b7c"/><stop offset="1" stop-color="#81455e"/></linearGradient>
+  <linearGradient id="skinDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a65369"/><stop offset=".5" stop-color="#793e58"/><stop offset="1" stop-color="#3f2845"/></linearGradient>
+  <linearGradient id="cartilage" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ffd0b8"/><stop offset=".5" stop-color="#d98989"/><stop offset="1" stop-color="#a75a72"/></linearGradient>
+  <linearGradient id="canal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#763e53"/><stop offset=".45" stop-color="#382c45"/><stop offset=".6" stop-color="#322c43"/><stop offset="1" stop-color="#84485c"/></linearGradient>
+  <linearGradient id="bone" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff7d7"/><stop offset=".4" stop-color="#f5d7a3"/><stop offset=".75" stop-color="#be946b"/><stop offset="1" stop-color="#805c4b"/></linearGradient>
+  <linearGradient id="membrane" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#8ed8eb"/><stop offset=".43" stop-color="#d3f5ee"/><stop offset="1" stop-color="#8a9aba"/></linearGradient>
+  <linearGradient id="cochlea" x1="610" y1="200" x2="820" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#5299b9"/><stop offset=".28" stop-color="#2c6d95"/><stop offset=".7" stop-color="#193e68"/><stop offset="1" stop-color="#296c91"/></linearGradient>
+  <linearGradient id="fluid" x1="620" y1="210" x2="810" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#89f2f8"/><stop offset=".5" stop-color="#39c5ea"/><stop offset="1" stop-color="#317ed4"/></linearGradient>
+  <linearGradient id="brain" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#b9a8df"/><stop offset=".48" stop-color="#8a80ba"/><stop offset="1" stop-color="#534d80"/></linearGradient>
+  <linearGradient id="cortex" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cebdc"/><stop offset=".45" stop-color="#41c8bf"/><stop offset="1" stop-color="#238caa"/></linearGradient>
+  <linearGradient id="nerve" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#a58dd4"/><stop offset=".55" stop-color="#886eb5"/><stop offset="1" stop-color="#b49cd7"/></linearGradient>
+  <linearGradient id="hairBody" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#55e5d2"/><stop offset=".5" stop-color="#288eac"/><stop offset="1" stop-color="#184975"/></linearGradient>
+  <radialGradient id="cyanHalo"><stop stop-color="#3adfff" stop-opacity=".3"/><stop offset="1" stop-color="#3adfff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="purpleHalo"><stop stop-color="#c998ff" stop-opacity=".43"/><stop offset="1" stop-color="#c998ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="greenHalo"><stop stop-color="#5fffd6" stop-opacity=".6"/><stop offset="1" stop-color="#5fffd6" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#020714" flood-opacity=".55"/></filter>
+  <clipPath id="insetClip"><rect x="563" y="488" width="320" height="133" rx="22"/></clipPath>
+  <clipPath id="brainClip">
+    <path d="M985 296 C955 281 945 252 957 223 C944 195 964 167 990 160 C1000 128 1034 118 1054 126 C1078 101 1118 105 1135 120 C1163 108 1194 130 1199 149 C1227 148 1248 178 1242 204 C1262 226 1254 255 1238 267 C1240 293 1217 311 1198 315 C1188 340 1152 347 1129 332 C1101 349 1070 336 1059 319 C1031 336 996 323 985 296Z"/>
+  </clipPath>
+</defs>
+<rect width="1280" height="650" fill="url(#back)"/>
+<rect width="1280" height="650" fill="url(#grid)" opacity=".7"/>
+<ellipse cx="300" cy="318" rx="290" ry="220" fill="url(#cyanHalo)" opacity=".12"/>
+<ellipse cx="735" cy="320" rx="205" ry="205" fill="url(#cyanHalo)" opacity=".25"/>
+<ellipse cx="1090" cy="245" rx="210" ry="200" fill="url(#purpleHalo)" opacity=".12"/>
+<g id="dust"></g>
+<g stroke="#6a9ec7" opacity=".13" stroke-dasharray="3 8">
+  <path d="M408 79V450"/>
+  <path d="M595 79V438"/>
+  <path d="M909 79V450"/>
+</g>
+<path d="M427 279 C443 237 448 176 497 163 C539 151 576 180 589 221 Q612 254 610 301 L596 352 Q571 377 560 416 L603 489 L578 498 L521 427 Q464 439 425 385Z" fill="#122a40" stroke="#31516a" stroke-width="2" opacity=".9"/>
+<path d="M450 239Q460 187 500 183Q550 173 576 222" fill="none" stroke="#6b8190" stroke-width="11" stroke-linecap="round" opacity=".18"/>
+<path d="M535 407Q550 453 590 493" fill="none" stroke="#243d52" stroke-width="20" stroke-linecap="round"/>
+<path d="M535 407Q550 453 590 493" fill="none" stroke="#36556b" stroke-width="2" stroke-linecap="round"/>
+<g filter="url(#shadow)">
+  <path d="M252 277 C259 224 251 166 205 141 C174 123 123 121 94 149 C53 187 58 240 78 282 C90 307 99 333 112 358 C125 385 122 425 146 449 C168 472 202 460 212 436 C223 411 206 390 219 370 C238 347 253 321 252 277Z" fill="url(#skin)" stroke="#ffc2ae" stroke-width="2.2"/>
+  <path d="M225 251 C237 216 221 173 188 163 C146 149 103 167 96 206 C88 249 119 277 132 315 C141 342 133 376 148 396 C158 410 181 414 190 398 Q200 377 185 359 C168 339 168 322 184 304 C205 281 215 277 225 251Z" fill="url(#skinDark)" stroke="#a75b70" stroke-width="3"/>
+  <path d="M101 255 C79 207 104 162 152 152 C196 142 229 171 237 207" class="fine" stroke="#ffd8bd" stroke-width="9" opacity=".65"/>
+  <path d="M150 364 C132 319 152 283 176 263 C198 245 208 218 188 198 C173 182 147 189 135 206" class="fine" stroke="#783f56" stroke-width="25"/>
+  <path d="M150 359 C135 318 155 286 179 261 C199 239 204 217 187 201 C170 184 149 193 138 207" class="fine" stroke="url(#cartilage)" stroke-width="18"/>
+  <path d="M178 264Q149 249 136 223" class="fine" stroke="#dc8c8a" stroke-width="14"/>
+  <path d="M150 352 C143 318 160 289 184 266" class="fine" stroke="#ffb5a2" stroke-width="4" opacity=".68"/>
+  <path d="M177 297 C188 278 220 271 237 291 C251 311 239 347 212 357 C189 366 168 345 170 327Z" fill="#4c3047"/>
+  <path d="M165 414Q176 436 193 418" fill="none" stroke="#f6afa0" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+</g>
+<g>
+  <path d="M208 278 C253 261 296 271 331 278 C367 286 399 267 448 271 L433 303 C393 298 370 315 330 307 C288 299 253 295 214 308Z" fill="url(#cartilage)" stroke="#e49591" stroke-width="1.5"/>
+  <path d="M209 345 C248 349 274 361 319 353 C356 347 388 344 429 355 L423 393 C388 380 353 382 317 389 C269 395 225 379 201 364Z" fill="url(#cartilage)" stroke="#c37a82" stroke-width="1.5"/>
+  <path d="M208 300 C247 286 282 294 329 300 C370 308 398 291 441 296 L428 363 C391 349 352 358 319 362 C273 369 246 351 208 352 Q189 323 208 300Z" fill="url(#canal)"/>
+  <path d="M222 297 C273 283 302 304 344 303 Q393 291 438 296" fill="none" stroke="#f3b4a0" opacity=".65" stroke-width="3"/>
+  <path d="M219 352 Q271 370 320 361 Q375 350 426 362" fill="none" stroke="#f7a599" opacity=".55" stroke-width="3"/>
+  <path d="M199 305Q224 298 225 317Q220 342 199 339" fill="url(#skin)" stroke="#f8b5a1" stroke-width="2"/>
+  <g id="canalHairs" stroke="#e4a3a0" stroke-width="1.1" opacity=".42"></g>
+</g>
+<ellipse id="earGlow" cx="259" cy="324" rx="225" ry="98" fill="url(#cyanHalo)" opacity="0"/>
+<g id="soundWaves" fill="none" stroke-linecap="round"></g>
+<path id="soundTrace" class="fine" stroke="#8ef5ff" stroke-width="2.1" filter="url(#glow)" opacity="0"/>
+<g id="soundParticles"></g>
+<g id="drum">
+  <path d="M450 270Q427 287 423 326Q409 366 423 393 Q444 372 451 329Q461 290 450 270Z" fill="#162e43" stroke="#7794a7" stroke-width="3"/>
+  <path id="drumSurface" d="M449 276Q433 297 429 328Q416 364 423 388 Q441 365 446 330Q456 302 449 276Z" fill="url(#membrane)" stroke="#d2f8fa" stroke-width="1.6"/>
+  <path id="drumLine" d="M449 277Q433 332 423 387" class="fine" stroke="#ddffff" stroke-width="3"/>
+  <g stroke="#dfffff" opacity=".43" stroke-width="1">
+    <path d="M449 278L436 333L422 386"/>
+    <path d="M427 308L436 333L418 361"/>
+    <path d="M449 307L436 333L442 360"/>
+  </g>
+  <circle id="drumCenter" cx="436" cy="333" r="4.5" fill="#efffff"/>
+</g>
+<ellipse id="drumHalo" cx="436" cy="332" rx="55" ry="88" fill="url(#cyanHalo)" opacity="0"/>
+<g class="fine" stroke="#8fa0a6" stroke-width="3" opacity=".58">
+  <path d="M472 208L463 177"/>
+  <path d="M506 209L520 180"/>
+  <path d="M519 224L565 213"/>
+</g>
+<g id="bones" filter="url(#shadow)">
+  <g id="malleus">
+    <path d="M464 244 C446 235 448 212 464 202 C481 191 498 203 499 220 C500 233 487 244 477 245 L471 263L463 285L443 335 Q436 343 430 336 L449 278L456 254Z" fill="url(#bone)" stroke="#f8dfb2" stroke-width="1.6"/>
+    <path d="M462 236Q451 216 470 207Q484 201 490 217" class="fine" stroke="#fff7d8" stroke-width="4" opacity=".7"/>
+    <path d="M463 257L440 328" class="fine" stroke="#ffedc9" stroke-width="3" opacity=".65"/>
+    <circle cx="473" cy="221" r="9" fill="#fff3ce" opacity=".2"/>
+  </g>
+  <g id="incus">
+    <path d="M494 211 Q509 194 524 208 Q533 215 529 222 L551 222Q559 225 550 232 L520 238 Q526 258 539 274 L557 292Q561 303 550 305 L528 282 Q506 258 506 241 Q490 238 489 224Z" fill="url(#bone)" stroke="#f8e0b4" stroke-width="1.5"/>
+    <path d="M497 217Q509 205 520 215" class="fine" stroke="#fff9e1" stroke-width="4" opacity=".7"/>
+    <path d="M516 246Q527 273 550 295" class="fine" stroke="#fff2ca" stroke-width="3" opacity=".65"/>
+  </g>
+  <g id="stapes">
+    <ellipse cx="557" cy="299" rx="8" ry="7" fill="url(#bone)" stroke="#ffedc1" stroke-width="1.4"/>
+    <path d="M562 295Q578 279 595 279L603 284 M562 303Q578 320 596 320L604 315" class="fine" stroke="#d7b88a" stroke-width="8"/>
+    <path d="M562 294Q580 279 596 281 M562 303Q582 318 596 317" class="fine" stroke="#ffedbc" stroke-width="3.5"/>
+    <rect x="598" y="278" width="11" height="44" rx="5.5" fill="url(#bone)" stroke="#ffedbc" stroke-width="1.5"/>
+  </g>
+</g>
+<g id="bonePulses"></g>
+<path id="nerveRoute" d="M736 336 C792 345 815 372 868 376 C919 379 961 408 1004 383 C1031 368 1031 337 1044 319 Q1063 288 1105 272" fill="none" stroke="#352e59" stroke-width="34" stroke-linecap="round"/>
+<path d="M736 336 C792 345 815 372 868 376 C919 379 961 408 1004 383 C1031 368 1031 337 1044 319 Q1063 288 1105 272" fill="none" stroke="url(#nerve)" stroke-width="23" stroke-linecap="round"/>
+<g id="nerveFibers" opacity=".8"></g>
+<g fill="none" stroke-linecap="round" opacity=".38">
+  <path d="M650 252 C610 210 616 156 650 157 C683 158 687 211 675 240" stroke="#284d69" stroke-width="20"/>
+  <path d="M650 252 C610 210 616 156 650 157 C683 158 687 211 675 240" stroke="#6eafc3" stroke-width="7"/>
+  <path d="M661 244 C682 185 729 170 747 197 Q761 223 696 255" stroke="#36607e" stroke-width="18"/>
+  <path d="M661 244 C682 185 729 170 747 197 Q761 223 696 255" stroke="#8abdc9" stroke-width="6"/>
+</g>
+<g id="cochleaGroup" filter="url(#shadow)">
+  <path id="spiralBorder" fill="none" stroke="#153049" stroke-width="49" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="spiralOuter" fill="none" stroke="url(#cochlea)" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="spiralRim" fill="none" stroke="#83cddc" stroke-width="34" stroke-linecap="round" opacity=".38"/>
+  <path id="spiralFluid" fill="none" stroke="#0d3558" stroke-width="29" stroke-linecap="round"/>
+  <path id="spiralWater" fill="none" stroke="url(#fluid)" stroke-width="23" stroke-linecap="round" opacity=".63"/>
+  <path id="spiralShine" fill="none" stroke="#a5f2ff" stroke-width="2.4" stroke-linecap="round" opacity=".52"/>
+  <path id="spiralMiddle" fill="none" stroke="#b0e9ff" stroke-width="1.1" opacity=".4" stroke-dasharray="3 7"/>
+</g>
+<ellipse cx="615" cy="300" rx="7" ry="24" fill="#347f9d" stroke="#85d9e9" stroke-width="2"/>
+<ellipse id="ovalWindow" cx="615" cy="300" rx="4" ry="18" fill="#95e4eb" opacity=".75"/>
+<ellipse id="fluidGlow" cx="731" cy="323" rx="164" ry="154" fill="url(#cyanHalo)" opacity="0"/>
+<g id="fluidBubbles"></g>
+<path id="fluidWave" class="fine" stroke="#bafcff" stroke-width="2.5" filter="url(#glow)" opacity="0"/>
+<path id="fluidPulse" fill="none" stroke="#97f8ff" stroke-width="15" stroke-linecap="round" filter="url(#glow)" opacity="0"/>
+<circle id="fluidHead" cx="0" cy="0" r="6" fill="#efffff" filter="url(#glow)" opacity="0"/>
+<g filter="url(#shadow)">
+  <path d="M1057 293Q1024 317 1033 351 Q1016 372 1012 391L1040 397 Q1046 354 1070 344L1110 312Z" fill="#645e8b" stroke="#9992bc" stroke-width="2"/>
+  <path d="M1113 291 Q1169 270 1202 300 Q1222 326 1192 349 Q1157 371 1123 348 Q1100 335 1113 291Z" fill="#625a89" stroke="#9889bc" stroke-width="2"/>
+  <g class="fine" stroke="#ad9fd3" stroke-width="3" opacity=".55">
+    <path d="M1127 312Q1168 295 1202 314"/>
+    <path d="M1124 322Q1168 307 1202 324"/>
+    <path d="M1128 333Q1168 319 1194 337"/>
+    <path d="M1141 342Q1165 334 1180 346"/>
+  </g>
+  <path d="M985 296 C955 281 945 252 957 223 C944 195 964 167 990 160 C1000 128 1034 118 1054 126 C1078 101 1118 105 1135 120 C1163 108 1194 130 1199 149 C1227 148 1248 178 1242 204 C1262 226 1254 255 1238 267 C1240 293 1217 311 1198 315 C1188 340 1152 347 1129 332 C1101 349 1070 336 1059 319 C1031 336 996 323 985 296Z" fill="url(#brain)" stroke="#bfafe1" stroke-width="2.5"/>
+  <g clip-path="url(#brainClip)">
+    <g class="fine" fill="none" stroke="#453f71" stroke-width="9" opacity=".65">
+      <path d="M991 158Q1020 168 1010 193Q995 211 970 200"/>
+      <path d="M1054 125Q1068 143 1046 155Q1026 167 1041 188Q1057 209 1035 223"/>
+      <path d="M1093 113Q1112 136 1092 154Q1069 172 1087 200Q1097 215 1083 228"/>
+      <path d="M1140 117Q1120 140 1138 161Q1154 176 1134 200Q1118 218 1133 238"/>
+      <path d="M1198 149Q1167 142 1160 166Q1151 189 1178 193Q1204 197 1190 217"/>
+      <path d="M1242 201Q1221 189 1211 213Q1196 234 1170 222"/>
+      <path d="M959 223Q978 236 1001 222Q1024 210 1032 236"/>
+      <path d="M958 264Q990 246 1012 258Q1035 272 1048 254"/>
+      <path d="M988 294Q1001 275 1020 288Q1049 306 1062 287"/>
+      <path d="M1045 245Q1087 231 1126 247Q1176 265 1200 243Q1221 230 1247 247"/>
+      <path d="M1059 318Q1074 298 1101 310Q1118 321 1128 334"/>
+      <path d="M1169 256Q1154 278 1173 289Q1195 299 1196 319"/>
+      <path d="M1229 264Q1200 262 1205 283Q1210 298 1232 293"/>
+      <path d="M1080 253Q1099 268 1090 288"/>
+      <path d="M1136 264Q1123 286 1147 301Q1161 315 1149 335"/>
+    </g>
+    <g class="fine" stroke="#d5c6ef" stroke-width="3" opacity=".55">
+      <path d="M997 155Q1028 171 1016 196Q1002 216 978 207"/>
+      <path d="M1061 126Q1073 149 1050 161Q1036 173 1048 186"/>
+      <path d="M1102 116Q1119 136 1099 160Q1081 176 1097 197"/>
+      <path d="M1149 120Q1130 140 1145 157Q1166 182 1143 205"/>
+      <path d="M1201 158Q1178 151 1170 170Q1164 184 1184 186"/>
+      <path d="M975 242Q995 242 1012 231Q1028 224 1030 240"/>
+      <path d="M971 268Q989 256 1007 267"/>
+      <path d="M1070 316Q1083 303 1104 318"/>
+      <path d="M1182 262Q1169 280 1188 289"/>
+      <path d="M1217 213Q1198 243 1174 230"/>
+    </g>
+  </g>
+</g>
+<path id="auditoryCortex" d="M1050 261 C1064 245 1093 246 1113 250 Q1132 250 1147 265 Q1153 279 1134 286 C1116 291 1102 275 1082 283 Q1052 291 1045 277 Q1042 268 1050 261Z" fill="url(#cortex)" stroke="#8affdf" stroke-width="2.3"/>
+<path d="M1055 269Q1080 255 1100 265Q1122 278 1138 271" fill="none" stroke="#b6ffea" stroke-width="2.5" opacity=".65"/>
+<ellipse id="brainFlash" cx="1098" cy="269" rx="134" ry="109" fill="url(#greenHalo)" opacity="0"/>
+<path id="centralPath" d="M1004 383Q1025 374 1032 348 Q1041 324 1057 315 Q1076 305 1080 293Q1085 281 1105 272" fill="none" stroke="#e2c9ff" stroke-width="3" stroke-dasharray="4 6" opacity=".5"/>
+<g id="relayNodes">
+  <circle cx="1032" cy="348" r="5" fill="#a790d2" stroke="#decbfa"/>
+  <circle cx="1057" cy="315" r="5" fill="#a790d2" stroke="#decbfa"/>
+  <circle cx="1080" cy="293" r="5" fill="#a790d2" stroke="#decbfa"/>
+</g>
+<path id="signalRoute" d="M736 336 C792 345 815 372 868 376 C919 379 961 408 1004 383 Q1025 374 1032 348 Q1041 324 1057 315 Q1076 305 1080 293Q1085 281 1105 272" fill="none" stroke="none"/>
+<g id="neuralSignals"></g>
+<g id="brainNetwork"></g>
+<g id="brainRings"></g>
+<g opacity=".7">
+  <circle cx="751" cy="392" r="15" fill="none" stroke="#69e9df" stroke-width="1.3" stroke-dasharray="3 4"/>
+  <path d="M740 403L631 488M763 403L831 488" stroke="#62dddf" stroke-width="1.1" stroke-dasharray="4 6" fill="none" opacity=".52"/>
+</g>
+<rect x="563" y="488" width="320" height="133" rx="22" fill="#0b2139" stroke="#29566d" stroke-width="1.5" filter="url(#shadow)"/>
+<g clip-path="url(#insetClip)">
+  <rect x="563" y="488" width="320" height="133" fill="#0b233b"/>
+  <ellipse cx="720" cy="535" rx="200" ry="80" fill="url(#cyanHalo)" opacity=".36"/>
+  <path d="M558 501Q720 487 892 501L892 519Q720 509 558 519Z" fill="#286481" opacity=".8"/>
+  <path id="tectorial" d="M558 513Q720 501 892 513" fill="none" stroke="#6fcddd" stroke-width="4" opacity=".8"/>
+  <g id="insetParticles"></g>
+  <g id="hairCells"></g>
+  <path id="basilar" d="M559 578Q723 570 888 578" fill="none" stroke="#82c5db" stroke-width="5"/>
+  <path d="M560 585Q730 579 888 585" fill="none" stroke="#2d6182" stroke-width="6"/>
+  <g id="synapses"></g>
+  <path d="M587 609Q735 589 866 608" fill="none" stroke="#a886d0" stroke-width="4" opacity=".65"/>
+  <g id="synapseLights"></g>
+</g>
+<rect id="insetBorder" x="563" y="488" width="320" height="133" rx="22" fill="none" stroke="#48e8d0" stroke-width="1.5" opacity=".25"/>
+<g class="label" data-step="0" tabindex="0" role="button" aria-label="لاله گوش" style="--accent:#50e5ff">
+  <path d="M155 91V112L166 140"/>
+  <circle cx="166" cy="140" r="3"/>
+  <rect x="100" y="51" width="110" height="40" rx="12"/>
+  <text x="155" y="77">لالهٔ گوش</text>
+</g>
+<g class="label" data-step="0" tabindex="0" role="button" aria-label="مجرای گوش" style="--accent:#50e5ff">
+  <path d="M314 426V405L326 363"/>
+  <circle cx="326" cy="363" r="3"/>
+  <rect x="247" y="426" width="134" height="40" rx="12"/>
+  <text x="314" y="452">مجرای گوش</text>
+</g>
+<g class="label" data-step="1" tabindex="0" role="button" aria-label="پرده صماخ" style="--accent:#50e5ff">
+  <path d="M442 473V431L425 385"/>
+  <circle cx="425" cy="385" r="3"/>
+  <rect x="380" y="473" width="124" height="40" rx="12"/>
+  <text x="442" y="499">پردهٔ صماخ</text>
+</g>
+<g class="label" data-step="2" tabindex="0" role="button" aria-label="استخوانچه‌ها" style="--accent:#ffd477">
+  <path d="M504 105V143L501 198"/>
+  <path d="M504 143L470 173L470 201"/>
+  <path d="M504 143L569 176V277"/>
+  <circle cx="470" cy="201" r="3"/>
+  <circle cx="501" cy="198" r="3"/>
+  <circle cx="569" cy="277" r="3"/>
+  <rect x="422" y="65" width="164" height="40" rx="12"/>
+  <text x="504" y="91">استخوانچه‌ها</text>
+</g>
+<g class="label" data-step="3" tabindex="0" role="button" aria-label="حلزون گوش" style="--accent:#50e5ff">
+  <path d="M762 102V159L752 204"/>
+  <circle cx="752" cy="204" r="3"/>
+  <rect x="693" y="62" width="138" height="40" rx="12"/>
+  <text x="762" y="88">حلزون گوش</text>
+</g>
+<g class="label" data-step="4" tabindex="0" role="button" aria-label="سلول‌های مویی" style="--accent:#62f3ca">
+  <path d="M885 552H906"/>
+  <circle cx="885" cy="552" r="3"/>
+  <rect x="906" y="532" width="165" height="40" rx="12"/>
+  <text x="988.5" y="558">سلول‌های مویی</text>
+</g>
+<g class="label" data-step="5" tabindex="0" role="button" aria-label="عصب شنوایی" style="--accent:#c49aff">
+  <path d="M951 446V422L921 388"/>
+  <circle cx="921" cy="388" r="3"/>
+  <rect x="881" y="446" width="140" height="40" rx="12"/>
+  <text x="951" y="472">عصب شنوایی</text>
+</g>
+<g class="label" data-step="6" tabindex="0" role="button" aria-label="قشر شنوایی" style="--accent:#62f3ca">
+  <path d="M1100 81V99L1261 99V271H1149"/>
+  <circle cx="1149" cy="271" r="3"/>
+  <rect x="1028" y="41" width="144" height="40" rx="12"/>
+  <text x="1100" y="67">قشر شنوایی</text>
+</g>
+<g id="boneNames" opacity=".5" fill="#e6d3b2" font-size="13" text-anchor="middle" direction="rtl">
+  <text x="453" y="184">چکشی</text>
+  <text x="527" y="181">سندانی</text>
+  <text x="565" y="344">رکابی</text>
+</g>
+<g id="soundIcon" transform="translate(28 322)" opacity=".68">
+  <path d="M-12 -9H-4L7 -19V19L-4 9H-12Z" fill="#69dff7" stroke="#a4efff" stroke-width="1"/>
+  <path d="M13 -10Q22 0 13 10M20 -17Q35 0 20 17" class="fine" stroke="#76edff" stroke-width="2.2"/>
+</g>
+<text x="73" y="407" font-size="14" text-anchor="middle" fill="#72b9d8" direction="rtl">موج صوتی</text>
+<g transform="translate(65 536)">
+  <rect width="405" height="81" rx="16" fill="#0d1d32" stroke="#263c55"/>
+  <g stroke="#38506a" stroke-width=".7" opacity=".5">
+    <path d="M16 24H389M16 42H389M16 60H389"/>
+    <path d="M65 12V70M120 12V70M175 12V70M230 12V70M285 12V70M340 12V70"/>
+  </g>
+  <path id="scopeTrace" fill="none" stroke="#50e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle id="scopeDot" r="3" cx="389" cy="42" fill="#50e5ff" filter="url(#glow)"/>
+</g>
+</svg>
+</div>
+<div class="controls">
+  <div class="steps" id="steps">
+    <button class="step" data-step="0" style="--s:#50e5ff"><span>۱</span>موج صوتی</button>
+    <button class="step" data-step="1" style="--s:#50e5ff"><span>۲</span>صماخ</button>
+    <button class="step" data-step="2" style="--s:#ffd477"><span>۳</span>استخوانچه‌ها</button>
+    <button class="step" data-step="3" style="--s:#50e5ff"><span>۴</span>حلزون</button>
+    <button class="step" data-step="4" style="--s:#62f3ca"><span>۵</span>سلول مویی</button>
+    <button class="step" data-step="5" style="--s:#c49aff"><span>۶</span>عصب</button>
+    <button class="step" data-step="6" style="--s:#62f3ca"><span>۷</span>قشر شنوایی</button>
+  </div>
+  <div class="progress">
+    <div class="rail" id="rail">
+      <div id="filled"></div>
+      <div id="thumb"></div>
+    </div>
+    <input type="range" min="0" max="28" step=".01" value="0" id="seek" aria-label="نوار زمانی">
+  </div>
+  <div class="actions">
+    <div class="group">
+      <button class="icon play" id="playBtn" aria-label="توقف">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+          <rect x="5" y="4" width="5" height="16" rx="1.5"/>
+          <rect x="14" y="4" width="5" height="16" rx="1.5"/>
+        </svg>
+      </button>
+      <button class="icon" id="restart" title="شروع مجدد" aria-label="شروع مجدد">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
+        </svg>
+      </button>
+      <span id="time">00:00 / 00:28</span>
+    </div>
+    <div class="legend">
+      <span><i style="--c:#50e5ff"></i>موج صوتی</span>
+      <span><i style="--c:#ffd477"></i>ارتعاش مکانیکی</span>
+      <span><i style="--c:#c49aff"></i>پیام عصبی</span>
+    </div>
+    <div class="group">
+      <button class="icon speed" id="speed" title="سرعت پخش">1×</button>
+      <button class="icon" id="fullscreen" title="تمام‌صفحه" aria-label="تمام‌صفحه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H3V8M16 3H21V8M3 16V21H8M21 16V21H16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const TAU = Math.PI * 2;
+const duration = 28;
+const starts = [0,4,7,10,14.5,18.5,23];
+const stageTitles = ["دریافت موج صوتی","ارتعاش پردهٔ صماخ","حرکت استخوانچه‌ها","موج مایع حلزون","تحریک سلول‌های مویی","انتقال پیام عصبی","فعالیت قشر شنوایی"];
+const colors = ["#50e5ff","#50e5ff","#ffd477","#50e5ff","#62f3ca","#c49aff","#62f3ca"];
+let time = 0;
+let playing = true;
+let rate = 1;
+let lastFrame = performance.now();
+let currentStage = -1;
+let dragging = false;
+function make(tag, attrs, parent){
+  const el = document.createElementNS(NS,tag);
+  for(const key in attrs) el.setAttribute(key,attrs[key]);
+  if(parent) parent.appendChild(el);
+  return el;
+}
+function attr(el,name,value){ el.setAttribute(name,value); }
+function opacity(el,value){ el.setAttribute("opacity",Math.max(0,Math.min(1,value)).toFixed(3)); }
+function clamp(v,a=0,b=1){ return Math.min(b,Math.max(a,v)); }
+function smooth(a,b,v){ const x=clamp((v-a)/(b-a)); return x*x*(3-2*x); }
+function windowed(t,a,b,fade=.55){ return smooth(a,a+fade,t)*(1-smooth(b-fade,b,t)); }
+function frac(x){return x-Math.floor(x)}
+function fmt(x){return Number(x.toFixed(2))}
+function pointString(points){ return points.map((p,i)=>(i?"L":"M")+fmt(p.x)+" "+fmt(p.y)).join(" "); }
+function seeded(i){ return frac(Math.sin(i*912.317+41.12)*43758.5453); }
+const dust=[];
+for(let i=0;i<75;i++){
+  const x=seeded(i+1)*1280;
+  const y=seeded(i+105)*650;
+  const el=make("circle",{cx:x,cy:y,r:.4+seeded(i+201)*1.3,fill:"#9fe9ff",opacity:.13},$("dust"));
+  dust.push({el,x,y,phase:seeded(i+301)*TAU});
+}
+for(let i=0;i<12;i++){
+  const x=237+i*8;
+  const y=296+Math.sin(i*.5)*3;
+  make("path",{d:`M${x} ${y}q4 5 2 ${7+seeded(i)*6}`,fill:"none"},$("canalHairs"));
+  make("path",{d:`M${x} ${354+Math.sin(i*.4)*3}q3 -5 1 -9`,fill:"none"},$("canalHairs"));
+}
+const spiralPoints=[];
+const spiralShinePoints=[];
+const spiralN=520;
+function spiralAt(u){
+  const angle=Math.PI+.30+u*TAU*2.47;
+  const radius=126-116*u;
+  return {x:735+radius*Math.cos(angle),y:336+radius*Math.sin(angle)*.97,angle,radius};
+}
+for(let i=0;i<=spiralN;i++){
+  const p=spiralAt(i/spiralN);
+  spiralPoints.push(p);
+  spiralShinePoints.push({x:p.x+13*Math.cos(p.angle),y:p.y+13*Math.sin(p.angle)});
+}
+const spiralD=pointString(spiralPoints);
+["spiralBorder","spiralOuter","spiralRim","spiralFluid","spiralWater","spiralMiddle","fluidPulse"].forEach(id=>attr($(id),"d",spiralD));
+attr($("spiralShine"),"d",pointString(spiralShinePoints));
+const spiralLength=$("spiralWater").getTotalLength();
+function spiralByLength(u){ return $("spiralWater").getPointAtLength(clamp(u)*spiralLength); }
+const spiralCache=[];
+for(let i=0;i<=550;i++){
+  const q=i/550;
+  const p=spiralByLength(q);
+  const a=spiralByLength(Math.max(0,q-.002));
+  const b=spiralByLength(Math.min(1,q+.002));
+  const len=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  spiralCache.push({x:p.x,y:p.y,nx:-(b.y-a.y)/len,ny:(b.x-a.x)/len});
+}
+function fluidPoint(u,offset=0){
+  const k=clamp(u)*550;
+  const i=Math.min(549,Math.floor(k));
+  const q=k-i;
+  const a=spiralCache[i],b=spiralCache[i+1];
+  return {x:a.x+(b.x-a.x)*q+(a.nx+(b.nx-a.nx)*q)*offset,y:a.y+(b.y-a.y)*q+(a.ny+(b.ny-a.ny)*q)*offset};
+}
+const bubbles=[];
+for(let i=0;i<78;i++){
+  const el=make("circle",{r:.65+seeded(i+30)*1.55,fill:i%3===0?"#d6ffff":"#8edffc"},$("fluidBubbles"));
+  bubbles.push({el,u:seeded(i+403),side:(seeded(i+601)-.5)*17,phase:seeded(i+801)*TAU});
+}
+const waves=[];
+for(let i=0;i<12;i++){
+  const el=make("path",{stroke:i%3===0?"#b5faff":"#4de5ff","stroke-width":i%3===0?3.1:2.1,fill:"none",filter:"url(#glow)"},$("soundWaves"));
+  waves.push(el);
+}
+const soundParticles=[];
+for(let i=0;i<26;i++){
+  const el=make("circle",{r:1.3+seeded(i+14)*1.4,fill:"#a5faff"},$("soundParticles"));
+  soundParticles.push({el,phase:seeded(i+1002),side:(seeded(i+1101)-.5)*25});
+}
+function canalCenter(x){ return 323+4*Math.sin((x-130)/53)+3*Math.sin((x-210)/31); }
+const boneCoords=[[439,330],[458,279],[473,220],[509,224],[532,273],[557,299],[603,300]];
+const boneLights=boneCoords.map(([x,y],i)=>{
+  return make("circle",{cx:x,cy:y,r:4,fill:"#fff2ad",filter:"url(#glow)",opacity:0},$("bonePulses"));
+});
+const nerveBase=$("nerveRoute");
+const nerveLength=nerveBase.getTotalLength();
+function sampledPath(path,count,offset=0,end=1){
+  const L=path.getTotalLength();
+  const result=[];
+  for(let i=0;i<=count;i++){
+    const u=i/count*end;
+    const p=path.getPointAtLength(u*L);
+    const a=path.getPointAtLength(Math.max(0,u*L-1));
+    const b=path.getPointAtLength(Math.min(L,u*L+1));
+    const d=Math.hypot(b.x-a.x,b.y-a.y)||1;
+    result.push({x:p.x-(b.y-a.y)/d*offset,y:p.y+(b.x-a.x)/d*offset});
+  }
+  return result;
+}
+for(let i=-3;i<=3;i++){
+  make("path",{d:pointString(sampledPath(nerveBase,120,i*2.9,.74)),fill:"none",stroke:i%2===0?"#d8bcff":"#634b94","stroke-width":1.2,opacity:.7},$("nerveFibers"));
+}
+const signalRoute=$("signalRoute");
+const signalLength=signalRoute.getTotalLength();
+const signalCache=[];
+for(let i=0;i<=450;i++){
+  const u=i/450;
+  const p=signalRoute.getPointAtLength(u*signalLength);
+  const a=signalRoute.getPointAtLength(Math.max(0,u*signalLength-1));
+  const b=signalRoute.getPointAtLength(Math.min(signalLength,u*signalLength+1));
+  const len=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  signalCache.push({x:p.x,y:p.y,nx:-(b.y-a.y)/len,ny:(b.x-a.x)/len});
+}
+function nervePoint(u,offset=0){
+  const k=clamp(u)*450;
+  const i=Math.min(449,Math.floor(k));
+  const a=signalCache[i],b=signalCache[i+1];
+  const f=k-i;
+  return {x:a.x+(b.x-a.x)*f+a.nx*offset,y:a.y+(b.y-a.y)*f+a.ny*offset};
+}
+const signals=[];
+for(let i=0;i<7;i++){
+  const g=make("g",{},$("neuralSignals"));
+  const trail=make("path",{fill:"none",stroke:i%2?"#c69bff":"#e1baff","stroke-width":3,"stroke-linecap":"round",filter:"url(#glow)"},g);
+  const halo=make("circle",{r:10,fill:"#c691ff",opacity:.25,filter:"url(#glow)"},g);
+  const head=make("circle",{r:3.8,fill:"#fff5ff",filter:"url(#glow)"},g);
+  signals.push({g,trail,halo,head,offset:(i%3-1)*4.2,delay:i*.54});
+}
+const brainNodes=[[1056,271],[1067,260],[1080,266],[1092,257],[1105,269],[1119,261],[1136,271],[1121,279],[1090,277],[1074,277],[1104,281]];
+const networkLines=[];
+const networkDots=[];
+for(let i=0;i<brainNodes.length;i++){
+  const a=brainNodes[i];
+  for(let j=i+1;j<brainNodes.length;j++){
+    const b=brainNodes[j];
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])<26){
+      const el=make("path",{d:`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`,stroke:"#aaffdf","stroke-width":1.4,fill:"none",opacity:0},$("brainNetwork"));
+      networkLines.push({el,i,j});
+    }
+  }
+  const el=make("circle",{cx:a[0],cy:a[1],r:2.5,fill:"#ddfff4",filter:"url(#glow)",opacity:0},$("brainNetwork"));
+  networkDots.push(el);
+}
+const brainRings=[];
+for(let i=0;i<3;i++){
+  brainRings.push(make("ellipse",{cx:1098,cy:269,fill:"none",stroke:"#70ffdc","stroke-width":1.5,opacity:0},$("brainRings")));
+}
+const cells=[];
+for(let i=0;i<8;i++){
+  const x=590+i*37.2;
+  const y=548+Math.cos(i*.8)*2;
+  const g=make("g",{},$("hairCells"));
+  const body=make("path",{d:`M${x-11} ${y-12} Q${x-14} ${y+3} ${x-8} ${y+22} Q${x} ${y+32} ${x+8} ${y+22} Q${x+14} ${y+4} ${x+11} ${y-12}Z`,fill:"url(#hairBody)",stroke:"#64d9ce","stroke-width":1.1},g);
+  const glow=make("ellipse",{cx:x,cy:y+6,rx:15,ry:25,fill:"url(#greenHalo)",opacity:0},g);
+  make("ellipse",{cx:x,cy:y+12,rx:5.5,ry:7,fill:"#164c76",stroke:"#69cdd8","stroke-width":1},g);
+  make("path",{d:`M${x-7} ${y-7}Q${x-9} ${y+3} ${x-5} ${y+17}`,fill:"none",stroke:"#a9fff1","stroke-width":2,opacity:.5},g);
+  const hairs=[];
+  const tips=[];
+  for(let j=0;j<5;j++){
+    const h=15+j*2.8;
+    const bx=x-8+j*4;
+    const by=y-12;
+    const hair=make("path",{d:`M${bx} ${by}L${bx} ${by-h}`,fill:"none",stroke:"#8ff6e3","stroke-width":2.4,"stroke-linecap":"round"},g);
+    hairs.push({el:hair,bx,by,h});
+    const tip=make("circle",{cx:bx,cy:by-h,r:1.5,fill:"#d3fff6"},g);
+    tips.push(tip);
+  }
+  const syn=make("path",{d:`M${x} ${y+27}Q${x-8} 590 ${x+5} 603`,fill:"none",stroke:"#ba91e7","stroke-width":2.6,"stroke-linecap":"round"},$("synapses"));
+  const synDot=make("circle",{cx:x,cy:y+26,r:3.2,fill:"#d19dff",opacity:.5},$("synapses"));
+  const light=make("circle",{cx:x,cy:y+27,r:3.5,fill:"#f4d5ff",filter:"url(#glow)",opacity:0},$("synapseLights"));
+  cells.push({g,x,y,body,glow,hairs,tips,syn,synDot,light});
+}
+const insetParticles=[];
+for(let i=0;i<32;i++){
+  const el=make("circle",{r:.7+seeded(i+145)*1.15,fill:"#a4fcff",opacity:.4},$("insetParticles"));
+  insetParticles.push({el,x:574+seeded(i+161)*290,y:508+seeded(i+173)*40,phase:seeded(i+196)*TAU});
+}
+function stageAt(t){
+  let k=0;
+  for(let i=1;i<starts.length;i++){ if(t>=starts[i]) k=i; }
+  return k;
+}
+function updateStage(stage){
+  if(currentStage===stage)return;
+  currentStage=stage;
+  document.querySelectorAll("[data-step]").forEach(el=>{
+    const selected=Number(el.dataset.step)===stage;
+    el.classList.toggle("active",selected);
+    if(el.tagName.toLowerCase()==="button"){ el.setAttribute("aria-pressed",String(selected)); }
+  });
+  $("statusText").textContent=stageTitles[stage];
+  $("status").style.color=colors[stage];
+  $("status").style.borderColor=colors[stage]+"35";
+  $("status").style.background=colors[stage]+"0c";
+}
+function updateSound(t){
+  const incoming=windowed(t,-.35,10.5,.8);
+  const activity=incoming*.86+windowed(t,9.5,18,.8)*.12;
+  const front=clamp((t+.15)/3.9);
+  opacity($("earGlow"),activity*.67);
+  opacity($("soundIcon"),.4+activity*.6);
+  waves.forEach((el,i)=>{
+    const u=frac(t*.29-i/12);
+    const x=43+u*387;
+    const center=canalCenter(x);
+    const size=11+76*(1-smooth(95,235,x));
+    const bend=5+size*.38;
+    attr(el,"d",`M${fmt(x-bend)} ${fmt(center-size)} Q${fmt(x+bend)} ${fmt(center)} ${fmt(x-bend)} ${fmt(center+size)}`);
+    const visible=(1-smooth(front,front+.035,u))*smooth(0,.055,u)*(1-smooth(.93,1,u));
+    opacity(el,visible*activity*(.63+.28*Math.sin(t*5-i*.5)));
+  });
+  const trace=[];
+  const limit=Math.max(1,Math.floor(160*front));
+  for(let i=0;i<=limit;i++){
+    const u=i/160;
+    const x=48+u*379;
+    const amp=(9+14*(1-smooth(110,240,x)))*smooth(0,.08,u)*(1-smooth(.93,1,u));
+    const y=canalCenter(x)+Math.sin(u*TAU*7.5-t*TAU*2.6)*amp;
+    trace.push({x,y});
+  }
+  attr($("soundTrace"),"d",pointString(trace));
+  opacity($("soundTrace"),activity*.78);
+  soundParticles.forEach(p=>{
+    const u=frac(t*.26+p.phase);
+    const x=53+u*375;
+    const spread=1+2.4*(1-smooth(130,250,x));
+    const y=canalCenter(x)+p.side*spread+Math.sin(t*5+p.phase*TAU)*3;
+    attr(p.el,"cx",fmt(x));
+    attr(p.el,"cy",fmt(y));
+    opacity(p.el,activity*.8*smooth(0,.05,u)*(1-smooth(.94,1,u))*(1-smooth(front,front+.03,u)));
+  });
+}
+function updateMechanics(t){
+  const drumA=windowed(t,3.4,12,.75);
+  const boneA=windowed(t,6.35,14.7,.85);
+  const cycle=t*TAU*3.2;
+  const v=Math.sin(cycle)*drumA;
+  const push=v*6.5;
+  attr($("drumSurface"),"d",`M449 276 Q${433+push*.5} 297 ${429+push} 328 Q${416+push*.4} 364 423 388 Q${441+push*.4} 365 ${446+push} 330 Q${456+push*.3} 302 449 276Z`);
+  attr($("drumLine"),"d",`M449 277Q${433+push*1.8} 332 423 387`);
+  attr($("drumCenter"),"cx",436+push);
+  opacity($("drumHalo"),drumA*(.55+.35*Math.abs(v)));
+  const w=Math.sin(cycle-.35)*boneA;
+  const w2=Math.sin(cycle-.65)*boneA;
+  const w3=Math.sin(cycle-.9)*boneA;
+  attr($("malleus"),"transform",`rotate(${-w*3.5} 473 221)`);
+  attr($("incus"),"transform",`rotate(${-w2*2.7} 508 220)`);
+  attr($("stapes"),"transform",`translate(${w3*4.3} 0)`);
+  attr($("ovalWindow"),"transform",`translate(${w3*2.6} 0)`);
+  opacity($("boneNames"),.38+boneA*.62);
+  boneLights.forEach((el,i)=>{
+    const distance=frac((t-6.2)*.85-i*.095);
+    const pulse=Math.exp(-Math.pow((distance-.15)/.13,2));
+    opacity(el,boneA*pulse);
+    attr(el,"r",3+4*pulse);
+  });
+}
+function updateFluid(t){
+  const active=windowed(t,9.45,19.3,.9);
+  const progress=clamp((t-9.7)/4.95);
+  const waveCenter=frac((t-9.7)/5);
+  const front=progress;
+  const wave=[];
+  opacity($("fluidGlow"),active*.9);
+  for(let i=0;i<=210;i++){
+    const u=i/210;
+    const headEnvelope=Math.exp(-Math.pow((u-waveCenter)/.16,2));
+    const amp=(2.5+4*headEnvelope)*active;
+    const offset=Math.sin(u*TAU*20-t*TAU*2.2)*amp;
+    const p=fluidPoint(u,offset);
+    wave.push(p);
+    if(u>front+.005)break;
+  }
+  attr($("fluidWave"),"d",pointString(wave));
+  opacity($("fluidWave"),active*.85);
+  const pulseLength=spiralLength*.105;
+  const along=waveCenter*spiralLength;
+  attr($("fluidPulse"),"stroke-dasharray",`${pulseLength} ${spiralLength+pulseLength}`);
+  attr($("fluidPulse"),"stroke-dashoffset",`${-(along-pulseLength)}`);
+  opacity($("fluidPulse"),active*.56);
+  const head=fluidPoint(waveCenter);
+  attr($("fluidHead"),"cx",head.x);
+  attr($("fluidHead"),"cy",head.y);
+  opacity($("fluidHead"),active*.9);
+  bubbles.forEach(p=>{
+    const reached=1-smooth(front,front+.06,p.u);
+    const shake=Math.sin(t*TAU*2.3-p.u*TAU*16+p.phase);
+    const local=active*reached;
+    const point=fluidPoint(p.u+.0018*shake*local,p.side+shake*3.5*local);
+    attr(p.el,"cx",point.x);
+    attr(p.el,"cy",point.y);
+    opacity(p.el,.22+.6*local*(.7+.3*Math.sin(t*4+p.phase)));
+  });
+}
+function updateHair(t){
+  const active=windowed(t,13.6,22.4,.9);
+  opacity($("insetBorder"),.25+active*.72);
+  $("insetBorder").setAttribute("stroke-width",1.5+active*1.2);
+  const baseline=[];
+  const upper=[];
+  for(let i=0;i<=60;i++){
+    const x=560+i*5.5;
+    const a=Math.sin(i*.19-t*TAU*1.8);
+    baseline.push({x,y:577+Math.cos(i*.1)*2+a*active*3.3});
+    upper.push({x,y:513+Math.cos(i*.1)*1.8-a*active*2.7});
+  }
+  attr($("basilar"),"d",pointString(baseline));
+  attr($("tectorial"),"d",pointString(upper));
+  cells.forEach((c,i)=>{
+    const phase=t*TAU*1.85-i*.68;
+    const local=smooth(13.7+i*.16,14.55+i*.16,t)*active;
+    const bend=Math.sin(phase)*local*7.5;
+    const vertical=Math.sin(phase+.8)*local*3;
+    const firing=Math.pow(Math.max(0,Math.sin(phase)),1.5)*local;
+    attr(c.g,"transform",`translate(0 ${vertical})`);
+    opacity(c.glow,firing*.95);
+    attr(c.body,"stroke",firing>.48?"#b8ffdf":"#64d9ce");
+    c.hairs.forEach((h,j)=>{
+      const spread=bend*(.85+j*.04);
+      const topX=h.bx+spread;
+      const topY=h.by-h.h+Math.abs(spread)*.12;
+      attr(h.el,"d",`M${h.bx} ${h.by} Q${h.bx+spread*.38} ${h.by-h.h*.48} ${topX} ${topY}`);
+      attr(c.tips[j],"cx",topX);
+      attr(c.tips[j],"cy",topY);
+      attr(h.el,"stroke",firing>.45?"#d3ffec":"#8ff6e3");
+    });
+    const q=frac(t*1.85-i*.12);
+    attr(c.light,"cx",c.x-3*Math.sin(q*Math.PI)+q*5);
+    attr(c.light,"cy",c.y+27+q*28);
+    opacity(c.light,local*Math.sin(q*Math.PI));
+    opacity(c.synDot,.45+.55*firing);
+    attr(c.synDot,"r",3.2+firing*2.5);
+  });
+  insetParticles.forEach(p=>{
+    attr(p.el,"cx",p.x+Math.sin(t*4+p.phase)*active*6);
+    attr(p.el,"cy",p.y+Math.cos(t*3+p.phase)*active*2);
+    opacity(p.el,.2+.35*active);
+  });
+}
+function updateNeural(t){
+  const active=windowed(t,17.8,26.3,.6);
+  signals.forEach((s,i)=>{
+    const elapsed=t-18.05-s.delay;
+    const u=elapsed/4.9;
+    if(u<0||u>1.08){ opacity(s.g,0); return; }
+    const p=nervePoint(u,s.offset*(1-smooth(.65,1,u)));
+    const tail=[];
+    for(let j=0;j<=16;j++){
+      const q=u-.11+j*.11/16;
+      if(q<0||q>1)continue;
+      tail.push(nervePoint(q,s.offset*(1-smooth(.65,1,q))));
+    }
+    if(tail.length>1)attr(s.trail,"d",pointString(tail));
+    attr(s.head,"cx",p.x);
+    attr(s.head,"cy",p.y);
+    attr(s.halo,"cx",p.x);
+    attr(s.halo,"cy",p.y);
+    attr(s.halo,"r",9+Math.sin(t*12+i)*2);
+    opacity(s.g,active*smooth(0,.035,u)*(1-smooth(.98,1.07,u)));
+  });
+  const relays=$("relayNodes").children;
+  for(let i=0;i<relays.length;i++){
+    const arrival=21.5+i*.43;
+    const a=windowed(t,arrival,arrival+3.75,.37);
+    attr(relays[i],"r",5+a*(2+Math.sin(t*13+i)));
+    attr(relays[i],"fill",a>.2?"#efceff":"#a790d2");
+    if(a>.2)attr(relays[i],"filter","url(#glow)");
+    else relays[i].removeAttribute("filter");
+  }
+}
+function updateBrain(t){
+  const active=windowed(t,22.25,28,.9);
+  const pulse=.68+.22*Math.sin(t*TAU*1.25);
+  opacity($("brainFlash"),active*pulse);
+  attr($("auditoryCortex"),"stroke-width",2.3+active*1.8);
+  if(active>.18){ attr($("auditoryCortex"),"filter","url(#glow)"); }
+  else{ $("auditoryCortex").removeAttribute("filter"); }
+  networkDots.forEach((el,i)=>{
+    const firing=.5+.5*Math.sin(t*8-i*.8);
+    opacity(el,active*(.4+.6*firing));
+    attr(el,"r",2+firing*2.2*active);
+  });
+  networkLines.forEach(({el,i,j})=>{
+    const firing=.5+.5*Math.sin(t*6-i*.5-j*.34);
+    opacity(el,active*(.25+.7*firing));
+  });
+  brainRings.forEach((el,i)=>{
+    const u=frac((t-22.3)*.56-i/3);
+    attr(el,"rx",28+u*72);
+    attr(el,"ry",13+u*42);
+    opacity(el,active*(1-u)*.53);
+  });
+}
+function updateScope(t,stage){
+  const pts=[];
+  const c=colors[stage];
+  let lastY=42;
+  for(let i=0;i<=180;i++){
+    const u=i/180;
+    const x=16+u*373;
+    let y;
+    if(stage<=3){
+      const env=.52+.48*Math.pow(Math.sin(u*TAU*.9-t*.85),2);
+      y=42+Math.sin(u*TAU*6-t*TAU*1.6)*19*env+Math.sin(u*TAU*12-t*TAU*3.2)*3;
+    }else if(stage===4){
+      y=46-Math.max(0,Math.sin(u*TAU*5-t*TAU*1.8))*21+Math.sin(u*TAU*2-t*2)*3;
+    }else{
+      const q=frac(u*5.4-t*1.1);
+      const spike=Math.exp(-Math.pow((q-.20)/.05,2))*26-Math.exp(-Math.pow((q-.29)/.075,2))*13;
+      y=45-spike+Math.sin(u*TAU*7-t*8)*1.8;
+    }
+    pts.push({x,y});
+    lastY=y;
+  }
+  attr($("scopeTrace"),"d",pointString(pts));
+  attr($("scopeTrace"),"stroke",c);
+  attr($("scopeDot"),"fill",c);
+  attr($("scopeDot"),"cy",lastY);
+}
+function render(t){
+  const stage=stageAt(t);
+  updateStage(stage);
+  dust.forEach((p,i)=>{
+    const y=p.y+Math.sin(t*.45+p.phase)*3;
+    attr(p.el,"cy",fmt(y));
+    opacity(p.el,.10+.08*Math.sin(t*.65+p.phase));
+  });
+  updateSound(t);
+  updateMechanics(t);
+  updateFluid(t);
+  updateHair(t);
+  updateNeural(t);
+  updateBrain(t);
+  updateScope(t,stage);
+  const pct=t/duration*100;
+  $("filled").style.width=pct+"%";
+  $("thumb").style.left=pct+"%";
+  if(!dragging)$("seek").value=t;
+  $("time").textContent="00:"+String(Math.floor(t)).padStart(2,"0")+" / 00:28";
+}
+starts.slice(1).forEach(s=>{
+  const tick=document.createElement("div");
+  tick.className="tick";
+  tick.style.left=(s/duration*100)+"%";
+  $("rail").insertBefore(tick,$("filled"));
+});
+function setPlaying(value){
+  playing=value;
+  $("player").classList.toggle("paused",!playing);
+  $("playIcon").innerHTML=playing
+    ? '<rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/>'
+    : '<path d="M7 4L21 12L7 20Z"/>';
+  $("playBtn").setAttribute("aria-label",playing?"توقف":"پخش");
+  lastFrame=performance.now();
+}
+function jumpToStage(index){
+  time=starts[index]+.35;
+  render(time);
+  setPlaying(true);
+}
+document.querySelectorAll("[data-step]").forEach(el=>{
+  el.addEventListener("click",()=>{ jumpToStage(Number(el.dataset.step)); });
+  if(el.tagName.toLowerCase()!=="button"){
+    el.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); jumpToStage(Number(el.dataset.step)); }
+    });
+  }
+});
+$("playBtn").addEventListener("click",()=>{ setPlaying(!playing); });
+$("restart").addEventListener("click",()=>{ time=0; render(time); setPlaying(true); });
+const speeds=[.5,.75,1,1.25,1.5,2];
+let speedIndex=2;
+$("speed").addEventListener("click",()=>{
+  speedIndex=(speedIndex+1)%speeds.length;
+  rate=speeds[speedIndex];
+  $("speed").textContent=rate+"×";
+});
+$("seek").addEventListener("pointerdown",()=>{ dragging=true; });
+window.addEventListener("pointerup",()=>{ dragging=false; lastFrame=performance.now(); });
+window.addEventListener("pointercancel",()=>{ dragging=false; });
+$("seek").addEventListener("input",e=>{ time=Number(e.target.value); render(time); });
+async function toggleFullscreen(){
+  try{
+    if(document.fullscreenElement){ await document.exitFullscreen(); }
+    else if($("player").requestFullscreen){ await $("player").requestFullscreen(); }
+    else if($("player").webkitRequestFullscreen){ $("player").webkitRequestFullscreen(); }
+  }catch(e){ console.log("Fullscreen is unavailable."); }
+}
+$("fullscreen").addEventListener("click",toggleFullscreen);
+document.addEventListener("keydown",e=>{
+  if(["INPUT","BUTTON"].includes(e.target.tagName))return;
+  if(e.target.closest&&e.target.closest("[data-step]"))return;
+  if(e.code==="Space"){ e.preventDefault(); setPlaying(!playing); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); time=Math.min(duration-.01,time+1); render(time); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); time=Math.max(0,time-1); render(time); }
+  else if(e.key.toLowerCase()==="f"){ toggleFullscreen(); }
+  else if(e.key.toLowerCase()==="r"){ time=0; render(time); setPlaying(true); }
+});
+document.addEventListener("visibilitychange",()=>{ lastFrame=performance.now(); });
+function animate(now){
+  const dt=Math.min(.06,(now-lastFrame)/1000);
+  lastFrame=now;
+  if(playing&&!dragging&&!document.hidden){
+    time=(time+dt*rate)%duration;
+    render(time);
+  }
+  requestAnimationFrame(animate);
+}
+render(0);
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
