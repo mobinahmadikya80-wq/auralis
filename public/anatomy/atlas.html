@@ -16,15 +16,15 @@
 <script>
 window.AURALIS_MODELS = {
   outer:
-    "https://mint.gg/free-3d-models/download/human-outer-ear.glb",
+    "",
   complete:
-    "https://mint.gg/free-3d-models/download/anatomical-human-ear.glb",
+    "",
   middle:
-    "https://mint.gg/free-3d-models/download/middle-ear-bones-model.glb",
+    "",
   inner:
-    "https://mint.gg/free-3d-models/download/inner-ear-model.glb",
+    "",
   cochlea:
-    "https://mint.gg/free-3d-models/download/human-cochlea.glb",
+    "",
 
   // Optional dedicated models
   corti:"",
@@ -69,17 +69,14 @@ window.auralisEmbeddedUrl=function(key){var b=(window.AURALIS_EMBEDDED_MODELS||{
 </script>
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet">
+<link href="vendor/fonts.css" rel="stylesheet">
 
 <script type="importmap">
 {
   "imports":{
-    "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    "three":"./vendor/three/three.module.js",
+    "three/addons/":"./vendor/three/addons/"
   }
 }
 </script>
