@@ -46,6 +46,8 @@ videos:
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/VOICES/Session11-Part1(1).mp4
   - title: جلسه 11 پارت 2
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/VOICES/Session11-Part2(1).mp4
+  - title: جلسه 12
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/VOICES/Session12.mp4
 slides:
   - title: جزوه
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/%d8%b4%d9%86%d9%88%d8%a7%db%8c%db%8c%20%d8%b4%d9%86%d8%a7%d8%b3%db%8c%20%da%a9%d9%88%d8%af%da%a9%d8%a7%d9%86%20.pdf
@@ -69,5 +71,9 @@ slides:
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/1405-11.pdf
   - title: جزوه دوم جلسه 11
     fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/Evaluation%20of%20Speech%20Perception%20in%20Infants%20and%20Childre%d8%af.pdf
+  - title: الکتروفیزیولوژی
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%81%DB%8C%D8%B2%DB%8C%D9%88%D9%84%D9%88%DA%98%DB%8C.pdf
+  - title: atfal-1405
+    fileUrl: https://tumsaud.ir/term5/SHENAVAIE-KOODAKAN/SLIDES/atfal-1405.pdf
 notes: []
 ---
