@@ -23,6 +23,7 @@ import {
   ChevronRight,
   ClipboardList
 } from 'lucide-react';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface SidebarDrawerProps {
   isOpen: boolean;
@@ -109,12 +110,12 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({
               </div>
             </div>
 
-            <button
+            <GlassBtn
               onClick={onClose}
               className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             >
               <X className="w-5 h-5" />
-            </button>
+            </GlassBtn>
           </div>
 
           {/* Navigation Sections */}
@@ -128,7 +129,7 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({
                   const Icon = item.icon;
                   const isActive = activeTab === item.id;
                   return (
-                    <button
+                    <GlassBtn
                       key={item.id}
                       onClick={() => {
                         setActiveTab(item.id);
@@ -158,7 +159,7 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({
                           {item.count}
                         </span>
                       )}
-                    </button>
+                    </GlassBtn>
                   );
                 })}
               </div>

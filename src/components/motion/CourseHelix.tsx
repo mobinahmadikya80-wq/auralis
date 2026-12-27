@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, Microscope, Upload } from 'lucide-react';
 import { CourseFrontmatter } from '../../content/loader';
 import { getRecentUploads } from '../../content/recentUploads';
 import { assetUrl } from '../../utils/assetPath';
+import { GlassBtn } from '../ui/GlassBtn';
 
 /**
  * CourseHelix — Helix-style spiral showcase (modelled on the "Helix" motion
@@ -161,7 +162,7 @@ const HelixMiniTabs: React.FC<{
       const Icon = t.icon;
       const active = tab === t.id;
       return (
-        <button
+        <GlassBtn
           key={t.id}
           role="tab"
           aria-selected={active}
@@ -174,16 +175,16 @@ const HelixMiniTabs: React.FC<{
         >
           <Icon className="w-3 h-3" />
           <span>{t.label}</span>
-        </button>
+        </GlassBtn>
       );
     })}
-    <button
+    <GlassBtn
       onClick={onViewAll}
       className="flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-cyan-400/90 transition-colors hover:text-cyan-300"
     >
       <span>مشاهده همه سرفصل‌ها</span>
       <ArrowLeft className="w-3 h-3" />
-    </button>
+    </GlassBtn>
   </div>
 );
 
@@ -440,14 +441,14 @@ export const CourseHelix: React.FC<CourseHelixProps> = ({ courses, labs, onNavig
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {frames.map((frame) => (
-              <button
+              <GlassBtn
                 key={frame.id}
                 type="button"
                 onClick={() => navigateFrame(frame)}
                 className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 text-right transition-colors hover:border-cyan-400/60"
               >
                 <HelixFrameInner frame={frame} />
-              </button>
+              </GlassBtn>
             ))}
           </div>
         )}
@@ -502,7 +503,7 @@ export const CourseHelix: React.FC<CourseHelixProps> = ({ courses, labs, onNavig
                 const isFocused = focusedIdx === i;
                 const isActive = safeActive === i;
                 return (
-                  <button
+                  <GlassBtn
                     key={frame.id}
                     ref={(el) => {
                       frameRefs.current[i] = el;
@@ -525,7 +526,7 @@ export const CourseHelix: React.FC<CourseHelixProps> = ({ courses, labs, onNavig
                     style={{ transformOrigin: '0 0', willChange: 'transform, opacity' }}
                   >
                     <HelixFrameInner frame={frame} />
-                  </button>
+                  </GlassBtn>
                 );
               })}
             </div>

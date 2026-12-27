@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, Maximize, RotateCcw } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface VideoPlayerProps {
   title?: string;
@@ -32,12 +33,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
         {/* Play Overlay Button */}
         {!isPlaying && (
-          <button
+          <GlassBtn
             onClick={() => setIsPlaying(true)}
             className="absolute p-5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-zinc-950 shadow-2xl shadow-cyan-500/50 hover:scale-110 transition-all z-10"
           >
             <Play className="w-8 h-8 fill-current ml-1" />
-          </button>
+          </GlassBtn>
         )}
 
         {/* Top Info Bar */}
@@ -63,33 +64,33 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       {/* Bottom Control Bar */}
       <div className="p-4 bg-zinc-900 border-t border-zinc-800 flex items-center justify-between text-zinc-300 text-xs font-mono">
         <div className="flex items-center gap-3">
-          <button
+          <GlassBtn
             onClick={() => setIsPlaying(!isPlaying)}
             className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition-colors"
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          </button>
+          </GlassBtn>
 
-          <button
+          <GlassBtn
             onClick={() => setIsPlaying(false)}
             className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
-          </button>
+          </GlassBtn>
 
-          <button
+          <GlassBtn
             onClick={() => setIsMuted(!isMuted)}
             className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors"
           >
             {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
+          </GlassBtn>
         </div>
 
         <div className="flex items-center gap-2">
           <span>02:14 / {duration}</span>
-          <button className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors">
+          <GlassBtn className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors">
             <Maximize className="w-4 h-4" />
-          </button>
+          </GlassBtn>
         </div>
       </div>
     </div>

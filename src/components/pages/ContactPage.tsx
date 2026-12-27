@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, MessageSquare, Send, CheckCircle2, MapPin, Phone, Building2 } from 'lucide-react';
+import { GlassBtn } from '../ui/GlassBtn';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -76,7 +77,7 @@ export const ContactPage: React.FC = () => {
               <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
                 ممنون، {formData.name}. برای کامل‌شدن ارسال، پیام آماده‌شده را در برنامه ایمیل خودتان ارسال کنید.
               </p>
-              <button
+              <GlassBtn
                 onClick={() => {
                   setSubmitted(false);
                   setFormData({ name: '', email: '', institution: '', message: '' });
@@ -84,7 +85,7 @@ export const ContactPage: React.FC = () => {
                 className="px-4 py-2 rounded-xl bg-zinc-800 text-white font-bold text-xs"
               >
                 ارسال پیام دیگر
-              </button>
+              </GlassBtn>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -141,13 +142,13 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
 
-              <button
+              <GlassBtn
                 type="submit"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20"
               >
                 <Send className="w-4 h-4" />
                 <span>ارسال پیام</span>
-              </button>
+              </GlassBtn>
             </form>
           )}
         </div>

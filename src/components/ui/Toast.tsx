@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface ToastProps {
   id?: string;
@@ -53,12 +54,12 @@ export const Toast: React.FC<ToastProps> = ({
           </p>
         )}
       </div>
-      <button
+      <GlassBtn
         onClick={onClose}
         className="p-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-white shrink-0"
       >
         <X className="w-4 h-4" />
-      </button>
+      </GlassBtn>
     </div>
   );
 };

@@ -21,6 +21,7 @@ import { getCourses, getTeachers, getVideos, getBooks, getResearchPapers, getDow
 import { EDUCATIONAL_RESOURCES } from '../data/resources';
 import { ANATOMICAL_STRUCTURES } from '../data/anatomy';
 import { CLINICAL_CASES } from '../data/cases';
+import { GlassBtn } from './ui/GlassBtn';
 
 export type SearchCategoryFilter = 'all' | 'courses' | 'teachers' | 'videos' | 'books' | 'slides' | 'research' | 'pdf' | 'tags';
 
@@ -344,12 +345,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             className="w-full py-2.5 text-sm sm:text-base bg-transparent border-0 focus:outline-none text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 font-medium"
           />
           {query && (
-            <button
+            <GlassBtn
               onClick={() => setQuery('')}
               className="p-1 rounded-md text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 mr-2"
             >
               <X className="w-4 h-4" />
-            </button>
+            </GlassBtn>
           )}
           <span className="hidden sm:inline-block px-2 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[10px] font-mono text-zinc-500 font-bold shrink-0">
             برای خروج ESC
@@ -359,7 +360,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {/* Category Filter Tabs */}
         <div className="px-4 py-2 border-b border-zinc-100 dark:border-zinc-800/60 bg-zinc-50/80 dark:bg-zinc-950/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
           {categories.map((cat) => (
-            <button
+            <GlassBtn
               key={cat.id}
               onClick={() => {
                 setSelectedCategory(cat.id);
@@ -379,7 +380,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   {cat.count}
                 </span>
               )}
-            </button>
+            </GlassBtn>
           ))}
         </div>
 
@@ -389,13 +390,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <Clock className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
             <span className="font-bold text-[11px] uppercase tracking-wider shrink-0 text-zinc-400">اخیر:</span>
             {recentSearches.map((term, i) => (
-              <button
+              <GlassBtn
                 key={i}
                 onClick={() => setQuery(term)}
                 className="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/80 hover:border-cyan-500/50 text-zinc-700 dark:text-zinc-300 hover:text-cyan-500 transition-colors shrink-0 text-xs"
               >
                 {term}
-              </button>
+              </GlassBtn>
             ))}
           </div>
         )}

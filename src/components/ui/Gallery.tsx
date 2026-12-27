@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface GalleryImage {
   id: string;
@@ -73,26 +74,26 @@ export const Gallery: React.FC<GalleryProps> = ({
       {/* Lightbox Modal */}
       {activeImage && (
         <div className="fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-fadeIn">
-          <button
+          <GlassBtn
             onClick={() => setLightboxIndex(null)}
             className="absolute top-6 right-6 p-3 rounded-2xl bg-zinc-800 text-white hover:bg-zinc-700 transition-colors z-20"
           >
             <X className="w-5 h-5" />
-          </button>
+          </GlassBtn>
 
-          <button
+          <GlassBtn
             onClick={prev}
             className="absolute left-4 sm:left-8 p-3 rounded-2xl bg-zinc-800 text-white hover:bg-zinc-700 transition-colors z-20"
           >
             <ChevronLeft className="w-6 h-6" />
-          </button>
+          </GlassBtn>
 
-          <button
+          <GlassBtn
             onClick={next}
             className="absolute right-4 sm:right-8 p-3 rounded-2xl bg-zinc-800 text-white hover:bg-zinc-700 transition-colors z-20"
           >
             <ChevronRight className="w-6 h-6" />
-          </button>
+          </GlassBtn>
 
           <div className="max-w-4xl w-full bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col items-center">
             <div className="w-full max-h-[70vh] flex items-center justify-center bg-black/50 p-4">

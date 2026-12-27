@@ -22,6 +22,7 @@ import { Magnetic } from '../motion/Magnetic';
 import { getCourses } from '../../content/loader';
 import { assetUrl } from '../../utils/assetPath';
 import { CourseHelix } from '../motion/CourseHelix';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -158,12 +159,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectResource
           </div>
 
           <Magnetic strength={0.3}>
-            <button
+            <GlassBtn
               onClick={() => onNavigate('cases')}
               className="px-6 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 shrink-0 transition-all cursor-pointer"
             >
               حل موارد بیماران
-            </button>
+            </GlassBtn>
           </Magnetic>
         </div>
       </ScrollReveal>

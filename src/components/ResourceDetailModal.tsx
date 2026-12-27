@@ -16,6 +16,7 @@ import {
   Share2
 } from 'lucide-react';
 import { EducationalResource } from '../types';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface ResourceDetailModalProps {
   resource: EducationalResource | null;
@@ -51,7 +52,7 @@ export const ResourceDetailModal: React.FC<ResourceDetailModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <GlassBtn
               onClick={() => onToggleBookmark(resource)}
               className={`p-2 rounded-xl border transition-colors text-xs flex items-center gap-1.5 font-medium ${
                 isSaved
@@ -61,14 +62,14 @@ export const ResourceDetailModal: React.FC<ResourceDetailModalProps> = ({
             >
               <Bookmark className="w-4 h-4" />
               <span>{isSaved ? 'ذخیره‌شده' : 'ذخیره'}</span>
-            </button>
+            </GlassBtn>
 
-            <button
+            <GlassBtn
               onClick={onClose}
               className="p-2 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
             >
               <X className="w-5 h-5" />
-            </button>
+            </GlassBtn>
           </div>
         </div>
 
@@ -195,12 +196,12 @@ export const ResourceDetailModal: React.FC<ResourceDetailModalProps> = ({
               </a>
             )}
 
-            <button
+            <GlassBtn
               onClick={onClose}
               className="px-5 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors"
             >
               بستن
-            </button>
+            </GlassBtn>
           </div>
         </div>
 

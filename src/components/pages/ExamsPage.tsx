@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { WEEKLY_EXAMS } from '../../data/exams';
 import { WeeklyExam } from '../../types';
+import { GlassBtn } from '../ui/GlassBtn';
 
 export const ExamsPage: React.FC = () => {
   const [selectedExam, setSelectedExam] = useState<WeeklyExam | null>(null);
@@ -56,7 +57,7 @@ export const ExamsPage: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {WEEKLY_EXAMS.map((exam) => (
-              <button
+              <GlassBtn
                 key={exam.id}
                 onClick={() => openExam(exam)}
                 className="text-right bg-white dark:bg-zinc-900 rounded-3xl p-6 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-cyan-400 dark:hover:border-cyan-500 transition-all group space-y-4"
@@ -82,7 +83,7 @@ export const ExamsPage: React.FC = () => {
                   <span dir="ltr" className="font-mono">{exam.dateGenerated}</span>
                   <span>{exam.mcqQuestions.length} تستی · {exam.essayQuestions.length} تشریحی</span>
                 </div>
-              </button>
+              </GlassBtn>
             ))}
           </div>
         )}
@@ -93,13 +94,13 @@ export const ExamsPage: React.FC = () => {
   // --- Detail / Take-Exam View ---
   return (
     <div className="space-y-6">
-      <button
+      <GlassBtn
         onClick={() => setSelectedExam(null)}
         className="flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-cyan-500 transition-colors"
       >
         <ChevronRight className="w-4 h-4" />
         <span>بازگشت به لیست آزمون‌ها</span>
-      </button>
+      </GlassBtn>
 
       <div className="bg-white dark:bg-zinc-900 rounded-3xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-2">
         <h2 dir="auto" className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white font-display">
@@ -138,7 +139,7 @@ export const ExamsPage: React.FC = () => {
                     }
                   }
                   return (
-                    <button
+                    <GlassBtn
                       key={idx}
                       dir="auto"
                       onClick={() => handleSelectOption(q.id, idx)}
@@ -147,7 +148,7 @@ export const ExamsPage: React.FC = () => {
                       <span>{opt}</span>
                       {isAnswered && idx === q.correctIndex && <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />}
                       {isAnswered && idx === userAns && idx !== q.correctIndex && <XCircle className="w-4 h-4 text-rose-500 shrink-0" />}
-                    </button>
+                    </GlassBtn>
                   );
                 })}
               </div>
@@ -176,13 +177,13 @@ export const ExamsPage: React.FC = () => {
             </h4>
 
             {!revealedEssays[q.id] ? (
-              <button
+              <GlassBtn
                 onClick={() => toggleEssay(q.id)}
                 className="w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-[11px] flex items-center justify-center gap-2"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>نمایش نکات کلیدی پاسخ</span>
-              </button>
+              </GlassBtn>
             ) : (
               <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
                 {q.modelAnswerPoints.map((point, i) => (

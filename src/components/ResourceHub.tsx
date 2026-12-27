@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { EducationalResource, ResourceType, CategoryTopic } from '../types';
 import { EDUCATIONAL_RESOURCES } from '../data/resources';
+import { GlassBtn } from './ui/GlassBtn';
+import { GlassSelect } from './liquid-glass/glass-select';
 
 interface ResourceHubProps {
   onSelectResource: (resource: EducationalResource) => void;
@@ -106,7 +108,7 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
             const Icon = t.icon;
             const isSelected = selectedType === t.id;
             return (
-              <button
+              <GlassBtn
                 key={t.id}
                 onClick={() => setSelectedType(t.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -117,7 +119,7 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
               >
                 <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-cyan-400 dark:text-cyan-600' : 'text-zinc-400'}`} />
                 <span>{t.label}</span>
-              </button>
+              </GlassBtn>
             );
           })}
         </div>
@@ -129,22 +131,18 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
             <span className="text-zinc-400 flex items-center gap-1 font-medium">
               <Filter className="w-3.5 h-3.5" /> موضوع:
             </span>
-            <select
+            <GlassSelect
+              label="موضوع"
               value={selectedTopic}
-              onChange={(e) => setSelectedTopic(e.target.value as CategoryTopic | 'all')}
-              className="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 focus:outline-none"
-            >
-              <option value="all">همه موضوعات (۹ دسته)</option>
-              {topicsList.map(topic => (
-                <option key={topic} value={topic}>{topic}</option>
-              ))}
-            </select>
+              onValueChange={(v) => v && setSelectedTopic(v as CategoryTopic | 'all')}
+              options={[{ value: 'all', label: 'همه موضوعات (۹ دسته)' }, ...topicsList.map(topic => ({ value: topic, label: topic }))]}
+            />
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-zinc-400 font-medium">سطح:</span>
             {['all', 'Beginner', 'Intermediate', 'Advanced'].map((lvl) => (
-              <button
+              <GlassBtn
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
                 className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
@@ -154,7 +152,7 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
                 }`}
               >
                 {lvl === 'all' ? 'همه سطوح' : lvl === 'Beginner' ? 'مبتدی' : lvl === 'Intermediate' ? 'متوسط' : 'پیشرفته'}
-              </button>
+              </GlassBtn>
             ))}
           </div>
 
@@ -179,7 +177,7 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
                     {res.topic}
                   </span>
 
-                  <button
+                  <GlassBtn
                     onClick={(e) => {
                       e.stopPropagation();
                       onToggleBookmark(res);
@@ -192,7 +190,7 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
                     title={isSaved ? 'حذف نشان' : 'ذخیره منبع'}
                   >
                     <Bookmark className="w-4 h-4" />
-                  </button>
+                  </GlassBtn>
                 </div>
 
                 {/* Resource Title */}
@@ -235,13 +233,13 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({
                 </div>
 
                 {/* Primary Action Button */}
-                <button
+                <GlassBtn
                   onClick={() => onSelectResource(res)}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold hover:bg-cyan-600 dark:hover:bg-cyan-400 dark:hover:text-zinc-950 transition-colors shadow-sm"
                 >
                   <span>مشاهده منبع آموزشی</span>
                   <ChevronRight className="w-4 h-4" />
-                </button>
+                </GlassBtn>
               </div>
 
             </div>

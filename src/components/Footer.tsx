@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrainCircuit, Heart, Rss, FileCode, CheckCircle2 } from 'lucide-react';
 import { assetUrl } from '../utils/assetPath';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface FooterProps {
   onNavigate: (tab: string) => void;
@@ -59,34 +60,34 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <button onClick={() => onNavigate('home')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('home')} className="hover:text-cyan-500 transition-colors text-left">
                   صفحه اصلی
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('courses')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('courses')} className="hover:text-cyan-500 transition-colors text-left">
                   دروس و سرفصل‌ها
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('teachers')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('teachers')} className="hover:text-cyan-500 transition-colors text-left">
                   فهرست اساتید
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('videos')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('videos')} className="hover:text-cyan-500 transition-colors text-left">
                   ویدیوهای آموزشی
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('research')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('research')} className="hover:text-cyan-500 transition-colors text-left">
                   مقالات پژوهشی
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('books')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('books')} className="hover:text-cyan-500 transition-colors text-left">
                   کتاب‌های بالینی
-                </button>
+                </GlassBtn>
               </li>
             </ul>
           </div>
@@ -98,24 +99,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <button onClick={() => onNavigate('anatomy')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('anatomy')} className="hover:text-cyan-500 transition-colors text-left">
                   آناتومی سه‌بعدی گوش
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('simulator')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('simulator')} className="hover:text-cyan-500 transition-colors text-left">
                   آزمایشگاه شبیه‌ساز آدیوگرام
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('tools')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('tools')} className="hover:text-cyan-500 transition-colors text-left">
                   ماشین‌حساب‌های بالینی
-                </button>
+                </GlassBtn>
               </li>
               <li>
-                <button onClick={() => onNavigate('cases')} className="hover:text-cyan-500 transition-colors text-left">
+                <GlassBtn onClick={() => onNavigate('cases')} className="hover:text-cyan-500 transition-colors text-left">
                   موارد بالینی بیماران
-                </button>
+                </GlassBtn>
               </li>
             </ul>
           </div>
@@ -157,12 +158,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {new Date().getFullYear()} پلتفرم آزاد اورالیس. رایگان برای استفاده‌ی آموزشی و پژوهشی غیرتجاری.
           </div>
           <div className="flex items-center gap-4">
-            <button onClick={() => onNavigate('about')} className="hover:text-cyan-500 transition-colors">
+            <GlassBtn onClick={() => onNavigate('about')} className="hover:text-cyan-500 transition-colors">
               درباره ما
-            </button>
-            <button onClick={() => onNavigate('contact')} className="hover:text-cyan-500 transition-colors">
+            </GlassBtn>
+            <GlassBtn onClick={() => onNavigate('contact')} className="hover:text-cyan-500 transition-colors">
               تماس با ما
-            </button>
+            </GlassBtn>
             <a href={assetUrl('robots.txt')} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-500 transition-colors">
               Robots.txt
             </a>

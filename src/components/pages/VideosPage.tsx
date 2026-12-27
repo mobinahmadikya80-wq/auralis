@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Video, Play, Clock, Eye, Sparkles, Filter, ExternalLink } from 'lucide-react';
 import { getVideos } from '../../content/loader';
+import { GlassBtn } from '../ui/GlassBtn';
 
 export const VideosPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('All');
@@ -29,7 +30,7 @@ export const VideosPage: React.FC = () => {
         {/* Filter Bar */}
         <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           {categories.map((c) => (
-            <button
+            <GlassBtn
               key={c}
               onClick={() => setActiveFilter(c)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
@@ -39,7 +40,7 @@ export const VideosPage: React.FC = () => {
               }`}
             >
               {c}
-            </button>
+            </GlassBtn>
           ))}
         </div>
       </div>

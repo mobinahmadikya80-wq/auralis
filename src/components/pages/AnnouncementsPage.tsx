@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bell, Calendar, ChevronLeft, Sparkles, Megaphone, ShieldCheck } from 'lucide-react';
 import { getAnnouncements } from '../../content/loader';
+import { GlassBtn } from '../ui/GlassBtn';
 
 export const AnnouncementsPage: React.FC = () => {
   const news = getAnnouncements();
@@ -47,13 +48,13 @@ export const AnnouncementsPage: React.FC = () => {
 
             <div className="pt-2 flex justify-between items-center text-xs">
               <span className="text-zinc-400 font-mono">{item.readTime}</span>
-              <button
+              <GlassBtn
                 onClick={() => alert(`Reading news: ${item.title}`)}
                 className="text-cyan-500 font-bold hover:underline flex items-center gap-1"
               >
                 <span>مطالعه کامل اطلاعیه</span>
                 <ChevronLeft className="w-4 h-4" />
-              </button>
+              </GlassBtn>
             </div>
           </div>
         ))}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Download, FileSpreadsheet, Music, FileText, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { getDownloads } from '../../content/loader';
+import { GlassBtn } from '../ui/GlassBtn';
 
 // Maps the "iconName" string stored in content frontmatter to an actual icon component.
 // Add new entries here if an editor picks an icon name that isn't listed yet.
@@ -64,14 +65,14 @@ export const DownloadsPage: React.FC = () => {
                 <span className="text-emerald-500 font-semibold flex items-center gap-1">
                   <ShieldCheck className="w-4 h-4" /> {item.fileUrl ? 'بررسی‌شده از نظر ویروس' : 'فایل هنوز ثبت نشده'}
                 </span>
-                <button
+                <GlassBtn
                   onClick={() => window.open(item.fileUrl || '#', '_blank', 'noopener,noreferrer')}
                   disabled={!item.fileUrl}
                   className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-zinc-300 dark:disabled:bg-zinc-700 disabled:cursor-not-allowed text-zinc-950 font-bold text-xs flex items-center gap-2 shadow-md shadow-cyan-500/20"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{item.fileUrl ? 'دانلود فایل' : 'به‌زودی'}</span>
-                </button>
+                </GlassBtn>
               </div>
             </div>
           );

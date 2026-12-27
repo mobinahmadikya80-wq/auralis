@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FileText, Download, Eye, ExternalLink, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface PdfPreviewProps {
   title?: string;
@@ -37,29 +38,29 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
         <div className="flex items-center gap-2">
           {/* Zoom Controls */}
           <div className="flex items-center gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800 font-mono text-[11px]">
-            <button
+            <GlassBtn
               onClick={() => setZoom(Math.max(75, zoom - 25))}
               className="p-1 hover:text-cyan-400"
             >
               <ZoomOut className="w-3.5 h-3.5" />
-            </button>
+            </GlassBtn>
             <span className="px-1 text-zinc-300">{zoom}%</span>
-            <button
+            <GlassBtn
               onClick={() => setZoom(Math.min(150, zoom + 25))}
               className="p-1 hover:text-cyan-400"
             >
               <ZoomIn className="w-3.5 h-3.5" />
-            </button>
+            </GlassBtn>
           </div>
 
           {/* Download Button */}
-          <button
+          <GlassBtn
             onClick={() => alert(`Downloading: ${title}`)}
             className="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Download</span>
-          </button>
+          </GlassBtn>
         </div>
       </div>
 
@@ -98,21 +99,21 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
       {/* Footer Navigation Bar */}
       <div className="p-3 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between text-zinc-400 text-xs font-mono">
         <div className="flex items-center gap-2">
-          <button
+          <GlassBtn
             onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
             className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white disabled:opacity-40"
           >
             <ChevronLeft className="w-4 h-4" />
-          </button>
+          </GlassBtn>
           <span>Page {currentPage} of {pages}</span>
-          <button
+          <GlassBtn
             onClick={() => setCurrentPage(Math.min(pages, currentPage + 1))}
             disabled={currentPage === pages}
             className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white disabled:opacity-40"
           >
             <ChevronRight className="w-4 h-4" />
-          </button>
+          </GlassBtn>
         </div>
 
         <span className="text-[10px] text-emerald-400 font-bold">Verified PDF Document</span>

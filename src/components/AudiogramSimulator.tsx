@@ -20,6 +20,8 @@ import {
   getAudiogramConfiguration 
 } from '../utils/audiology';
 import { playPureTone } from '../utils/audioSynth';
+import { GlassBtn } from './ui/GlassBtn';
+import { RangeSlider } from './liquid-glass/controls/RangeSlider';
 
 export const AudiogramSimulator: React.FC = () => {
   const [activeEar, setActiveEar] = useState<'right' | 'left'>('right');
@@ -139,30 +141,30 @@ export const AudiogramSimulator: React.FC = () => {
 
           {/* Preset Buttons */}
           <div className="flex flex-wrap gap-2 text-xs">
-            <button
+            <GlassBtn
               onClick={() => loadPreset('normal')}
               className="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-800 dark:text-zinc-200 font-medium"
             >
               حالت عادی
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => loadPreset('presbycusis')}
               className="px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-medium"
             >
               Presbycusis
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => loadPreset('otosclerosis')}
               className="px-3 py-1.5 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 font-medium"
             >
               Otosclerosis
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => loadPreset('nihl')}
               className="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 font-medium"
             >
               4 kHz Notch (NIHL)
-            </button>
+            </GlassBtn>
           </div>
         </div>
 
@@ -171,7 +173,7 @@ export const AudiogramSimulator: React.FC = () => {
           
           <div className="flex items-center gap-2">
             <span className="text-xs text-zinc-400 font-bold uppercase">انتخاب گوش:</span>
-            <button
+            <GlassBtn
               onClick={() => setActiveEar('right')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeEar === 'right'
@@ -180,8 +182,8 @@ export const AudiogramSimulator: React.FC = () => {
               }`}
             >
               گوش راست (دایره قرمز)
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => setActiveEar('left')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeEar === 'left'
@@ -190,12 +192,12 @@ export const AudiogramSimulator: React.FC = () => {
               }`}
             >
               گوش چپ (ضربدر آبی)
-            </button>
+            </GlassBtn>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-xs text-zinc-400 font-bold uppercase">نوع هدایت:</span>
-            <button
+            <GlassBtn
               onClick={() => setConductionType('air')}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 conductionType === 'air'
@@ -204,8 +206,8 @@ export const AudiogramSimulator: React.FC = () => {
               }`}
             >
               هدایت هوایی
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => setConductionType('bone')}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 conductionType === 'bone'
@@ -214,7 +216,7 @@ export const AudiogramSimulator: React.FC = () => {
               }`}
             >
               هدایت استخوانی
-            </button>
+            </GlassBtn>
           </div>
 
         </div>
@@ -355,24 +357,16 @@ export const AudiogramSimulator: React.FC = () => {
                     <span className="font-bold text-zinc-800 dark:text-zinc-200 font-mono">
                       {tp.frequency >= 1000 ? `${tp.frequency / 1000} kHz` : `${tp.frequency} Hz`}
                     </span>
-                    <button
+                    <GlassBtn
                       onClick={() => playPureTone(tp.frequency, tp.decibels, 600, activeEar)}
                       className="text-cyan-500 hover:text-cyan-400"
                       title="پخش تن"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
-                    </button>
+                    </GlassBtn>
                   </div>
                   <div className="flex items-center gap-2">
-                    <input
-                      type="range"
-                      min="-10"
-                      max="120"
-                      step="5"
-                      value={tp.decibels}
-                      onChange={(e) => updateThreshold(tp.frequency, parseInt(e.target.value, 10))}
-                      className="w-full accent-cyan-500 h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-lg cursor-pointer"
-                    />
+                    <RangeSlider min={-10} max={120} step={5} value={tp.decibels} onChange={(v) => updateThreshold(tp.frequency, v)} size="sm" color="#06b6d4" label="" />
                     <span className="text-xs font-mono font-bold w-12 text-right text-zinc-900 dark:text-zinc-100">
                       {tp.decibels} dB
                     </span>
@@ -442,13 +436,13 @@ export const AudiogramSimulator: React.FC = () => {
           </div>
 
           {/* Clinical Action Button */}
-          <button
+          <GlassBtn
             onClick={() => alert(`گزارش تشخیصی آدیوگرام:\nگوش: ${activeEar === 'right' ? 'راست' : 'چپ'}\nPTA: ${pta} dB HL\nدرجه: ${degreeObj.degree}\nنوع: ${typeStr}\nالگو: ${configStr}`)}
             className="w-full py-3 px-4 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold hover:bg-cyan-600 dark:hover:bg-cyan-400 dark:hover:text-zinc-950 transition-colors shadow-sm flex items-center justify-center gap-2"
           >
             <FileCheck className="w-4 h-4" />
             <span>خروجی گزارش تشخیصی آدیومتری</span>
-          </button>
+          </GlassBtn>
 
         </div>
 

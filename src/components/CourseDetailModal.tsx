@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Video, Presentation, FileText, Download, Clock } from 'lucide-react';
 import { CourseFrontmatter, CourseMaterialItem } from '../content/loader';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface CourseDetailModalProps {
   course: CourseFrontmatter & { id: string };
@@ -95,12 +96,12 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({ course, on
               <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {course.duration}</span>
             </div>
           </div>
-          <button
+          <GlassBtn
             onClick={onClose}
             className="shrink-0 w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
           >
             <X className="w-4.5 h-4.5" />
-          </button>
+          </GlassBtn>
         </div>
 
         {/* Tabs */}
@@ -109,7 +110,7 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({ course, on
             const Icon = t.icon;
             const count = itemsByTab[t.id].length;
             return (
-              <button
+              <GlassBtn
                 key={t.id}
                 onClick={() => setTab(t.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
@@ -121,7 +122,7 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({ course, on
                 <Icon className="w-3.5 h-3.5" />
                 <span>{t.label}</span>
                 <span className="opacity-60">({count})</span>
-              </button>
+              </GlassBtn>
             );
           })}
         </div>

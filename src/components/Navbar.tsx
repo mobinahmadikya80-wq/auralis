@@ -12,6 +12,8 @@ import {
   ClipboardList
 } from 'lucide-react';
 import { DarkModeToggle } from './layout/DarkModeToggle';
+import { GlassTabs } from './liquid-glass/glass-tabs';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface NavbarProps {
   activeTab: string;
@@ -43,13 +45,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           
           {/* Logo & Brand */}
           <div className="flex items-center gap-3">
-            <button 
+            <GlassBtn 
               onClick={onOpenSidebar}
               className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
               title="باز کردن منوی ناوبری"
             >
               <Menu className="w-4 h-4" />
-            </button>
+            </GlassBtn>
 
             <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => setActiveTab('home')}>
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-600 via-blue-600 to-indigo-600 p-0.5 shadow-md shadow-blue-500/10 flex items-center justify-center">
@@ -70,31 +72,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Desktop Navigation Tabs */}
-          <nav className="hidden lg:flex items-center gap-1 bg-zinc-100/80 dark:bg-zinc-900/80 p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 whitespace-nowrap ${
-                    isActive
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm font-semibold'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50'
-                  }`}
-                >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-cyan-500' : ''}`} />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+          {/* Desktop Navigation Tabs — Liquid Glass segmented control */}
+          <nav className="hidden lg:flex items-center">
+            <GlassTabs
+              aria-label="ناوبری اصلی"
+              value={navItems.some((i) => i.id === activeTab) ? activeTab : null}
+              onValueChange={setActiveTab}
+              size="sm"
+              highlightClassName="bg-cyan-500"
+              options={navItems.map((item) => {
+                const Icon = item.icon;
+                return { value: item.id, label: item.label, icon: <Icon className="w-3.5 h-3.5" /> };
+              })}
+            />
           </nav>
 
           {/* Search Trigger, Dark Mode Toggle & Saved Items */}
           <div className="flex items-center gap-2">
-            <button
+            <GlassBtn
               onClick={onOpenCommandPalette}
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-zinc-800 text-xs transition-colors"
             >
@@ -103,11 +98,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <kbd className="hidden md:flex items-center gap-0.5 text-[10px] bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-500 dark:text-zinc-400 font-mono">
                 <Command className="w-2.5 h-2.5" /> K
               </kbd>
-            </button>
+            </GlassBtn>
 
             <DarkModeToggle />
 
-            <button
+            <GlassBtn
               onClick={() => setActiveTab('saved')}
               className={`relative p-2 rounded-xl text-xs transition-colors border ${
                 activeTab === 'saved'
@@ -122,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {savedCount}
                 </span>
               )}
-            </button>
+            </GlassBtn>
           </div>
         </div>
 
@@ -132,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
-              <button
+              <GlassBtn
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
@@ -143,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{item.label}</span>
-              </button>
+              </GlassBtn>
             );
           })}
         </div>

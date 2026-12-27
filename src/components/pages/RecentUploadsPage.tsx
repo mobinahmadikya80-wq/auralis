@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Upload, Video, Presentation, FileText, Download, Filter } from 'lucide-react';
 import { getRecentUploads, RecentUploadType } from '../../content/recentUploads';
+import { GlassBtn } from '../ui/GlassBtn';
 
 const TYPE_FILTERS: { id: 'all' | RecentUploadType; label: string }[] = [
   { id: 'all', label: 'همه' },
@@ -42,7 +43,7 @@ export const RecentUploadsPage: React.FC = () => {
 
         <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           {TYPE_FILTERS.map((f) => (
-            <button
+            <GlassBtn
               key={f.id}
               onClick={() => setFilter(f.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
@@ -56,7 +57,7 @@ export const RecentUploadsPage: React.FC = () => {
               <span className="opacity-60">
                 ({f.id === 'all' ? all.length : all.filter((i) => i.type === f.id).length})
               </span>
-            </button>
+            </GlassBtn>
           ))}
         </div>
       </div>

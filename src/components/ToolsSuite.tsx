@@ -16,6 +16,8 @@ import {
   convertDbSPLToDbHL, 
   RETSPL_VALUES 
 } from '../utils/audiology';
+import { GlassBtn } from './ui/GlassBtn';
+import { RangeSlider } from './liquid-glass/controls/RangeSlider';
 
 export const ToolsSuite: React.FC = () => {
   const [activeTool, setActiveTool] = useState<'sii' | 'noise' | 'unit' | 'masking' | 'shadow'>('sii');
@@ -74,7 +76,7 @@ export const ToolsSuite: React.FC = () => {
 
         {/* Tab Buttons */}
         <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-          <button
+          <GlassBtn
             onClick={() => setActiveTool('sii')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTool === 'sii'
@@ -83,8 +85,8 @@ export const ToolsSuite: React.FC = () => {
             }`}
           >
             شاخص SII
-          </button>
-          <button
+          </GlassBtn>
+          <GlassBtn
             onClick={() => setActiveTool('noise')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTool === 'noise'
@@ -93,8 +95,8 @@ export const ToolsSuite: React.FC = () => {
             }`}
           >
             حد مجاز مواجهه با نویز
-          </button>
-          <button
+          </GlassBtn>
+          <GlassBtn
             onClick={() => setActiveTool('unit')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTool === 'unit'
@@ -103,8 +105,8 @@ export const ToolsSuite: React.FC = () => {
             }`}
           >
             تبدیل RETSPL (dB SPL ↔ dB HL)
-          </button>
-          <button
+          </GlassBtn>
+          <GlassBtn
             onClick={() => setActiveTool('masking')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTool === 'masking'
@@ -113,8 +115,8 @@ export const ToolsSuite: React.FC = () => {
             }`}
           >
             ماشین‌حساب ماسکینگ
-          </button>
-          <button
+          </GlassBtn>
+          <GlassBtn
             onClick={() => setActiveTool('shadow')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTool === 'shadow'
@@ -123,7 +125,7 @@ export const ToolsSuite: React.FC = () => {
             }`}
           >
             شبیه‌ساز منحنی سایه و ماسکینگ
-          </button>
+          </GlassBtn>
         </div>
       </div>
 
@@ -160,11 +162,7 @@ export const ToolsSuite: React.FC = () => {
                     <span>آستانه ۵۰۰ هرتز</span>
                     <span className="font-mono text-cyan-500">{sii500} dB HL</span>
                   </div>
-                  <input
-                    type="range" min="0" max="90" step="5" value={sii500}
-                    onChange={(e) => setSii500(parseInt(e.target.value, 10))}
-                    className="w-full accent-cyan-500"
-                  />
+                  <RangeSlider min={0} max={90} step={5} value={sii500} onChange={setSii500} size="sm" color="#06b6d4" label="" />
                 </div>
 
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
@@ -172,11 +170,7 @@ export const ToolsSuite: React.FC = () => {
                     <span>آستانه ۱۰۰۰ هرتز</span>
                     <span className="font-mono text-cyan-500">{sii1000} dB HL</span>
                   </div>
-                  <input
-                    type="range" min="0" max="90" step="5" value={sii1000}
-                    onChange={(e) => setSii1000(parseInt(e.target.value, 10))}
-                    className="w-full accent-cyan-500"
-                  />
+                  <RangeSlider min={0} max={90} step={5} value={sii1000} onChange={setSii1000} size="sm" color="#06b6d4" label="" />
                 </div>
 
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
@@ -184,11 +178,7 @@ export const ToolsSuite: React.FC = () => {
                     <span>آستانه ۲۰۰۰ هرتز</span>
                     <span className="font-mono text-cyan-500">{sii2000} dB HL</span>
                   </div>
-                  <input
-                    type="range" min="0" max="90" step="5" value={sii2000}
-                    onChange={(e) => setSii2000(parseInt(e.target.value, 10))}
-                    className="w-full accent-cyan-500"
-                  />
+                  <RangeSlider min={0} max={90} step={5} value={sii2000} onChange={setSii2000} size="sm" color="#06b6d4" label="" />
                 </div>
 
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
@@ -196,11 +186,7 @@ export const ToolsSuite: React.FC = () => {
                     <span>آستانه ۴۰۰۰ هرتز</span>
                     <span className="font-mono text-cyan-500">{sii4000} dB HL</span>
                   </div>
-                  <input
-                    type="range" min="0" max="90" step="5" value={sii4000}
-                    onChange={(e) => setSii4000(parseInt(e.target.value, 10))}
-                    className="w-full accent-cyan-500"
-                  />
+                  <RangeSlider min={0} max={90} step={5} value={sii4000} onChange={setSii4000} size="sm" color="#06b6d4" label="" />
                 </div>
               </div>
             </div>
@@ -245,16 +231,12 @@ export const ToolsSuite: React.FC = () => {
                     <span>سطح فشار صوت نویز (dBA)</span>
                     <span className="font-mono text-rose-500">{noiseLevelDba} dBA</span>
                   </div>
-                  <input
-                    type="range" min="80" max="120" step="1" value={noiseLevelDba}
-                    onChange={(e) => setNoiseLevelDba(parseInt(e.target.value, 10))}
-                    className="w-full accent-rose-500"
-                  />
+                  <RangeSlider min={80} max={120} step={1} value={noiseLevelDba} onChange={setNoiseLevelDba} size="sm" color="#06b6d4" label="" />
                 </div>
 
                 <div className="flex items-center gap-4 text-xs font-semibold">
                   <span>استاندارد ملاک:</span>
-                  <button
+                  <GlassBtn
                     onClick={() => setNoiseStandard('NIOSH')}
                     className={`px-3 py-1.5 rounded-lg border ${
                       noiseStandard === 'NIOSH'
@@ -263,8 +245,8 @@ export const ToolsSuite: React.FC = () => {
                     }`}
                   >
                     NIOSH (85 dBA REL, 3 dB exchange rate)
-                  </button>
-                  <button
+                  </GlassBtn>
+                  <GlassBtn
                     onClick={() => setNoiseStandard('OSHA')}
                     className={`px-3 py-1.5 rounded-lg border ${
                       noiseStandard === 'OSHA'
@@ -273,7 +255,7 @@ export const ToolsSuite: React.FC = () => {
                     }`}
                   >
                     OSHA (90 dBA PEL, 5 dB exchange rate)
-                  </button>
+                  </GlassBtn>
                 </div>
               </div>
             </div>
@@ -309,7 +291,7 @@ export const ToolsSuite: React.FC = () => {
                   <label className="text-xs font-bold text-zinc-400 uppercase">انتخاب فرکانس (هرتز):</label>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {[125, 250, 500, 1000, 2000, 4000, 8000].map(f => (
-                      <button
+                      <GlassBtn
                         key={f}
                         onClick={() => setSelectedFreq(f)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
@@ -317,7 +299,7 @@ export const ToolsSuite: React.FC = () => {
                         }`}
                       >
                         {f} Hz
-                      </button>
+                      </GlassBtn>
                     ))}
                   </div>
                 </div>
@@ -327,11 +309,7 @@ export const ToolsSuite: React.FC = () => {
                     <span>آستانه ورودی (dB HL)</span>
                     <span className="font-mono text-cyan-500">{inputDbHl} dB HL</span>
                   </div>
-                  <input
-                    type="range" min="-10" max="110" step="5" value={inputDbHl}
-                    onChange={(e) => setInputDbHl(parseInt(e.target.value, 10))}
-                    className="w-full accent-cyan-500"
-                  />
+                  <RangeSlider min={-10} max={110} step={5} value={inputDbHl} onChange={setInputDbHl} size="sm" color="#06b6d4" label="" />
                 </div>
               </div>
             </div>

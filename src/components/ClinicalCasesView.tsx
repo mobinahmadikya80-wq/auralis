@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { CLINICAL_CASES } from '../data/cases';
 import { ClinicalCase } from '../types';
+import { GlassBtn } from './ui/GlassBtn';
+import { GlassSelect } from './liquid-glass/glass-select';
 
 export const ClinicalCasesView: React.FC = () => {
   const [selectedCase, setSelectedCase] = useState<ClinicalCase>(CLINICAL_CASES[0]);
@@ -45,22 +47,19 @@ export const ClinicalCasesView: React.FC = () => {
           {/* Case Selector Dropdown */}
           <div className="w-full md:w-80">
             <label className="text-xs font-bold text-zinc-400 uppercase">انتخاب مورد بالینی:</label>
-            <select
+            <GlassSelect
+              label="انتخاب مورد بالینی"
               value={selectedCase.id}
-              onChange={(e) => {
-                const found = CLINICAL_CASES.find(c => c.id === e.target.value);
+              onValueChange={(v) => {
+                const found = CLINICAL_CASES.find(c => c.id === v);
                 if (found) {
                   setSelectedCase(found);
                   setQuizAnswers({});
                   setShowDiagnosticAnswer(false);
                 }
               }}
-              className="w-full mt-1 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-900 dark:text-white focus:outline-none"
-            >
-              {CLINICAL_CASES.map(c => (
-                <option key={c.id} value={c.id}>{c.title}</option>
-              ))}
-            </select>
+              options={CLINICAL_CASES.map(c => ({ value: c.id, label: c.title }))}
+            />
           </div>
         </div>
       </div>
@@ -178,7 +177,7 @@ export const ClinicalCasesView: React.FC = () => {
                       }
 
                       return (
-                        <button
+                        <GlassBtn
                           key={idx}
                           onClick={() => handleSelectOption(q.id, idx)}
                           className={`w-full text-left p-2.5 rounded-xl text-xs border transition-all flex items-center justify-between ${btnStyle}`}
@@ -186,7 +185,7 @@ export const ClinicalCasesView: React.FC = () => {
                           <span>{opt}</span>
                           {isAnswered && idx === q.correctIndex && <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />}
                           {isAnswered && idx === userAns && idx !== q.correctIndex && <XCircle className="w-4 h-4 text-rose-500 shrink-0" />}
-                        </button>
+                        </GlassBtn>
                       );
                     })}
                   </div>
@@ -203,13 +202,13 @@ export const ClinicalCasesView: React.FC = () => {
             {/* Diagnostic Reveal Toggle */}
             <div className="pt-2">
               {!showDiagnosticAnswer ? (
-                <button
+                <GlassBtn
                   onClick={() => setShowDiagnosticAnswer(true)}
                   className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
                 >
                   <Eye className="w-4 h-4" />
                   <span>نمایش تشخیص نهایی و برنامه درمان</span>
-                </button>
+                </GlassBtn>
               ) : (
                 <div className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 dark:text-emerald-100 space-y-4 animate-in fade-in duration-200">
                   <div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface CarouselProps {
   items: React.ReactNode[];
@@ -42,18 +43,18 @@ export const Carousel: React.FC<CarouselProps> = ({
         {/* Navigation Buttons */}
         {items.length > 1 && (
           <>
-            <button
+            <GlassBtn
               onClick={prev}
               className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-2xl bg-zinc-950/70 hover:bg-zinc-950 text-white backdrop-blur-md transition-all opacity-0 group-hover:opacity-100 shadow-lg"
             >
               <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={next}
               className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-2xl bg-zinc-950/70 hover:bg-zinc-950 text-white backdrop-blur-md transition-all opacity-0 group-hover:opacity-100 shadow-lg"
             >
               <ChevronRight className="w-5 h-5" />
-            </button>
+            </GlassBtn>
           </>
         )}
       </div>
@@ -62,7 +63,7 @@ export const Carousel: React.FC<CarouselProps> = ({
       {items.length > 1 && (
         <div className="flex justify-center items-center gap-2">
           {items.map((_, idx) => (
-            <button
+            <GlassBtn
               key={idx}
               onClick={() => setCurrentIndex(idx)}
               className={`h-2 rounded-full transition-all ${

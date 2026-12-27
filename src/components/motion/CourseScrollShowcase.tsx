@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, MotionValue } from 'motion/react';
 import { ArrowLeft, SkipForward } from 'lucide-react';
 import { CourseFrontmatter } from '../../content/loader';
 import { assetUrl } from '../../utils/assetPath';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface CourseScrollShowcaseProps {
   courses: (CourseFrontmatter & { id: string })[];
@@ -48,7 +49,7 @@ const ShowcaseSlide: React.FC<{
       style={{ opacity, y }}
       className="absolute inset-0 flex items-center justify-center px-6 sm:px-10"
     >
-      <button
+      <GlassBtn
         onClick={onOpen}
         dir="auto"
         className="w-full max-w-3xl flex flex-col sm:flex-row items-center gap-6 sm:gap-10 text-right group cursor-pointer"
@@ -77,7 +78,7 @@ const ShowcaseSlide: React.FC<{
             <ArrowLeft className="w-3.5 h-3.5" />
           </span>
         </div>
-      </button>
+      </GlassBtn>
     </motion.div>
   );
 };
@@ -109,13 +110,13 @@ export const CourseScrollShowcase: React.FC<CourseScrollShowcaseProps> = ({
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white font-display">دروس بالینی</h2>
-          <button onClick={onSkip} className="text-xs font-bold text-cyan-500 hover:text-cyan-400">
+          <GlassBtn onClick={onSkip} className="text-xs font-bold text-cyan-500 hover:text-cyan-400">
             مشاهده همه سرفصل‌ها ←
-          </button>
+          </GlassBtn>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {courses.map((c) => (
-            <button
+            <GlassBtn
               key={c.id}
               onClick={() => onNavigateToCourse(c.id)}
               className="flex flex-col items-center gap-2 p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-cyan-400 transition-colors"
@@ -126,7 +127,7 @@ export const CourseScrollShowcase: React.FC<CourseScrollShowcaseProps> = ({
               <span dir="auto" className="text-[11px] text-center text-zinc-600 dark:text-zinc-300 line-clamp-2">
                 {c.title}
               </span>
-            </button>
+            </GlassBtn>
           ))}
         </div>
       </div>
@@ -140,13 +141,13 @@ export const CourseScrollShowcase: React.FC<CourseScrollShowcaseProps> = ({
       style={{ height: `${courses.length * 100}vh` }}
     >
       {/* Skip button — always visible/reachable for the whole duration of this section */}
-      <button
+      <GlassBtn
         onClick={onSkip}
         className="fixed z-30 bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 sm:left-auto sm:right-8 sm:translate-x-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-xs font-bold border border-white/20 shadow-lg transition-all"
       >
         <SkipForward className="w-3.5 h-3.5" />
         <span>رد کردن و مشاهده مستقیم سرفصل‌ها</span>
-      </button>
+      </GlassBtn>
 
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 rounded-[2rem]">
         {/* decorative ambient glow */}

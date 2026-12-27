@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface DialogProps {
   isOpen: boolean;
@@ -74,12 +75,12 @@ export const Dialog: React.FC<DialogProps> = ({
             </div>
 
             {showCloseButton && (
-              <button
+              <GlassBtn
                 onClick={onClose}
                 className="p-2 rounded-xl text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
                 <X className="w-5 h-5" />
-              </button>
+              </GlassBtn>
             )}
           </div>
         )}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, AlertCircle } from 'lucide-react';
+import { GlassBtn } from './ui/GlassBtn';
 
 /**
  * Realistic 3D ear cross-section embedded from Sketchfab via the Viewer API.
@@ -138,7 +139,7 @@ export const EarSketchfabViewer: React.FC<{ views?: EarCameraView[] }> = ({
       {views.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {views.map((v, i) => (
-            <button
+            <GlassBtn
               key={v.label}
               onClick={() => goTo(i)}
               disabled={!ready}
@@ -149,7 +150,7 @@ export const EarSketchfabViewer: React.FC<{ views?: EarCameraView[] }> = ({
               }`}
             >
               {v.label}
-            </button>
+            </GlassBtn>
           ))}
         </div>
       )}
@@ -161,12 +162,12 @@ export const EarSketchfabViewer: React.FC<{ views?: EarCameraView[] }> = ({
       )}
 
       {import.meta.env.DEV && (
-        <button
+        <GlassBtn
           onClick={logCamera}
           className="px-3 py-1.5 rounded-lg border border-dashed border-zinc-400 text-[11px] text-zinc-500"
         >
           (dev) ذخیره‌ی زاویه‌ی دوربین در کنسول
-        </button>
+        </GlassBtn>
       )}
 
       <p className="text-[11px] text-zinc-500">

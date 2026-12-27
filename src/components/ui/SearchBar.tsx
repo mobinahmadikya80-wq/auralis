@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, X, Filter } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface SearchBarProps {
   value?: string;
@@ -57,23 +58,23 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           className="w-full pl-11 pr-10 py-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner"
         />
         {query && (
-          <button
+          <GlassBtn
             onClick={handleClear}
             className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
-          </button>
+          </GlassBtn>
         )}
       </div>
 
       {showFilterButton && (
-        <button
+        <GlassBtn
           onClick={onFilterClick}
           className="px-3.5 py-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:text-cyan-500 hover:border-cyan-500/50 transition-all text-xs font-bold flex items-center gap-2"
         >
           <Filter className="w-4 h-4" />
           <span className="hidden sm:inline">Filters</span>
-        </button>
+        </GlassBtn>
       )}
     </div>
   );

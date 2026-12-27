@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, Mail, Building2, BookOpen, ExternalLink } from 'lucide-react';
+import { GlassBtn } from './GlassBtn';
 
 export interface TeacherCardProps {
   name: string;
@@ -61,13 +62,13 @@ export const TeacherCard: React.FC<TeacherCardProps> = ({
           <span>{publicationsCount} Publications</span>
         </div>
 
-        <button
+        <GlassBtn
           onClick={onContactClick}
           className="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-bold text-xs flex items-center gap-1.5 transition-colors"
         >
           <Mail className="w-3.5 h-3.5" />
           <span>Contact</span>
-        </button>
+        </GlassBtn>
       </div>
     </div>
   );

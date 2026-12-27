@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Laptop } from 'lucide-react';
+import { GlassBtn } from '../ui/GlassBtn';
 
 export const DarkModeToggle: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
@@ -32,7 +33,7 @@ export const DarkModeToggle: React.FC = () => {
   };
 
   return (
-    <button
+    <GlassBtn
       onClick={toggleTheme}
       className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors shadow-sm flex items-center justify-center"
       title={`تغییر به حالت ${theme === 'dark' ? 'روشن' : 'تاریک'}`}
@@ -43,6 +44,6 @@ export const DarkModeToggle: React.FC = () => {
       ) : (
         <Moon className="w-4 h-4 text-indigo-600" />
       )}
-    </button>
+    </GlassBtn>
   );
 };

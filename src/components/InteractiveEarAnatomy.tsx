@@ -21,6 +21,7 @@ import { playComplexCochlearFrequency } from '../utils/audioSynth';
 import { Ear3DCanvas } from './Ear3DCanvas';
 import { EarSketchfabViewer } from './EarSketchfabViewer';
 import { assetUrl } from '../utils/assetPath';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface LessonOption {
   id: string;
@@ -103,7 +104,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
             </p>
           </div>
           <div className="flex shrink-0 rounded-full border border-zinc-700 bg-zinc-900 p-1" role="tablist" aria-label="انتخاب مدل آناتومی">
-            <button
+            <GlassBtn
               type="button"
               role="tab"
               aria-selected={journeyModel === 'simple'}
@@ -111,8 +112,8 @@ export const InteractiveEarAnatomy: React.FC = () => {
               className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${journeyModel === 'simple' ? 'bg-cyan-400 text-zinc-950' : 'text-zinc-200 hover:bg-zinc-800'}`}
             >
               مدل ساده
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               type="button"
               role="tab"
               aria-selected={journeyModel === 'atlas'}
@@ -120,7 +121,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
               className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${journeyModel === 'atlas' ? 'bg-cyan-400 text-zinc-950' : 'text-zinc-200 hover:bg-zinc-800'}`}
             >
               مدل پیشرفته
-            </button>
+            </GlassBtn>
           </div>
         </div>
         <iframe
@@ -162,7 +163,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
         <div className="flex flex-col gap-3 w-full md:w-auto">
           {/* 3D vs 2D Toggle */}
           <div className="flex items-center p-1 rounded-2xl bg-zinc-900 border border-zinc-800 self-start md:self-end">
-            <button
+            <GlassBtn
               onClick={() => setViewMode('model')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'model'
@@ -172,8 +173,8 @@ export const InteractiveEarAnatomy: React.FC = () => {
             >
               <Ear className="w-3.5 h-3.5" />
               <span>مدل واقعی</span>
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => setViewMode('3d')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === '3d'
@@ -183,8 +184,8 @@ export const InteractiveEarAnatomy: React.FC = () => {
             >
               <Box className="w-3.5 h-3.5" />
               <span>مدل سه‌بعدی</span>
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => setViewMode('2d')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === '2d'
@@ -194,13 +195,13 @@ export const InteractiveEarAnatomy: React.FC = () => {
             >
               <Layers className="w-3.5 h-3.5" />
               <span>برش دوبعدی</span>
-            </button>
+            </GlassBtn>
           </div>
 
           {/* Region Filter Buttons */}
           <div className="flex flex-wrap gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
             {(['all', 'outer', 'middle', 'inner', 'neural'] as const).map((reg) => (
-              <button
+              <GlassBtn
                 key={reg}
                 onClick={() => setSelectedRegion(reg)}
                 className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-all ${
@@ -210,7 +211,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
                 }`}
               >
                 {{ all: 'همه', outer: 'خارجی', middle: 'میانی', inner: 'داخلی', neural: 'عصبی' }[reg]}
-              </button>
+              </GlassBtn>
             ))}
           </div>
         </div>
@@ -234,7 +235,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
           {INTERACTIVE_LESSONS.map((lesson) => {
             const isSelected = selectedLesson?.id === lesson.id;
             return (
-              <button
+              <GlassBtn
                 key={lesson.id}
                 onClick={() => handleLessonSelect(lesson)}
                 className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
@@ -255,7 +256,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
                 <div className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-2 line-clamp-2">
                   {lesson.description}
                 </div>
-              </button>
+              </GlassBtn>
             );
           })}
         </div>
@@ -277,7 +278,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
             {/* 3D Toggles Toolbar */}
             {viewMode === '3d' && (
               <div className="flex items-center gap-2 text-xs">
-                <button
+                <GlassBtn
                   onClick={() => setShowLabels(!showLabels)}
                   className={`px-2.5 py-1 rounded-lg border font-medium transition-all ${
                     showLabels
@@ -286,8 +287,8 @@ export const InteractiveEarAnatomy: React.FC = () => {
                   }`}
                 >
                   برچسب‌ها
-                </button>
-                <button
+                </GlassBtn>
+                <GlassBtn
                   onClick={() => setXrayMode(!xrayMode)}
                   className={`px-2.5 py-1 rounded-lg border font-medium transition-all ${
                     xrayMode
@@ -296,8 +297,8 @@ export const InteractiveEarAnatomy: React.FC = () => {
                   }`}
                 >
                   حالت اشعه ایکس
-                </button>
-                <button
+                </GlassBtn>
+                <GlassBtn
                   onClick={() => setAutoRotate(!autoRotate)}
                   className={`px-2.5 py-1 rounded-lg border font-medium transition-all flex items-center gap-1 ${
                     autoRotate
@@ -306,7 +307,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
                   }`}
                 >
                   <RotateCw className="w-3 h-3" /> چرخش خودکار
-                </button>
+                </GlassBtn>
               </div>
             )}
           </div>
@@ -450,7 +451,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
               {COCHLEAR_TONOTOPIC_MAP.map((item) => {
                 const isPlaying = activeFreqNode === item.freq;
                 return (
-                  <button
+                  <GlassBtn
                     key={item.freq}
                     onClick={() => handleTonePlay(item.freq)}
                     className={`p-2 rounded-xl border text-center transition-all ${
@@ -465,7 +466,7 @@ export const InteractiveEarAnatomy: React.FC = () => {
                     <div className="text-[9px] truncate font-medium text-zinc-400 mt-0.5">
                       {item.regionName.split(' ')[0]}
                     </div>
-                  </button>
+                  </GlassBtn>
                 );
               })}
             </div>

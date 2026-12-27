@@ -1,5 +1,6 @@
 import React from 'react';
 import { SearchX, RefreshCw } from 'lucide-react';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface EmptyStatePageProps {
   title?: string;
@@ -27,13 +28,13 @@ export const EmptyStatePage: React.FC<EmptyStatePageProps> = ({
       </p>
 
       {onReset && (
-        <button
+        <GlassBtn
           onClick={onReset}
           className="px-4 py-2 rounded-xl bg-cyan-500 text-zinc-950 font-bold text-xs inline-flex items-center gap-2 shadow-md"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>پاک‌کردن جست‌وجو و فیلترها</span>
-        </button>
+        </GlassBtn>
       )}
     </div>
   );

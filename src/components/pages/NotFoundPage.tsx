@@ -1,5 +1,6 @@
 import React from 'react';
 import { Ear, Home, ArrowLeft, Search, Sparkles } from 'lucide-react';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface NotFoundPageProps {
   onNavigateHome: () => void;
@@ -27,13 +28,13 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigateHome }) =>
       </div>
 
       <div className="flex items-center gap-3 pt-2">
-        <button
+        <GlassBtn
           onClick={onNavigateHome}
           className="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/20"
         >
           <Home className="w-4 h-4" />
           <span>بازگشت به صفحه اصلی</span>
-        </button>
+        </GlassBtn>
       </div>
     </div>
   );

@@ -14,6 +14,7 @@ import {
 import { getCourses, CourseFrontmatter } from '../../content/loader';
 import { CourseDetailModal } from '../CourseDetailModal';
 import { assetUrl } from '../../utils/assetPath';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface CoursesPageProps {
   /** When set (e.g. navigated here from a homepage course icon), the matching course's detail modal opens automatically. */
@@ -64,7 +65,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ initialCourseId, onCon
         {/* Category Filters */}
         <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           {categories.map((cat) => (
-            <button
+            <GlassBtn
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
@@ -74,7 +75,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ initialCourseId, onCon
               }`}
             >
               {cat}
-            </button>
+            </GlassBtn>
           ))}
         </div>
       </div>
@@ -134,13 +135,13 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ initialCourseId, onCon
                 استاد: <strong dir="auto" className="text-zinc-800 dark:text-zinc-200">{c.instructor}</strong>
               </div>
 
-              <button
+              <GlassBtn
                 onClick={() => setSelectedCourse(c)}
                 className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-cyan-600/20"
               >
                 <span>ورود به درس</span>
                 <ChevronLeft className="w-4 h-4" />
-              </button>
+              </GlassBtn>
             </div>
           </div>
         ))}

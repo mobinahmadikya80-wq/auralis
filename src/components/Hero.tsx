@@ -11,6 +11,7 @@ import {
   Download,
   Users
 } from 'lucide-react';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface HeroProps {
   onSearchClick: () => void;
@@ -47,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchClick, onNavigate }) => {
 
         {/* Central Search Action Box */}
         <div className="max-w-xl mx-auto pt-2">
-          <button
+          <GlassBtn
             onClick={onSearchClick}
             className="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-zinc-900/90 border border-zinc-700/80 hover:border-cyan-500/50 text-zinc-400 hover:text-zinc-200 shadow-xl transition-all group"
           >
@@ -58,13 +59,13 @@ export const Hero: React.FC<HeroProps> = ({ onSearchClick, onNavigate }) => {
             <span className="text-xs font-mono px-2 py-1 bg-zinc-800 rounded-md text-zinc-400 border border-zinc-700">
               Cmd + K
             </span>
-          </button>
+          </GlassBtn>
         </div>
 
         {/* Key Feature Quick Jumps */}
         <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto text-left">
           
-          <button 
+          <GlassBtn 
             onClick={() => onNavigate('anatomy')}
             className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-cyan-500/40 hover:bg-zinc-800/60 transition-all group"
           >
@@ -74,9 +75,9 @@ export const Hero: React.FC<HeroProps> = ({ onSearchClick, onNavigate }) => {
             </div>
             <p className="text-xs text-zinc-300 font-semibold">Tonotopic Ear Explorer</p>
             <p className="text-[11px] text-zinc-500 mt-0.5">Interactive hair cell audio map</p>
-          </button>
+          </GlassBtn>
 
-          <button 
+          <GlassBtn 
             onClick={() => onNavigate('simulator')}
             className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-blue-500/40 hover:bg-zinc-800/60 transition-all group"
           >
@@ -86,9 +87,9 @@ export const Hero: React.FC<HeroProps> = ({ onSearchClick, onNavigate }) => {
             </div>
             <p className="text-xs text-zinc-300 font-semibold">Pure-Tone Plotter</p>
             <p className="text-[11px] text-zinc-500 mt-0.5">Live PTA & Degree Classifier</p>
-          </button>
+          </GlassBtn>
 
-          <button 
+          <GlassBtn 
             onClick={() => onNavigate('tools')}
             className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-indigo-500/40 hover:bg-zinc-800/60 transition-all group"
           >
@@ -98,9 +99,9 @@ export const Hero: React.FC<HeroProps> = ({ onSearchClick, onNavigate }) => {
             </div>
             <p className="text-xs text-zinc-300 font-semibold">SII & Noise Dose</p>
             <p className="text-[11px] text-zinc-500 mt-0.5">Clinical acoustic formulas</p>
-          </button>
+          </GlassBtn>
 
-          <button 
+          <GlassBtn 
             onClick={() => onNavigate('cases')}
             className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 hover:bg-zinc-800/60 transition-all group"
           >
@@ -110,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchClick, onNavigate }) => {
             </div>
             <p className="text-xs text-zinc-300 font-semibold">Real Patient Cases</p>
             <p className="text-[11px] text-zinc-500 mt-0.5">Otoscopy & Tympanometry</p>
-          </button>
+          </GlassBtn>
 
         </div>
 

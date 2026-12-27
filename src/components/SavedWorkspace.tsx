@@ -11,6 +11,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { EducationalResource, NoteItem } from '../types';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface SavedWorkspaceProps {
   savedResources: EducationalResource[];
@@ -69,7 +70,7 @@ export const SavedWorkspace: React.FC<SavedWorkspaceProps> = ({
           </div>
 
           <div className="flex items-center gap-2 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700">
-            <button
+            <GlassBtn
               onClick={() => setActiveSubTab('bookmarks')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeSubTab === 'bookmarks'
@@ -78,8 +79,8 @@ export const SavedWorkspace: React.FC<SavedWorkspaceProps> = ({
               }`}
             >
               نشان‌شده‌ها ({savedResources.length})
-            </button>
-            <button
+            </GlassBtn>
+            <GlassBtn
               onClick={() => setActiveSubTab('notes')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeSubTab === 'notes'
@@ -88,7 +89,7 @@ export const SavedWorkspace: React.FC<SavedWorkspaceProps> = ({
               }`}
             >
               یادداشت‌ها ({notes.length})
-            </button>
+            </GlassBtn>
           </div>
         </div>
       </div>
@@ -120,21 +121,21 @@ export const SavedWorkspace: React.FC<SavedWorkspaceProps> = ({
                   </div>
 
                   <div className="flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800 pt-4 text-xs">
-                    <button
+                    <GlassBtn
                       onClick={() => onSelectResource(res)}
                       className="text-cyan-500 font-semibold hover:underline flex items-center gap-1"
                     >
                       <span>مشاهده</span>
                       <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+                    </GlassBtn>
 
-                    <button
+                    <GlassBtn
                       onClick={() => onRemoveSaved(res)}
                       className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
                       title="حذف نشان"
                     >
                       <Trash2 className="w-4 h-4" />
-                    </button>
+                    </GlassBtn>
                   </div>
                 </div>
               ))}
@@ -177,14 +178,14 @@ export const SavedWorkspace: React.FC<SavedWorkspaceProps> = ({
               className="w-full p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm focus:outline-none resize-none leading-relaxed"
             />
 
-            <button
+            <GlassBtn
               onClick={handleCreateNote}
               disabled={!newNoteTitle.trim() || !newNoteContent.trim()}
               className="py-3 px-6 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md flex items-center gap-2"
             >
               {isNoteSaved ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}
               <span>{isNoteSaved ? 'ذخیره شد!' : 'ذخیره یادداشت'}</span>
-            </button>
+            </GlassBtn>
           </div>
 
           {/* Notes List (5 cols) */}
@@ -202,13 +203,13 @@ export const SavedWorkspace: React.FC<SavedWorkspaceProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <h4 dir="auto" className="text-xs font-bold text-zinc-900 dark:text-white">{n.title}</h4>
-                      <button
+                      <GlassBtn
                         onClick={() => onDeleteNote(n.id)}
                         className="text-zinc-400 hover:text-rose-500 p-1"
                         title="حذف یادداشت"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      </GlassBtn>
                     </div>
 
                     <p dir="auto" className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-3 leading-relaxed whitespace-pre-wrap">

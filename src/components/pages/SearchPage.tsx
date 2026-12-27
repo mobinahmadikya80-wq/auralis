@@ -15,6 +15,7 @@ import {
 import { getCourses, getTeachers, getVideos, getBooks, getResearchPapers, getDownloads } from '../../content/loader';
 import { EDUCATIONAL_RESOURCES } from '../../data/resources';
 import { EducationalResource } from '../../types';
+import { GlassBtn } from '../ui/GlassBtn';
 
 interface SearchPageProps {
   onSelectResource: (res: EducationalResource) => void;
@@ -213,19 +214,19 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onSelectResource }) => {
               className="w-full pl-12 pr-10 py-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-cyan-500 shadow-inner font-medium"
             />
             {query && (
-              <button
+              <GlassBtn
                 onClick={() => setQuery('')}
                 className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </GlassBtn>
             )}
           </div>
 
           {/* Category Filter Pills */}
           <div className="flex flex-wrap gap-2 text-xs">
             {categories.map((c) => (
-              <button
+              <GlassBtn
                 key={c.id}
                 onClick={() => setSelectedCategory(c.id)}
                 className={`px-3.5 py-2 rounded-xl font-bold uppercase tracking-wider transition-all ${
@@ -235,7 +236,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onSelectResource }) => {
                 }`}
               >
                 {c.label}
-              </button>
+              </GlassBtn>
             ))}
           </div>
         </div>

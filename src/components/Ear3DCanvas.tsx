@@ -6,6 +6,7 @@ import { Volume2, Sparkles, Eye, Info, CheckCircle2, RotateCcw } from 'lucide-re
 import { ANATOMICAL_STRUCTURES } from '../data/anatomy';
 import { AnatomicalStructure } from '../types';
 import { playComplexCochlearFrequency } from '../utils/audioSynth';
+import { GlassBtn } from './ui/GlassBtn';
 
 interface Ear3DCanvasProps {
   activeStructure: AnatomicalStructure;
@@ -283,14 +284,14 @@ export const Ear3DCanvas: React.FC<Ear3DCanvasProps> = ({
 
       {/* Control Overlay Buttons */}
       <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
-        <button
+        <GlassBtn
           onClick={handleResetCamera}
           className="p-2.5 rounded-2xl bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700/80 backdrop-blur-md transition-all shadow-lg text-xs font-bold flex items-center gap-1.5"
           title="بازنشانی دوربین"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Reset View</span>
-        </button>
+        </GlassBtn>
       </div>
 
       {/* Bottom Medical 3D Instructions */}
