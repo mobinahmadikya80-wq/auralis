@@ -76,3 +76,110 @@
 .card-glare {
   background: radial-gradient(800px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.15), transparent 40%);
 }
+
+/*
+ * Liquid Glass buttons (iOS-style).
+ * Most buttons in this app are raw <button> elements with scattered Tailwind
+ * classes, so the glass treatment lives here globally instead of in a shared
+ * component. It only restyles buttons that already look like buttons (they
+ * carry a rounded-* class); plain text buttons (footer links, accordion
+ * headers) are left alone. Hue rules keep each button's original colour
+ * family, just translucent, so primary/danger/dark buttons stay distinct.
+ */
+button[class*="rounded-"]:not(:disabled),
+a[class*="rounded-"][class*="bg-"] {
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: filter 0.18s ease, scale 0.15s ease, box-shadow 0.18s ease;
+}
+
+button[class*="rounded-"]:not(:disabled):hover,
+a[class*="rounded-"][class*="bg-"]:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.38),
+    0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+button[class*="rounded-"]:not(:disabled):active,
+a[class*="rounded-"][class*="bg-"]:active {
+  scale: 0.97;
+  filter: brightness(1.12);
+}
+
+/* Neutral glass for buttons without a solid colour of their own
+   (nav items, tabs, icon buttons). */
+button[class*="rounded-"]:not(:disabled):not([class*=" bg-"]):not([class^="bg-"]) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28));
+}
+
+.dark button[class*="rounded-"]:not(:disabled):not([class*=" bg-"]):not([class^="bg-"]) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+}
+
+/* Primary / accent hues stay recognisable, just translucent. The leading
+   space in the attribute match avoids catching hover:/dark: variants and
+   soft tint classes such as bg-cyan-500/10. */
+button[class*="rounded-"]:not(:disabled):is([class*=" bg-cyan-5"], [class*=" bg-cyan-6"], [class*=" bg-blue-"], [class*=" bg-indigo-"], [class*=" bg-gradient"]),
+a[class*="rounded-"]:is([class*=" bg-cyan-5"], [class*=" bg-cyan-6"], [class*=" bg-blue-"], [class*=" bg-indigo-"], [class*=" bg-gradient"]) {
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.6), rgba(56, 189, 248, 0.48) 45%, rgba(99, 102, 241, 0.48)) !important;
+}
+
+button[class*="rounded-"]:not(:disabled):is([class*=" bg-emerald-"], [class*=" bg-green-"]),
+a[class*="rounded-"]:is([class*=" bg-emerald-"], [class*=" bg-green-"]) {
+  background: linear-gradient(135deg, rgba(110, 231, 183, 0.55), rgba(16, 185, 129, 0.45)) !important;
+}
+
+button[class*="rounded-"]:not(:disabled):is([class*=" bg-red-"], [class*=" bg-rose-"]),
+a[class*="rounded-"]:is([class*=" bg-red-"], [class*=" bg-rose-"]) {
+  background: linear-gradient(135deg, rgba(253, 164, 175, 0.55), rgba(244, 63, 94, 0.48)) !important;
+}
+
+button[class*="rounded-"]:not(:disabled):is([class*=" bg-amber-"], [class*=" bg-orange-"]),
+a[class*="rounded-"]:is([class*=" bg-amber-"], [class*=" bg-orange-"]) {
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.55), rgba(245, 158, 11, 0.45)) !important;
+}
+
+/* Dark buttons (zinc-800/900/950) become smoked glass. */
+button[class*="rounded-"]:not(:disabled):is([class*=" bg-zinc-8"], [class*=" bg-zinc-9"]),
+a[class*="rounded-"]:is([class*=" bg-zinc-8"], [class*=" bg-zinc-9"]) {
+  background: linear-gradient(135deg, rgba(63, 63, 70, 0.55), rgba(24, 24, 27, 0.5)) !important;
+}
+
+/* Light buttons (white / zinc-50..200) become frosted glass. */
+button[class*="rounded-"]:not(:disabled):is([class*=" bg-white"], [class*=" bg-zinc-50"], [class*=" bg-zinc-100"], [class*=" bg-zinc-200"]),
+a[class*="rounded-"]:is([class*=" bg-white"], [class*=" bg-zinc-50"], [class*=" bg-zinc-100"], [class*=" bg-zinc-200"]) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.35)) !important;
+}
+
+.dark button[class*="rounded-"]:not(:disabled):is([class*=" bg-white"], [class*=" bg-zinc-50"], [class*=" bg-zinc-100"], [class*=" bg-zinc-200"]),
+.dark a[class*="rounded-"]:is([class*=" bg-white"], [class*=" bg-zinc-50"], [class*=" bg-zinc-100"], [class*=" bg-zinc-200"]) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07)) !important;
+}
+
+/* Large primary actions get the iOS pill shape. */
+button[class*="px-6"][class*="py-3"],
+button[class*="px-5"][class*="py-3"] {
+  border-radius: 9999px;
+}
+
+/* Disabled buttons ("coming soon") stay flat and muted — no glass. */
+button[class*="rounded-"]:disabled {
+  opacity: 0.55;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button[class*="rounded-"]:not(:disabled):active,
+  a[class*="rounded-"][class*="bg-"]:active {
+    scale: 1;
+  }
+}
