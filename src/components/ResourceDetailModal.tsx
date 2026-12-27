@@ -122,16 +122,22 @@ export const ResourceDetailModal: React.FC<ResourceDetailModalProps> = ({
                 </p>
               </div>
 
-              <a
-                href={resource.downloadUrl || '#'}
-                download
-                target={resource.downloadUrl ? '_blank' : undefined}
-                rel={resource.downloadUrl ? 'noopener noreferrer' : undefined}
-                className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/20 whitespace-nowrap"
-              >
-                <Download className="w-4 h-4" />
-                <span>دانلود رایگان {resource.type === 'book' ? 'PDF' : 'PPTX'}</span>
-              </a>
+              {resource.downloadUrl && resource.downloadUrl !== '#' ? (
+                <a
+                  href={resource.downloadUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/20 whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>دانلود رایگان {resource.type === 'book' ? 'PDF' : 'PPTX'}</span>
+                </a>
+              ) : (
+                <span className="px-5 py-3 rounded-xl bg-zinc-800 text-zinc-400 font-bold text-xs flex items-center gap-2 whitespace-nowrap">
+                  فایل به‌زودی
+                </span>
+              )}
             </div>
           )}
 

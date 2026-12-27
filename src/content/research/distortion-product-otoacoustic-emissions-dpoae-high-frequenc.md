@@ -1,7 +1,7 @@
 ---
 title: Distortion Product Otoacoustic Emissions (DPOAE) High-Frequency Fine-Structure Analysis in Cisplatin Ototoxicity
 journal: Auditory Neuroscience & Otology International
-doi: 10.1159/000528410
+doi: ""
 date: February 2024
 authors: Rostova E., Jenkins S.
 citations: 31

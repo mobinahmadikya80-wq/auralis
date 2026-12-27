@@ -62,7 +62,7 @@ export const DownloadsPage: React.FC = () => {
 
               <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center text-xs">
                 <span className="text-emerald-500 font-semibold flex items-center gap-1">
-                  <ShieldCheck className="w-4 h-4" /> بررسی‌شده از نظر ویروس
+                  <ShieldCheck className="w-4 h-4" /> {item.fileUrl ? 'بررسی‌شده از نظر ویروس' : 'فایل هنوز ثبت نشده'}
                 </span>
                 <button
                   onClick={() => window.open(item.fileUrl || '#', '_blank', 'noopener,noreferrer')}
@@ -70,7 +70,7 @@ export const DownloadsPage: React.FC = () => {
                   className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-zinc-300 dark:disabled:bg-zinc-700 disabled:cursor-not-allowed text-zinc-950 font-bold text-xs flex items-center gap-2 shadow-md shadow-cyan-500/20"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>دانلود فایل</span>
+                  <span>{item.fileUrl ? 'دانلود فایل' : 'به‌زودی'}</span>
                 </button>
               </div>
             </div>

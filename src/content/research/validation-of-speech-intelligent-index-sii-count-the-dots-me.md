@@ -1,7 +1,7 @@
 ---
 title: Validation of Speech Intelligent Index (SII) Count-the-Dots Method for Hearing Aid Fitting Outcomes in Noise
 journal: Journal of the American Academy of Audiology (JAAA)
-doi: 10.3766/jaaa.2023.18.4
+doi: ""
 date: May 2024
 authors: Jenkins S., Chen D., Vance M.
 citations: 42

@@ -73,6 +73,6 @@ slides:
   - title: CHAPS
     fileUrl: https://tumsaud.ir/term5/CAPD/SLIDES/CHAPS%20(1).pdf
   - title: Fisher&Sifter
-    fileUrl: https://tumsaud.ir/term5/CAPD/SLIDES/Fisher&Sifter.pdf
+    fileUrl: https://tumsaud.ir/term5/CAPD/SLIDES/Fisher%26Sifter.pdf
 notes: []
 ---

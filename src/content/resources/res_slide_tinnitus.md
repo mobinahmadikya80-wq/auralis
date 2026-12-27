@@ -8,7 +8,7 @@ institution: European Tinnitus Association
 description: 'کارگاه بالینی ۳۸ اسلایدی درباره مدل نوروفیزیولوژیک Jastreboff برای وزوز، مکانیسم‌های عادت‌دهی، مولدهای صوت، نورومدولاسیون دوحالته و راهبردهای درمان صوتی.'
 readTimeOrDuration: '۳۸ اسلاید (PPTX)'
 slidesCount: 38
-downloadUrl: '#'
+downloadUrl: ''
 fileSize: 6.4 MB
 tags:
   - وزوز

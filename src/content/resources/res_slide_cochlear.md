@@ -8,7 +8,7 @@ institution: Stanford Otolaryngology
 description: 'ارائه ۴۵ اسلایدی درباره معیارهای کاندیداتوری فعلی FDA (AzBio در نویز، امتیازهای کلمه CNC)، پایش حین عمل NRT/ECAP، و هندسه آرایه الکترود پریمودیولار در برابر دیواره جانبی.'
 readTimeOrDuration: '۴۵ اسلاید (PPTX)'
 slidesCount: 45
-downloadUrl: '#'
+downloadUrl: ''
 fileSize: 8.7 MB
 tags:
   - کاشت حلزونی

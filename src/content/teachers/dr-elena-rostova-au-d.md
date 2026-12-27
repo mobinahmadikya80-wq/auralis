@@ -9,5 +9,5 @@ specialties:
 bio: Expert in pediatric behavioral assessment, 1000 Hz high-frequency tympanometry in newborns, and early intervention pathways for congenital hearing loss.
 publications: 31
 email: erostova@auralis-edu.org
-image: https://images.unsplash.com/photo-1594824813566-88855ce78c4c?q=80&w=300&auto=format&fit=crop
+image: https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=300&auto=format&fit=crop
 ---

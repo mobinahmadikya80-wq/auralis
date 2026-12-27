@@ -43,8 +43,34 @@ import { SeoHeadManager } from './components/seo/SeoHeadManager';
 import { EducationalResource, NoteItem } from './types';
 import { EDUCATIONAL_RESOURCES } from './data/resources';
 
+const VALID_TABS = new Set([
+  'home', 'search', 'courses', 'recent-uploads', 'teachers', 'videos', 'pdf',
+  'slides', 'books', 'research', 'announcements', 'downloads', 'about',
+  'contact', 'anatomy', 'simulator', 'tools', 'cases', 'exams', 'saved', '404',
+]);
+
+function tabFromHash(): string {
+  const match = window.location.hash.match(/^#\/([a-z0-9-]+)/i);
+  const tab = match ? match[1].toLowerCase() : 'home';
+  return VALID_TABS.has(tab) ? tab : '404';
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('home');
+  const [activeTab, setActiveTabState] = useState<string>(() => tabFromHash());
+
+  const setActiveTab = (tab: string) => {
+    setActiveTabState(tab);
+    const target = tab === 'home' ? '#/' : `#/${tab}`;
+    if (window.location.hash !== target) {
+      window.history.pushState(null, '', target);
+    }
+  };
+
+  useEffect(() => {
+    const onHashChange = () => setActiveTabState(tabFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [selectedResource, setSelectedResource] = useState<EducationalResource | null>(null);

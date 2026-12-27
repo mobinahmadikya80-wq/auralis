@@ -55,15 +55,21 @@ export const VideosPage: React.FC = () => {
             <div className="relative aspect-video bg-zinc-950 flex items-center justify-center overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent z-10" />
 
-              <a
-                href={v.fileUrl || (v.youtubeId ? `https://www.youtube.com/watch?v=${v.youtubeId}` : '#')}
-                target={v.fileUrl ? undefined : '_blank'}
-                rel={v.fileUrl ? undefined : 'noopener noreferrer'}
-                download={!!v.fileUrl}
-                className="w-16 h-16 rounded-full bg-cyan-500/90 text-zinc-950 flex items-center justify-center z-20 shadow-2xl group-hover:scale-110 transition-transform cursor-pointer"
-              >
-                <Play className="w-7 h-7 fill-current translate-x-0.5" />
-              </a>
+              {(v.fileUrl || v.youtubeId) ? (
+                <a
+                  href={v.fileUrl || `https://www.youtube.com/watch?v=${v.youtubeId}`}
+                  target={v.fileUrl ? undefined : '_blank'}
+                  rel={v.fileUrl ? undefined : 'noopener noreferrer'}
+                  download={!!v.fileUrl}
+                  className="w-16 h-16 rounded-full bg-cyan-500/90 text-zinc-950 flex items-center justify-center z-20 shadow-2xl group-hover:scale-110 transition-transform cursor-pointer"
+                >
+                  <Play className="w-7 h-7 fill-current translate-x-0.5" />
+                </a>
+              ) : (
+                <span className="px-4 py-2 rounded-full bg-zinc-800/90 text-zinc-300 text-xs font-bold z-20 border border-zinc-700">
+                  ویدیو به‌زودی
+                </span>
+              )}
 
               <span className="absolute bottom-3 right-3 z-20 px-2 py-1 rounded-md bg-zinc-900/90 text-white font-mono text-[10px] border border-zinc-700">
                 {v.duration}
@@ -107,7 +113,7 @@ export const VideosPage: React.FC = () => {
                     مشاهده جلسه <ExternalLink className="w-3 h-3" />
                   </a>
                 ) : (
-                  <span className="text-zinc-400">منبع ویدیو موجود نیست</span>
+                  <span className="text-zinc-400">به‌زودی</span>
                 )}
               </div>
             </div>

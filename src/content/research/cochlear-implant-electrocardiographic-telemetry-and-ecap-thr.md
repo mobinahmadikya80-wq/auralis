@@ -1,7 +1,7 @@
 ---
 title: Cochlear Implant Electrocardiographic Telemetry and ECAP Threshold Mapping for Automated Fitting
 journal: IEEE Transactions on Biomedical Engineering
-doi: 10.1109/TBME.2023.3289011
+doi: ""
 date: August 2023
 authors: Vance M., Chen D.
 citations: 64

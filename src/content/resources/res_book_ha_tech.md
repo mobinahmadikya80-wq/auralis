@@ -7,7 +7,7 @@ author: Dr. Robert K. Miller
 institution: Acoustical Society of America Press
 description: 'کتاب مرجع ضروری با جزئیات کامل درباره فشرده‌سازی محدوده دینامیک وسیع (WDRC)، آرایه میکروفون جهت‌دار، حذف فیدبک، کاهش نویز ضربه‌ای و اندازه‌گیری‌های Real-Ear (REM).'
 readTimeOrDuration: '۲۸۰ صفحه (کتاب PDF)'
-downloadUrl: '#'
+downloadUrl: ''
 pdfPages: 280
 fileSize: 18.5 MB
 tags:

@@ -1,7 +1,7 @@
 ---
 title: 'Neural Generators of ABR Wave I-V Latencies in Acoustic Neuroma Patients: A Stacked ABR Investigation'
 journal: Ear and Hearing (Official Journal of the AAA)
-doi: 10.1097/AUD.0000000000001290
+doi: ""
 date: November 2023
 authors: Vance M., Miller K.
 citations: 89

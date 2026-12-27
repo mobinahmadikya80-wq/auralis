@@ -123,7 +123,7 @@ export const SeoHeadManager: React.FC<SeoHeadManagerProps> = ({ activeTab }) => 
     if (ogDesc) ogDesc.setAttribute('content', seo.description);
 
     // 4. Update Canonical Link
-    const canonicalUrl = `https://auralis-audiology.org/${seo.path}`;
+    const canonicalUrl = seo.path ? `https://mobinahmadikya80-wq.github.io/auralis/#/${seo.path}` : 'https://mobinahmadikya80-wq.github.io/auralis/';
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
       canonicalLink.setAttribute('href', canonicalUrl);

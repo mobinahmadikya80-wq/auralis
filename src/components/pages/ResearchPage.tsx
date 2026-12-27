@@ -53,16 +53,22 @@ export const ResearchPage: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between pt-2 text-xs">
-              <span className="font-mono text-zinc-400">شناسه DOI: {p.doi}</span>
-              <a
-                href={`https://doi.org/${p.doi}`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-cyan-500 font-bold hover:underline flex items-center gap-1"
-              >
-                <span>مطالعه کامل مقاله</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              {p.doi ? (
+                <>
+                  <span className="font-mono text-zinc-400">شناسه DOI: {p.doi}</span>
+                  <a
+                    href={`https://doi.org/${p.doi}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-cyan-500 font-bold hover:underline flex items-center gap-1"
+                  >
+                    <span>مطالعه کامل مقاله</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </>
+              ) : (
+                <span className="text-zinc-400">لینک مقاله هنوز ثبت نشده</span>
+              )}
             </div>
           </div>
         ))}

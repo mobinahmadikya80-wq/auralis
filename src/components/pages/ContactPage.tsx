@@ -13,6 +13,11 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.name && formData.email && formData.message) {
+      const subject = encodeURIComponent(`پیام از سایت Auralis — ${formData.name}`);
+      const body = encodeURIComponent(
+        `نام: ${formData.name}\nایمیل: ${formData.email}\nمؤسسه: ${formData.institution}\n\n${formData.message}`
+      );
+      window.location.href = `mailto:support@auralis-edu.org?subject=${subject}&body=${body}`;
       setSubmitted(true);
     }
   };
@@ -66,10 +71,10 @@ export const ContactPage: React.FC = () => {
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-zinc-900 dark:text-white font-display">
-                پیام با موفقیت ارسال شد!
+                برنامه ایمیل شما باز شد
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
-                ممنون، {formData.name}. تیم بالینی ما ظرف ۲۴ ساعت کاری به {formData.email} پاسخ می‌ده.
+                ممنون، {formData.name}. برای کامل‌شدن ارسال، پیام آماده‌شده را در برنامه ایمیل خودتان ارسال کنید.
               </p>
               <button
                 onClick={() => {
