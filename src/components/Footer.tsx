@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrainCircuit, Heart, Rss, FileCode, CheckCircle2 } from 'lucide-react';
+import { assetUrl } from '../utils/assetPath';
 
 interface FooterProps {
   onNavigate: (tab: string) => void;
@@ -29,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </p>
             <div className="flex items-center gap-3 pt-2 text-zinc-500">
               <a 
-                href="/rss.xml" 
+                href={assetUrl('rss.xml')} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono hover:text-cyan-500 transition-colors"
@@ -39,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <span>فید RSS</span>
               </a>
               <a 
-                href="/sitemap.xml" 
+                href={assetUrl('sitemap.xml')} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono hover:text-cyan-500 transition-colors"
@@ -162,7 +163,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <button onClick={() => onNavigate('contact')} className="hover:text-cyan-500 transition-colors">
               تماس با ما
             </button>
-            <a href="/robots.txt" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-500 transition-colors">
+            <a href={assetUrl('robots.txt')} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-500 transition-colors">
               Robots.txt
             </a>
             <span className="flex items-center gap-1 text-zinc-400">
