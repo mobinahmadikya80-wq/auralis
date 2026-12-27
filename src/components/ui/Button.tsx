@@ -20,7 +20,7 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 select-none cursor-pointer';
+  const baseStyles = 'inline-flex items-center justify-center font-bold rounded-full backdrop-blur-xl backdrop-saturate-150 border border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_18px_rgba(0,0,0,0.12)] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 select-none cursor-pointer';
 
   const sizeStyles = {
     sm: 'px-3 py-1.5 text-xs gap-1.5',
@@ -29,12 +29,12 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-cyan-500 hover:bg-cyan-400 text-zinc-950 shadow-md shadow-cyan-500/20',
-    secondary: 'bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700',
-    outline: 'border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200',
-    ghost: 'hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300',
-    danger: 'bg-red-500 hover:bg-red-400 text-white shadow-md shadow-red-500/20',
-    glow: 'bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 hover:opacity-95 text-white shadow-lg shadow-cyan-500/25',
+    primary: 'bg-cyan-400/50 hover:bg-cyan-400/65 text-zinc-950 shadow-cyan-500/20',
+    secondary: 'bg-zinc-800/55 hover:bg-zinc-700/60 text-white',
+    outline: 'bg-white/40 dark:bg-white/10 hover:bg-white/60 dark:hover:bg-white/15 text-zinc-800 dark:text-zinc-200',
+    ghost: 'bg-white/25 dark:bg-white/5 hover:bg-white/45 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-300',
+    danger: 'bg-red-500/55 hover:bg-red-400/65 text-white shadow-red-500/20',
+    glow: 'bg-gradient-to-r from-cyan-400/55 via-blue-500/50 to-indigo-500/50 hover:opacity-95 text-white shadow-cyan-500/25',
   };
 
   return (
